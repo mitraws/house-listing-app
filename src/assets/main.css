@@ -8,23 +8,43 @@
   background-color: #ffffff;
   font-family: 'Montserrat', sans-serif;
 }
+
+#app > header > .header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4rem;
+  height: 55px;
+  max-width: 1200px;
   margin: 0 auto;
+  padding: 0 5rem;
+  box-sizing: border-box;
+}
 
 header .logo {
   display: block;
   height: 30px;
   width: auto;
 }
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+
+nav {
+  display: flex;
+  gap: 4rem;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+nav a {
+  font-weight: 500;
+  font-size: 18px;
+  color: #4a4b4c;
+  font-family: inherit;
+  text-decoration: none;
+}
+
+nav a.router-link-exact-active {
+  font-weight: 700;
+  color: #000000;
+  cursor: default;
+}
 }
 
 @media (min-width: 1024px) {
