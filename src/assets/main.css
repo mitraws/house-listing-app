@@ -45,17 +45,13 @@ nav a.router-link-exact-active {
   color: #000000;
   cursor: default;
 }
-}
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
-
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 767px) {
+  #app > header > .header-inner {
+    gap: 2rem;
     padding: 0 2rem;
+  }
+  nav {
+    gap: 2rem;
   }
 }
