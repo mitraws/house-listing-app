@@ -1,12 +1,17 @@
-@import "./base.css";
+@import './base.css';
 
 #app {
   width: 100%;
 }
 
+#app > *:not(header) {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5rem;
+}
+
 #app > header {
-  background-color: #ffffff;
-  font-family: "Montserrat", sans-serif;
+  background-color: var(--color-background-2);
 }
 
 #app > header > .header-inner {
@@ -18,7 +23,6 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 5rem;
-  box-sizing: border-box;
 }
 
 header .logo {
@@ -35,14 +39,12 @@ nav {
 nav a {
   font-weight: 500;
   font-size: 18px;
-  color: #4a4b4c;
-  font-family: inherit;
-  text-decoration: none;
+  color: var(--color-text-secondary);
 }
 
 nav a.router-link-exact-active {
   font-weight: 700;
-  color: #000000;
+  color: var(--color-text-primary);
   cursor: default;
 }
 
