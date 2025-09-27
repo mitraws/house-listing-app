@@ -15,15 +15,15 @@
 </template>
 
 <script setup>
-import { defineProps } from 'vue'
-import HouseCardItem from './HouseCardItem.vue'
+import { defineProps } from "vue";
+import HouseCardItem from "./HouseCardItem.vue";
 
 const props = defineProps({
   houses: {
     type: Array,
     required: true,
   },
-})
+});
 </script>
 
 <style scoped>

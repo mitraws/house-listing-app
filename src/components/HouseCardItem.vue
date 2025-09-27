@@ -38,7 +38,7 @@ defineProps({
   price: Number,
   size: Number,
   rooms: Object,
-})
+});
 </script>
 
 <style scoped>
@@ -63,7 +63,7 @@ defineProps({
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  font-family: 'Open Sans', sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-weight: 500;
   font-size: 1rem;
   font-size: 0.9rem;

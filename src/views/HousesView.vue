@@ -8,25 +8,25 @@
 </template>
 
 <script setup>
-import { getHouses } from '@/api'
-import { onMounted, ref } from 'vue'
-import HouseCards from '../components/HouseCards.vue'
+import { getHouses } from "@/api";
+import { onMounted, ref } from "vue";
+import HouseCards from "../components/HouseCards.vue";
 
-const houses = ref([])
-const loading = ref(false)
-const error = ref(null)
+const houses = ref([]);
+const loading = ref(false);
+const error = ref(null);
 
 onMounted(async () => {
-  error.value = houses.value = null
-  loading.value = true
+  error.value = houses.value = null;
+  loading.value = true;
 
   try {
-    houses.value = await getHouses()
+    houses.value = await getHouses();
   } catch (error) {
-    console.error('Error fetching houses:', error)
-    error.value = error.toString()
+    console.error("Error fetching houses:", error);
+    error.value = error.toString();
   } finally {
-    loading.value = false
+    loading.value = false;
   }
-})
+});
 </script>
