@@ -1,4 +1,5 @@
 :root {
+  font-size: 18px;
   /* Project Specific Colors from Style Guide */
   --color-element-primary: #eb5440;
   --color-element-secondary: #4a4b4c;
@@ -47,7 +48,7 @@ body {
     'Droid Sans',
     'Helvetica Neue',
     sans-serif;
-  font-size: 18px; /* Desktop body text */
+  font-size: 1rem;
 }
 
 a {
@@ -59,17 +60,17 @@ a {
 
 h1 {
   font-family: 'Montserrat', sans-serif;
-  font-weight: 700; /* Bold */
-  font-size: 32px; /* Desktop */
+  font-weight: 700;
+  font-size: 1.78rem;
   color: var(--color-text-primary);
 }
 
 @media (max-width: 768px) {
   body {
-    font-size: 12px; /* Mobile body text */
+    font-size: 12px;
   }
 
   h1 {
-    font-size: 18px; /* Mobile */
+    font-size: 1.5rem;
   }
 }

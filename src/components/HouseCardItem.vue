@@ -1,0 +1,104 @@
+<template>
+  <div class="house-card">
+    <img :src="image" alt="House image" class="house-image" />
+
+    <div class="listing-information">
+      <h3 class="address">{{ location.street }}</h3>
+      <p>€ {{ price.toLocaleString() }}</p>
+      <p class="location">{{ location.zip }} {{ location.city }}</p>
+
+      <div class="stats">
+        <span class="stat">
+          <img src="../components/icons/IconBed.png" alt="Size" class="icon" />
+          {{ rooms.bedrooms }}
+        </span>
+        <span class="stat">
+          <img
+            src="../components/icons/IconBath.png"
+            alt="bath icon"
+            class="icon"
+          />{{ rooms.bathrooms }}
+        </span>
+        <span class="stat">
+          <img
+            src="../components/icons/IconSize.png"
+            alt="size icon"
+            class="icon"
+          />{{ size }} m²
+        </span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+defineProps({
+  image: String,
+  location: Object,
+  price: Number,
+  size: Number,
+  rooms: Object,
+})
+</script>
+
+<style scoped>
+.house-card {
+  display: flex;
+  gap: 1rem;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  background-color: var(--color-background-2);
+  box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.1);
+  align-items: center;
+}
+
+.house-image {
+  width: 8.125rem;
+  height: 8.125rem;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.listing-information {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  font-size: 0.9rem;
+}
+
+.address {
+  font-weight: 700;
+}
+
+.location {
+  color: var(--color-element-tertiary-2);
+}
+
+.stats {
+  display: flex;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  align-items: center;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stat .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (max-width: 768px) {
+  .listing-information {
+    font-size: 0.75rem;
+  }
+}
+</style>
