@@ -1,0 +1,35 @@
+<template>
+  <div class="house-cards-container">
+    <HouseCardItem
+      v-for="house in props.houses"
+      :key="house.id"
+      :image="house.image"
+      :location="house.location"
+      :price="house.price"
+      :zip="house.location.zip"
+      :city="house.location.city"
+      :size="house.size"
+      :rooms="house.rooms"
+    />
+  </div>
+</template>
+
+<script setup>
+import { defineProps } from "vue";
+import HouseCardItem from "./HouseCardItem.vue";
+
+const props = defineProps({
+  houses: {
+    type: Array,
+    required: true,
+  },
+});
+</script>
+
+<style scoped>
+.house-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.11rem;
+}
+</style>
