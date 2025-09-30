@@ -1,6 +1,13 @@
 <template>
+  <h1 class="page-title">Houses</h1>
   <div>
-    <h1>Houses</h1>
+    <input
+      v-model="searchQuery"
+      type="text"
+      placeholder="Search for a house"
+      class="house-search-input"
+    />
+  </div>
     <div v-if="loading">Loading...</div>
     <div v-if="error">{{ error }}</div>
     <HouseCards v-else :houses="houses" />
@@ -30,3 +37,7 @@ onMounted(async () => {
   }
 });
 </script>
+
+.page-title {
+  margin: 2.5rem 0 1.5rem;
+}
