@@ -1,15 +1,33 @@
 <template>
   <h1 class="page-title">Houses</h1>
-  <div>
+  <div class="search-input-wrapper">
+    <span class="search-icon-wrapper absolute-center-y">
+      <img
+        src="../components/icons/IconSearch.png"
+        alt="Search icon"
+        class="icon"
+      />
+    </span>
     <input
       v-model="searchInput"
       type="text"
       placeholder="Search for a house"
       class="house-search-input"
     />
+    <span
+      v-if="searchInput"
+      @click="clearSearch"
+      class="clear-icon-wrapper absolute-center-y"
+    >
+      <img
+        src="../components/icons/IconClear.png"
+        alt="Clear search"
+        class="icon"
+      />
+    </span>
   </div>
-    <div v-if="loading">Loading...</div>
-    <div v-if="error">{{ error }}</div>
+  <div v-if="loading">Loading...</div>
+  <div v-if="error">{{ error }}</div>
   <HouseCards v-else :houses="filteredHouses" />
 </template>
 
@@ -36,8 +54,13 @@ const filteredHouses = computed(() => {
   return houses.value
 })
 
+const clearSearch = () => {
+  searchInput.value = ''
+  filteredHouses()
+}
+
 onMounted(async () => {
-  error.value = houses.value = null;
+  error.value = houses.value = null
   loading.value = true;
 
   try {
@@ -51,6 +74,40 @@ onMounted(async () => {
 });
 </script>
 
+<style scoped>
 .page-title {
   margin: 2.5rem 0 1.5rem;
 }
+
+.search-input-wrapper {
+  position: relative;
+}
+
+.absolute-center-y {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+}
+
+.search-icon-wrapper {
+  left: 5.75rem;
+  pointer-events: none;
+}
+
+.clear-icon-wrapper {
+  right: 28.75rem;
+  cursor: pointer;
+}
+
+.house-search-input {
+  width: 50%;
+  padding: 0.5rem 2.5rem;
+  background-color: var(--color-element-tertiary-1);
+}
+</style>
