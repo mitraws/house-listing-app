@@ -31,5 +31,6 @@ const props = defineProps({
   display: flex;
   flex-direction: column;
   gap: 1.11rem;
+  margin: 1.11rem 0rem;
 }
 </style>

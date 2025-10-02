@@ -1,20 +1,78 @@
 <template>
-  <div>
-    <h1>Houses</h1>
-    <div v-if="loading">Loading...</div>
-    <div v-if="error">{{ error }}</div>
-    <HouseCards v-else :houses="houses" />
+  <h1 class="page-title">Houses</h1>
+  <div class="search-input-wrapper">
+    <span class="search-icon-wrapper">
+      <img
+        src="@/components/icons/IconSearch.png"
+        alt="Search icon"
+        class="icon"
+      />
+    </span>
+    <input
+      v-model="searchInput"
+      type="text"
+      placeholder="Search for a house"
+      class="house-search-input"
+    />
+    <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
+      <img
+        src="@/components/icons/IconClear.png"
+        alt="Clear search"
+        class="icon"
+      />
+    </span>
   </div>
+  <div>
+    <p v-if="searchInput && filteredHouses.length" class="search-results-info">
+      {{ filteredHouses.length }} results found
+    </p>
+    <div
+      v-else-if="searchInput && !filteredHouses.length"
+      class="no-results-message"
+    >
+      <img
+        src="@/assets/imgEmptyHouses.png"
+        alt="No houses found"
+        class="empty-houses-image"
+      />
+      <p>
+        No results found. <br />
+        Please try another keyword.
+      </p>
+    </div>
+  </div>
+  <div v-if="loading">Loading...</div>
+  <div v-if="error">{{ error }}</div>
+  <HouseCards v-else :houses="filteredHouses" />
 </template>
 
 <script setup>
 import { getHouses } from "@/api";
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import HouseCards from "../components/HouseCards.vue";
 
 const houses = ref([]);
 const loading = ref(false);
 const error = ref(null);
+const searchInput = ref("");
+
+const filteredHouses = computed(() => {
+  if (searchInput.value) {
+    return houses.value.filter((house) => {
+      const city = house.location?.city?.toLowerCase() || "";
+      const street = house.location?.street?.toLowerCase() || "";
+      const query = searchInput.value.toLowerCase();
+
+      return city.includes(query) || street.includes(query);
+    });
+  }
+  return houses.value;
+});
+
+const clearSearch = () => {
+  searchInput.value = "";
+  filteredHouses();
+};
 
 onMounted(async () => {
   error.value = houses.value = null;
@@ -30,3 +88,60 @@ onMounted(async () => {
   }
 });
 </script>
+
+<style scoped>
+.page-title {
+  margin: 2.5rem 0 1.5rem;
+}
+
+.search-input-wrapper {
+  position: relative;
+}
+
+.house-search-input {
+  width: 50%;
+  padding: 0.5rem 2.5rem;
+  background-color: var(--color-element-tertiary-1);
+}
+
+.search-icon-wrapper,
+.clear-icon-wrapper {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search-icon-wrapper {
+  left: 5.75rem;
+  pointer-events: none;
+}
+
+.clear-icon-wrapper {
+  right: 28.75rem;
+  cursor: pointer;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+}
+
+.search-results-info {
+  font-weight: 700;
+  margin: 1.5rem 0;
+}
+
+.no-results-message {
+  text-align: center;
+  margin-top: 5rem;
+  color: var(--color-text-secondary);
+}
+
+.empty-houses-image {
+  max-width: 250px;
+  height: auto;
+  align-self: center;
+  margin-bottom: 1rem;
+}
+</style>
