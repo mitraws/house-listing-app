@@ -1,7 +1,7 @@
 <template>
   <h1 class="page-title">Houses</h1>
   <div class="search-input-wrapper">
-    <span class="search-icon-wrapper absolute-center-y">
+    <span class="search-icon-wrapper">
       <img
         src="@/components/icons/IconSearch.png"
         alt="Search icon"
@@ -14,11 +14,7 @@
       placeholder="Search for a house"
       class="house-search-input"
     />
-    <span
-      v-if="searchInput"
-      @click="clearSearch"
-      class="clear-icon-wrapper absolute-center-y"
-    >
+    <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
       <img
         src="@/components/icons/IconClear.png"
         alt="Clear search"
@@ -98,9 +94,42 @@ onMounted(async () => {
   margin: 2.5rem 0 1.5rem;
 }
 
+.search-input-wrapper {
+  position: relative;
+}
+
+.house-search-input {
+  width: 50%;
+  padding: 0.5rem 2.5rem;
+  background-color: var(--color-element-tertiary-1);
+}
+
+.search-icon-wrapper,
+.clear-icon-wrapper {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search-icon-wrapper {
+  left: 5.75rem;
+  pointer-events: none;
+}
+
+.clear-icon-wrapper {
+  right: 28.75rem;
+  cursor: pointer;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+}
+
 .search-results-info {
   font-weight: 700;
-  margin: 1.5rem 0rem;
+  margin: 1.5rem 0;
 }
 
 .no-results-message {
@@ -114,37 +143,5 @@ onMounted(async () => {
   height: auto;
   align-self: center;
   margin-bottom: 1rem;
-}
-
-.search-input-wrapper {
-  position: relative;
-}
-
-.absolute-center-y {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.icon {
-  width: 16px;
-  height: 16px;
-  display: flex;
-}
-
-.search-icon-wrapper {
-  left: 5.75rem;
-  pointer-events: none;
-}
-
-.clear-icon-wrapper {
-  right: 28.75rem;
-  cursor: pointer;
-}
-
-.house-search-input {
-  width: 50%;
-  padding: 0.5rem 2.5rem;
-  background-color: var(--color-element-tertiary-1);
 }
 </style>
