@@ -50,7 +50,7 @@
   </div>
   <div v-if="loading">Loading...</div>
   <div v-if="error">{{ error }}</div>
-  <HouseCards v-else :houses="filteredHouses" />
+  <HouseCards v-else :houses="sortHouses" />
 </template>
 
 <script setup>
@@ -78,7 +78,6 @@ const filteredHouses = computed(() => {
 
 const clearSearch = () => {
   searchInput.value = "";
-  filteredHouses();
 };
 
 onMounted(async () => {
@@ -93,6 +92,10 @@ onMounted(async () => {
   } finally {
     loading.value = false;
   }
+});
+
+const sortHouses = computed(() => {
+  return [...filteredHouses.value].sort((a, b) => a.price - b.price);
 });
 </script>
 
