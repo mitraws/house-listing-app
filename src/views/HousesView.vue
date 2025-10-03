@@ -1,5 +1,12 @@
 <template>
-  <h1 class="page-title">Houses</h1>
+  <div class="page-title-bar">
+    <h1>Houses</h1>
+    <div>
+      <button @click="sortHouses('price')">Price</button>
+      <button @click="sortHouses('size')">Size</button>
+    </div>
+  </div>
+
   <div class="search-input-wrapper">
     <span class="search-icon-wrapper">
       <img
@@ -90,7 +97,10 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.page-title {
+.page-title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin: 2.5rem 0 1.5rem;
 }
 
