@@ -2,8 +2,18 @@
   <div class="page-title-bar">
     <h1>Houses</h1>
     <div class="sort-buttons">
-      <button :class="{ active: currentSortKey === 'price' }" @click="sortBy('price')">Price</button>
-      <button :class="{ active: currentSortKey === 'size' }" @click="sortBy('size')">Size</button>
+      <button
+        :class="{ active: currentSortKey === 'price' }"
+        @click="sortBy('price')"
+      >
+        Price
+      </button>
+      <button
+        :class="{ active: currentSortKey === 'size' }"
+        @click="sortBy('size')"
+      >
+        Size
+      </button>
     </div>
   </div>
 
@@ -50,7 +60,7 @@
   </div>
   <div v-if="loading">Loading...</div>
   <div v-if="error" class="error-message">{{ error }}</div>
-  <HouseCards v-else :houses="sortHouses" />
+  <HouseCards v-else :houses="sortedHouses" />
 </template>
 
 <script setup>
@@ -62,6 +72,7 @@ const houses = ref([]);
 const loading = ref(false);
 const error = ref(null);
 const searchInput = ref("");
+const currentSortKey = ref("price");
 
 const filteredHouses = computed(() => {
   if (searchInput.value) {
@@ -94,17 +105,15 @@ onMounted(async () => {
   }
 });
 
-const currentSortKey = ref('price');
-
 const sortBy = (key) => {
   currentSortKey.value = key;
 };
 
-const sortHouses = computed(() => {
+const sortedHouses = computed(() => {
   const housesCopy = [...filteredHouses.value];
-  if (currentSortKey.value === 'price') {
+  if (currentSortKey.value === "price") {
     return housesCopy.sort((a, b) => a.price - b.price);
-  } else if (currentSortKey.value === 'size') {
+  } else if (currentSortKey.value === "size") {
     return housesCopy.sort((a, b) => a.size - b.size);
   }
   return housesCopy;
