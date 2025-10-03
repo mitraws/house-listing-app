@@ -47,12 +47,39 @@ nav a.router-link-exact-active {
   cursor: default;
 }
 
+.sort-buttons {
+  display: flex;
+  border-radius: 8px;
+  overflow: hidden;
+  width: fit-content;
+  border: 1px solid var(--color-element-tertiary-2); /* light gray border */
+}
+
+.sort-buttons button {
+  padding: 0.5rem 1rem;
+  border: none;
+  background-color: var(--color-element-tertiary-2); /* default gray, darker */
+  color: var(--color-background-2); /* white text */
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 1.125rem;
+}
+
+.sort-buttons button.active {
+  background-color: var(--color-element-primary); /* red active background */
+}
+
+.sort-buttons button:not(:last-child) {
+  border-right: 1px solid var(--color-element-tertiary-2); /* separator between buttons */
+}
+
 @media (max-width: 767px) {
   #app > header > .header-inner {
     gap: 2rem;
     padding: 0 2rem;
   }
-  nav {
-    gap: 2rem;
+  .sort-buttons button {
+    font-size: 0.75rem;
   }
 }

@@ -1,9 +1,9 @@
 <template>
   <div class="page-title-bar">
     <h1>Houses</h1>
-    <div>
-      <button @click="sortBy('price')">Price</button>
-      <button @click="sortBy('size')">Size</button>
+    <div class="sort-buttons">
+      <button :class="{ active: currentSortKey === 'price' }" @click="sortBy('price')">Price</button>
+      <button :class="{ active: currentSortKey === 'size' }" @click="sortBy('size')">Size</button>
     </div>
   </div>
 
