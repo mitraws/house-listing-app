@@ -2,8 +2,8 @@
   <div class="page-title-bar">
     <h1>Houses</h1>
     <div>
-      <button @click="sortHouses('price')">Price</button>
-      <button @click="sortHouses('size')">Size</button>
+      <button @click="sortBy('price')">Price</button>
+      <button @click="sortBy('size')">Size</button>
     </div>
   </div>
 
@@ -94,8 +94,20 @@ onMounted(async () => {
   }
 });
 
+const currentSortKey = ref('price');
+
+const sortBy = (key) => {
+  currentSortKey.value = key;
+};
+
 const sortHouses = computed(() => {
-  return [...filteredHouses.value].sort((a, b) => a.price - b.price);
+  const housesCopy = [...filteredHouses.value];
+  if (currentSortKey.value === 'price') {
+    return housesCopy.sort((a, b) => a.price - b.price);
+  } else if (currentSortKey.value === 'size') {
+    return housesCopy.sort((a, b) => a.size - b.size);
+  }
+  return housesCopy;
 });
 </script>
 
