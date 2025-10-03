@@ -64,13 +64,13 @@ defineProps({
   flex-direction: column;
   gap: 0.25rem;
   font-family: "Open Sans", sans-serif;
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   font-size: 1rem;
   font-size: 0.9rem;
 }
 
 .address {
-  font-weight: 700;
+  font-weight: var(--font-weight-semibold);
 }
 
 .location {
@@ -80,7 +80,7 @@ defineProps({
 .stats {
   display: flex;
   gap: 1rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   font-size: 0.9rem;
   align-items: center;
 }
@@ -89,11 +89,6 @@ defineProps({
   display: flex;
   align-items: center;
   gap: 0.25rem;
-}
-
-.stat .icon {
-  width: 1rem;
-  height: 1rem;
 }
 
 @media (max-width: 768px) {

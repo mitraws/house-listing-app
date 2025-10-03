@@ -13,11 +13,15 @@
   background-color: var(--color-background-2);
 }
 
-#app > header > .header-inner {
+#app > header > .header-inner,
+nav {
   display: flex;
+  gap: 4rem;
+}
+
+#app > header > .header-inner {
   align-items: center;
   justify-content: flex-start;
-  gap: 4rem;
   height: 55px;
   max-width: 1200px;
   margin: 0 auto;
@@ -30,19 +34,15 @@ header .logo {
   width: auto;
 }
 
-nav {
-  display: flex;
-  gap: 4rem;
-}
-
 nav a {
-  font-weight: 500;
+  font-family: "Montserrat", sans-serif;
+  font-weight: var(--font-weight-medium);
   font-size: 18px;
   color: var(--color-text-secondary);
 }
 
 nav a.router-link-exact-active {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
   cursor: default;
 }
@@ -74,9 +74,18 @@ nav a.router-link-exact-active {
   border-right: 1px solid var(--color-element-tertiary-2); /* separator between buttons */
 }
 
+.icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+}
+
 @media (max-width: 767px) {
-  #app > header > .header-inner {
+  #app > header > .header-inner,
+  nav {
     gap: 2rem;
+  }
+  #app > header > .header-inner {
     padding: 0 2rem;
   }
   .sort-buttons button {

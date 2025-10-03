@@ -49,7 +49,7 @@
     </div>
   </div>
   <div v-if="loading">Loading...</div>
-  <div v-if="error">{{ error }}</div>
+  <div v-if="error" class="error-message">{{ error }}</div>
   <HouseCards v-else :houses="sortHouses" />
 </template>
 
@@ -146,14 +146,8 @@ const sortHouses = computed(() => {
   cursor: pointer;
 }
 
-.icon {
-  width: 16px;
-  height: 16px;
-  display: flex;
-}
-
 .search-results-info {
-  font-weight: 700;
+  font-weight: var(--font-weight-semibold);
   margin: 1.5rem 0;
 }
 
@@ -161,6 +155,13 @@ const sortHouses = computed(() => {
   text-align: center;
   margin-top: 5rem;
   color: var(--color-text-secondary);
+  font-size: 1.125rem;
+}
+
+@media (max-width: 768px) {
+  .no-results-message {
+    font-size: 0.875rem;
+  }
 }
 
 .empty-houses-image {
@@ -168,5 +169,18 @@ const sortHouses = computed(() => {
   height: auto;
   align-self: center;
   margin-bottom: 1rem;
+}
+
+.error-message {
+  font-family: "Montserrat", sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-style: italic;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .error-message {
+    font-size: 0.75rem;
+  }
 }
 </style>
