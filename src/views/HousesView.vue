@@ -1,5 +1,22 @@
 <template>
-  <h1 class="page-title">Houses</h1>
+  <div class="page-title-bar">
+    <h1>Houses</h1>
+    <div class="sort-buttons">
+      <button
+        :class="{ active: currentSortKey === 'price' }"
+        @click="sortBy('price')"
+      >
+        Price
+      </button>
+      <button
+        :class="{ active: currentSortKey === 'size' }"
+        @click="sortBy('size')"
+      >
+        Size
+      </button>
+    </div>
+  </div>
+
   <div class="search-input-wrapper">
     <span class="search-icon-wrapper">
       <img
@@ -42,8 +59,8 @@
     </div>
   </div>
   <div v-if="loading">Loading...</div>
-  <div v-if="error">{{ error }}</div>
-  <HouseCards v-else :houses="filteredHouses" />
+  <div v-if="error" class="error-message">{{ error }}</div>
+  <HouseCards v-else :houses="sortedHouses" />
 </template>
 
 <script setup>
@@ -55,6 +72,7 @@ const houses = ref([]);
 const loading = ref(false);
 const error = ref(null);
 const searchInput = ref("");
+const currentSortKey = ref("price");
 
 const filteredHouses = computed(() => {
   if (searchInput.value) {
@@ -71,7 +89,6 @@ const filteredHouses = computed(() => {
 
 const clearSearch = () => {
   searchInput.value = "";
-  filteredHouses();
 };
 
 onMounted(async () => {
@@ -87,10 +104,27 @@ onMounted(async () => {
     loading.value = false;
   }
 });
+
+const sortBy = (key) => {
+  currentSortKey.value = key;
+};
+
+const sortedHouses = computed(() => {
+  const housesCopy = [...filteredHouses.value];
+  if (currentSortKey.value === "price") {
+    return housesCopy.sort((a, b) => a.price - b.price);
+  } else if (currentSortKey.value === "size") {
+    return housesCopy.sort((a, b) => a.size - b.size);
+  }
+  return housesCopy;
+});
 </script>
 
 <style scoped>
-.page-title {
+.page-title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin: 2.5rem 0 1.5rem;
 }
 
@@ -121,14 +155,8 @@ onMounted(async () => {
   cursor: pointer;
 }
 
-.icon {
-  width: 16px;
-  height: 16px;
-  display: flex;
-}
-
 .search-results-info {
-  font-weight: 700;
+  font-weight: var(--font-weight-semibold);
   margin: 1.5rem 0;
 }
 
@@ -136,6 +164,13 @@ onMounted(async () => {
   text-align: center;
   margin-top: 5rem;
   color: var(--color-text-secondary);
+  font-size: 1.125rem;
+}
+
+@media (max-width: 768px) {
+  .no-results-message {
+    font-size: 0.875rem;
+  }
 }
 
 .empty-houses-image {
@@ -143,5 +178,18 @@ onMounted(async () => {
   height: auto;
   align-self: center;
   margin-bottom: 1rem;
+}
+
+.error-message {
+  font-family: "Montserrat", sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-style: italic;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .error-message {
+    font-size: 0.75rem;
+  }
 }
 </style>
