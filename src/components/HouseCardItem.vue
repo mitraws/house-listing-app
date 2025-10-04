@@ -9,25 +9,26 @@
 
       <div class="stats">
         <span class="stat">
-          <img src="../components/icons/IconBed.png" alt="Size" class="icon" />
+          <img src="../components/icons/IconBed.png" alt="Bed icon" class="icon" />
           {{ rooms.bedrooms }}
         </span>
         <span class="stat">
           <img
             src="../components/icons/IconBath.png"
-            alt="bath icon"
+            alt="Bath icon"
             class="icon"
           />{{ rooms.bathrooms }}
         </span>
         <span class="stat">
           <img
             src="../components/icons/IconSize.png"
-            alt="size icon"
+            alt="Size icon"
             class="icon"
           />{{ size }} m²
         </span>
       </div>
     </div>
+
   </div>
 </template>
 

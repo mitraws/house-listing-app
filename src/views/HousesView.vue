@@ -34,7 +34,7 @@
     <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
       <img
         src="@/components/icons/IconClear.png"
-        alt="Clear search"
+        alt="Clear search icon"
         class="icon"
       />
     </span>
