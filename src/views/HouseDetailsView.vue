@@ -11,9 +11,11 @@
   </div>
   <div v-if="loading">Loading...</div>
   <div v-if="error" class="error-message">{{ error }}</div>
+  <div v-else-if="house">
+    <img :src="house.image" alt="House image" class="house-image" />
 
     <div class="listing-details">
-      <h1 class="address">{{ location.street }}</h1>
+      <h1 class="address">{{ house.location.street }}</h1>
 
       <div class="stats">
         <span class="stat">
@@ -21,7 +23,7 @@
             src="../components/icons/IconLocation.png"
             alt="Location icon"
             class="icon"
-          />{{ location.zip }} {{ location.city }}
+          />{{ house.location.zip }} {{ house.location.city }}
         </span>
         <span class="stat">
           <img
@@ -29,14 +31,14 @@
             alt="Price icon"
             class="icon"
           />
-          {{ price.toLocaleString() }}
+          € {{ house.price.toLocaleString() }}
         </span>
         <span class="stat">
           <img
             src="../components/icons/IconSize.png"
             alt="Size icon"
             class="icon"
-          />{{ size }} m²
+          />{{ house.size }} m²
         </span>
         <span class="stat">
           <img
@@ -44,7 +46,7 @@
             alt="Construction year icon"
             class="icon"
           />
-          Built in 1990
+          Built in {{ house.constructionYear }}
         </span>
         <span class="stat">
           <img
@@ -52,14 +54,14 @@
             alt="Bed icon"
             class="icon"
           />
-          {{ rooms.bedrooms }}
+          {{ house.rooms.bedrooms }}
         </span>
         <span class="stat">
           <img
             src="../components/icons/IconBath.png"
             alt="bath icon"
             class="icon"
-          />{{ rooms.bathrooms }}
+          />{{ house.rooms.bathrooms }}
         </span>
         <span class="stat">
           <img
@@ -67,15 +69,12 @@
             alt="Garage icon"
             class="icon"
           />
-          Yes
+          {{ house.hasGarage ? 'Yes' : 'No' }}
         </span>
       </div>
       <div>
         <p>
-          Lorem ipsum dolor sit amet. Nam repellat reiciendis aut corrupti
-          architecto id beatae nisi. Et nihil sapiente et recusandae soluta vel
-          quis nostrum. Non aperiam corporis et adipisci fugit ut quod tempore
-          ut autem dignissimos et fugiat voluptatum vel error autem.
+          {{ house.description }}
         </p>
       </div>
     </div>
