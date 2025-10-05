@@ -9,8 +9,8 @@
       <button @click="BackToOverview()">Back to overview</button>
     </span>
   </div>
-  <div>
-    <img :src="image" alt="House image" class="house-image" />
+  <div v-if="loading">Loading...</div>
+  <div v-if="error" class="error-message">{{ error }}</div>
 
     <div class="listing-details">
       <h1 class="address">{{ location.street }}</h1>
@@ -82,6 +82,31 @@
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+import { getHouseById } from '@/api'
+import { defineProps, onMounted, ref } from 'vue'
+
+const props = defineProps({
+  id: { type: String, required: true },
+})
+
+const house = ref(null)
+const loading = ref(false)
+const error = ref(null)
+
+onMounted(async () => {
+  error.value = house.value = null
+  loading.value = true
+
+  try {
+    house.value = await getHouseById(props.id)
+  } catch (error) {
+    console.error('Error fetching house:', error)
+    error.value = error.toString()
+  } finally {
+    loading.value = false
+  }
+})
+</script>
 
 <style scoped></style>

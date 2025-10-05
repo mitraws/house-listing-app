@@ -8,3 +8,12 @@ export const getHouses = async () => {
   if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
   return response.json();
 };
+
+export const getHouseById = async (id) => {
+  const response = await fetch(`${API_URL}/${id}`, {
+    headers: { "X-Api-Key": API_KEY },
+  });
+  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+  const data = await response.json();
+  return data[0] || null;
+};
