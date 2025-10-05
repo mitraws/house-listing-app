@@ -1,5 +1,5 @@
 <template>
-  <div class="house-card">
+  <div class="house-card" @click="goToDetails(id)">
     <img :src="image" alt="House image" class="house-image" />
 
     <div class="listing-information">
@@ -9,7 +9,11 @@
 
       <div class="stats">
         <span class="stat">
-          <img src="../components/icons/IconBed.png" alt="Bed icon" class="icon" />
+          <img
+            src="../components/icons/IconBed.png"
+            alt="Bed icon"
+            class="icon"
+          />
           {{ rooms.bedrooms }}
         </span>
         <span class="stat">
@@ -28,18 +32,26 @@
         </span>
       </div>
     </div>
-
   </div>
 </template>
 
 <script setup>
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
 defineProps({
   image: String,
   location: Object,
   price: Number,
   size: Number,
   rooms: Object,
+  id: String,
 });
+
+const goToDetails = (id) => {
+  router.push({ name: "house-details", params: { id } });
+};
 </script>
 
 <style scoped>
@@ -49,8 +61,8 @@ defineProps({
   border-radius: 0.375rem;
   padding: 1rem;
   background-color: var(--color-background-2);
-  box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.1);
   align-items: center;
+  cursor: pointer;
 }
 
 .house-image {
