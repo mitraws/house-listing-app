@@ -84,6 +84,9 @@
 <script setup>
 import { getHouseById } from '@/api'
 import { defineProps, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -106,6 +109,10 @@ onMounted(async () => {
     loading.value = false
   }
 })
+
+const BackToOverview = () => {
+  router.push('/')
+}
 </script>
 
 <style scoped></style>
