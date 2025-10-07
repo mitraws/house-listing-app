@@ -90,20 +90,6 @@ const goToDetails = (id) => {
   color: var(--color-element-tertiary-2);
 }
 
-.stats {
-  display: flex;
-  gap: 1rem;
-  font-weight: var(--font-weight-semibold);
-  font-size: 0.9rem;
-  align-items: center;
-}
-
-.stat {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
 @media (max-width: 768px) {
   .listing-information {
     font-size: 0.75rem;

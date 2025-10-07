@@ -16,7 +16,6 @@
 
     <div class="listing-details">
       <h1 class="address">{{ house.location.street }}</h1>
-
       <div class="stats">
         <span class="stat">
           <img
@@ -25,6 +24,8 @@
             class="icon"
           />{{ house.location.zip }} {{ house.location.city }}
         </span>
+      </div>
+      <div class="stats">
         <span class="stat">
           <img
             src="../components/icons/IconPrice.png"
@@ -38,7 +39,8 @@
             src="../components/icons/IconSize.png"
             alt="Size icon"
             class="icon"
-          />{{ house.size }} m²
+          />
+          {{ house.size }} m²
         </span>
         <span class="stat">
           <img
@@ -48,6 +50,8 @@
           />
           Built in {{ house.constructionYear }}
         </span>
+      </div>
+      <div class="stats">
         <span class="stat">
           <img
             src="../components/icons/IconBed.png"
@@ -115,4 +119,20 @@ const BackToOverview = () => {
 }
 </script>
 
-<style scoped></style>
+<style scoped>
+.house-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.listing-details {
+  padding: 20px;
+  background-color: var(--color-background-2);
+  font-family: 'Open Sans', sans-serif;
+}
+
+.stat {
+margin-bottom: 1rem
+}
+</style>

@@ -89,8 +89,23 @@ nav a.router-link-exact-active {
 
 .icon {
   width: 1rem;
-  height: 1rem;
+  height: auto;
   display: inline-block;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.9rem;
+  align-items: center;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 @media (max-width: 767px) {
