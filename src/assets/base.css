@@ -1,5 +1,6 @@
 :root {
   font-size: 1.125rem;
+  --layout-max-width: 1200px;
 
   --color-element-primary: #eb5440;
   --color-element-secondary: #4a4b4c;
