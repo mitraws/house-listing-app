@@ -1,13 +1,13 @@
 <template>
   <div>
-    <span class="back-button">
+    <button class="back-button" @click="BackToOverview()">
       <img
-        src="../components/icons/IconBack.png"
+        src="../components/icons/IconBackGrey.png"
         alt="Back icon"
         class="icon"
       />
-      <button @click="BackToOverview()">Back to overview</button>
-    </span>
+      Back to overview
+    </button>
   </div>
   <div v-if="loading">Loading...</div>
   <div v-if="error" class="error-message">{{ error }}</div>
