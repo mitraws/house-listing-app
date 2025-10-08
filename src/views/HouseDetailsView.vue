@@ -73,7 +73,7 @@
             alt="Garage icon"
             class="icon"
           />
-          {{ house.hasGarage ? 'Yes' : 'No' }}
+          {{ house.hasGarage ? "Yes" : "No" }}
         </span>
       </div>
       <div>
@@ -86,37 +86,37 @@
 </template>
 
 <script setup>
-import { getHouseById } from '@/api'
-import { defineProps, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { getHouseById } from "@/api";
+import { defineProps, onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
 
-const router = useRouter()
+const router = useRouter();
 
 const props = defineProps({
   id: { type: String, required: true },
-})
+});
 
-const house = ref(null)
-const loading = ref(false)
-const error = ref(null)
+const house = ref(null);
+const loading = ref(false);
+const error = ref(null);
 
 onMounted(async () => {
-  error.value = house.value = null
-  loading.value = true
+  error.value = house.value = null;
+  loading.value = true;
 
   try {
-    house.value = await getHouseById(props.id)
+    house.value = await getHouseById(props.id);
   } catch (error) {
-    console.error('Error fetching house:', error)
-    error.value = error.toString()
+    console.error("Error fetching house:", error);
+    error.value = error.toString();
   } finally {
-    loading.value = false
+    loading.value = false;
   }
-})
+});
 
 const BackToOverview = () => {
-  router.push('/')
-}
+  router.push("/");
+};
 </script>
 
 <style scoped>
@@ -129,7 +129,7 @@ const BackToOverview = () => {
 .listing-details {
   padding: 20px;
   background-color: var(--color-background-2);
-  font-family: 'Open Sans', sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .stat {
