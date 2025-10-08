@@ -5,8 +5,8 @@
 }
 
 #app > *:not(header) {
-  max-width: 1200px;
-  padding: 0 5rem;
+  max-width: var(--layout-max-width);
+  padding: 0 var(--spacing-xxl);
 }
 
 #app > header {
@@ -16,28 +16,28 @@
 #app > header > .header-inner,
 nav {
   display: flex;
-  gap: 4rem;
+  gap: var(--spacing-xxl);
 }
 
 #app > header > .header-inner {
   align-items: center;
   justify-content: flex-start;
-  height: 55px;
-  max-width: 1200px;
+  height: 3.4375rem;
+  max-width: var(--layout-max-width);
   margin: 0 auto;
-  padding: 0 5rem;
+  padding: 0 var(--spacing-xxl);
 }
 
 header .logo {
   display: block;
-  height: 30px;
+  height: var(--spacing-lg);
   width: auto;
 }
 
 nav a {
   font-family: "Montserrat", sans-serif;
   font-weight: var(--font-weight-medium);
-  font-size: 18px;
+  font-size: 1.125rem;
   color: var(--color-text-secondary);
 }
 
@@ -47,19 +47,32 @@ nav a.router-link-exact-active {
   cursor: default;
 }
 
+.back-button {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  gap: var(--spacing-xs);
+  font-family: "Montserrat", sans-serif;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
 .sort-buttons {
   display: flex;
-  border-radius: 8px;
+  border-radius: var(--border-radius);
   overflow: hidden;
   width: fit-content;
-  border: 1px solid var(--color-element-tertiary-2); /* light gray border */
+  border: 1px solid var(--color-element-tertiary-2);
 }
 
 .sort-buttons button {
-  padding: 0.5rem 1rem;
+  padding: var(--spacing-xs) var(--spacing-sm);
   border: none;
-  background-color: var(--color-element-tertiary-2); /* default gray, darker */
-  color: var(--color-background-2); /* white text */
+  background-color: var(--color-element-tertiary-2);
+  color: var(--color-background-2);
   font-weight: var(--font-weight-semibold);
   cursor: pointer;
   transition: background-color 0.2s;
@@ -67,26 +80,40 @@ nav a.router-link-exact-active {
 }
 
 .sort-buttons button.active {
-  background-color: var(--color-element-primary); /* red active background */
+  background-color: var(--color-element-primary);
 }
 
 .sort-buttons button:not(:last-child) {
-  border-right: 1px solid var(--color-element-tertiary-2); /* separator between buttons */
+  border-right: 1px solid var(--color-element-tertiary-2);
 }
 
 .icon {
-  width: 16px;
-  height: 16px;
+  width: var(--spacing-sm);
+  height: auto;
+  display: inline-block;
+}
+
+.stats {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  font-size: 0.9rem;
+  align-items: center;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
 }
 
 @media (max-width: 767px) {
   #app > header > .header-inner,
   nav {
-    gap: 2rem;
+    gap: var(--spacing-lg);
   }
   #app > header > .header-inner {
-    padding: 0 2rem;
+    padding: 0 var(--spacing-lg);
   }
   .sort-buttons button {
     font-size: 0.75rem;

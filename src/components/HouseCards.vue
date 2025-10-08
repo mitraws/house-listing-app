@@ -3,6 +3,7 @@
     <HouseCardItem
       v-for="house in props.houses"
       :key="house.id"
+      :id="house.id"
       :image="house.image"
       :location="house.location"
       :price="house.price"
@@ -30,7 +31,7 @@ const props = defineProps({
 .house-cards-container {
   display: flex;
   flex-direction: column;
-  gap: 1.11rem;
-  margin: 1.11rem 0rem;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-sm) 0rem;
 }
 </style>

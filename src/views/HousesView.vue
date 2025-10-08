@@ -34,7 +34,7 @@
     <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
       <img
         src="@/components/icons/IconClear.png"
-        alt="Clear search"
+        alt="Clear search icon"
         class="icon"
       />
     </span>
@@ -125,7 +125,7 @@ const sortedHouses = computed(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 2.5rem 0 1.5rem;
+  margin: var(--spacing-xl) var(--spacing-md);
 }
 
 .search-input-wrapper {
@@ -134,7 +134,7 @@ const sortedHouses = computed(() => {
 
 .house-search-input {
   width: 50%;
-  padding: 0.5rem 2.5rem;
+  padding: var(--spacing-xs) var(--spacing-xl);
   background-color: var(--color-element-tertiary-1);
 }
 
@@ -157,12 +157,12 @@ const sortedHouses = computed(() => {
 
 .search-results-info {
   font-weight: var(--font-weight-semibold);
-  margin: 1.5rem 0;
+  margin: var(--spacing-md) 0;
 }
 
 .no-results-message {
   text-align: center;
-  margin-top: 5rem;
+  margin-top: var(--spacing-xxl);
   color: var(--color-text-secondary);
   font-size: 1.125rem;
 }
@@ -177,7 +177,7 @@ const sortedHouses = computed(() => {
   max-width: 250px;
   height: auto;
   align-self: center;
-  margin-bottom: 1rem;
+  margin-bottom: var(--spacing-sm);
 }
 
 .error-message {

@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import HousesView from "@/views/HousesView.vue";
+import HouseDetailsView from "@/views/HouseDetailsView.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -8,6 +9,12 @@ const router = createRouter({
       path: "/",
       name: "houses",
       component: HousesView,
+    },
+    {
+      path: "/houses/:id",
+      name: "house-details",
+      component: HouseDetailsView,
+      props: true,
     },
     {
       path: "/about",
