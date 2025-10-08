@@ -57,9 +57,9 @@ const goToDetails = (id) => {
 <style scoped>
 .house-card {
   display: flex;
-  gap: 1rem;
-  border-radius: 0.375rem;
-  padding: 1rem;
+  gap: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm);
   background-color: var(--color-background-2);
   align-items: center;
   cursor: pointer;
@@ -69,13 +69,13 @@ const goToDetails = (id) => {
   width: 8.125rem;
   height: 8.125rem;
   object-fit: cover;
-  border-radius: 0.5rem;
+  border-radius: var(--border-radius);
 }
 
 .listing-information {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--spacing-xs);
   font-family: "Open Sans", sans-serif;
   font-weight: var(--font-weight-semibold);
   font-size: 1rem;

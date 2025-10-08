@@ -133,6 +133,6 @@ const BackToOverview = () => {
 }
 
 .stat {
-margin-bottom: 1rem
+  margin-bottom: var(--spacing-md);
 }
 </style>

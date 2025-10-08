@@ -31,7 +31,7 @@ const props = defineProps({
 .house-cards-container {
   display: flex;
   flex-direction: column;
-  gap: 1.11rem;
-  margin: 1.11rem 0rem;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-sm) 0rem;
 }
 </style>
