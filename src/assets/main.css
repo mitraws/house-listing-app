@@ -97,7 +97,6 @@ nav a.router-link-exact-active {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-sm);
-  font-weight: var(--font-weight-semibold);
   font-size: 0.9rem;
   align-items: center;
 }

@@ -129,10 +129,10 @@ const BackToOverview = () => {
 .listing-details {
   padding: 20px;
   background-color: var(--color-background-2);
-  font-family: "Open Sans", sans-serif;
+  font-weight: var(--font-weight-semibold);
 }
 
 .stat {
-  margin-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
 }
 </style>

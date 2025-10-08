@@ -76,7 +76,6 @@ const goToDetails = (id) => {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
-  font-family: "Open Sans", sans-serif;
   font-weight: var(--font-weight-semibold);
   font-size: 1rem;
   font-size: 0.9rem;
