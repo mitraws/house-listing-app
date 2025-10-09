@@ -1,5 +1,5 @@
 <template>
-    <div>
+  <div class="background-image-container">
     <button class="back-button" @click="BackToOverview()">
       <img
         src="../components/icons/IconBackGrey.png"
@@ -8,7 +8,6 @@
       />
       Back to overview
     </button>
-  </div>
   
   <div class="create-house-view">
     <h1>Create new listing</h1>
@@ -72,6 +71,7 @@
       </div>
       <button type="submit">Post</button>
     </form>
+  </div>
 </template>
 
 <script setup>
@@ -109,4 +109,11 @@ const BackToOverview = () => {
 };
 </script>
 
-<style scoped></style>
+<style scoped>
+.background-image-container {
+  max-width: none !important;
+  background-image: url("@/assets/imgBackground.png");
+  background-size: cover;
+  background-attachment: fixed;
+}
+</style>
