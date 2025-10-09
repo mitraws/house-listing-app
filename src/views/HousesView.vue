@@ -13,26 +13,30 @@
   </div>
 
   <div class="search-and-sort-bar">
-    <span class="search-icon-wrapper">
-      <img
-        src="@/components/icons/IconSearch.png"
-        alt="Search icon"
-        class="icon"
+    <div class="search-input-wrapper">
+      <span class="search-icon-wrapper">
+        <img
+          src="@/components/icons/IconSearch.png"
+          alt="Search icon"
+          class="icon"
+        />
+      </span>
+
+      <input
+        v-model="searchInput"
+        type="text"
+        placeholder="Search for a house"
+        class="house-search-input"
       />
-    </span>
-    <input
-      v-model="searchInput"
-      type="text"
-      placeholder="Search for a house"
-      class="house-search-input"
-    />
-    <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
-      <img
-        src="@/components/icons/IconClear.png"
-        alt="Clear search icon"
-        class="icon"
-      />
-    </span>
+
+      <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
+        <img
+          src="@/components/icons/IconClear.png"
+          alt="Clear search icon"
+          class="icon"
+        />
+      </span>
+    </div>
     <div class="sort-buttons">
       <button
         :class="{ active: currentSortKey === 'price' }"
@@ -138,13 +142,6 @@ const sortedHouses = computed(() => {
   margin-top: var(--spacing-md);
 }
 
-.search-and-sort-bar {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  margin-top: var(--spacing-sm);
-}
-
 .create-new-button a {
   display: flex;
   align-items: center;
@@ -162,28 +159,41 @@ const sortedHouses = computed(() => {
   margin-right: var(--spacing-xs);
 }
 
-.house-search-input {
+.search-and-sort-bar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-sm);
+}
+
+.search-input-wrapper {
+  position: relative;
   width: 50%;
-  padding: var(--spacing-xs) var(--spacing-xl);
+  display: inline-block;
+}
+
+.house-search-input {
+  width: 100%;
   background-color: var(--color-element-tertiary-1);
+  padding: var(--spacing-xs) var(--spacing-xl);
 }
 
 .search-icon-wrapper,
 .clear-icon-wrapper {
-  display: flex;
   position: absolute;
   top: 50%;
+  display: flex;
   transform: translateY(-50%);
 }
 
 .search-icon-wrapper {
-  left: 5.75rem;
   pointer-events: none;
+  left: var(--spacing-xs);
 }
 
 .clear-icon-wrapper {
-  right: 30rem;
   cursor: pointer;
+  right: var(--spacing-xs);
 }
 
 .search-results-info {
@@ -193,7 +203,9 @@ const sortedHouses = computed(() => {
 
 .no-results-message {
   text-align: center;
-  margin-top: var(--spacing-xxl);
+  position: fixed;
+  top: 40%;
+  left: 40%;
   color: var(--color-text-secondary);
   font-size: 1.125rem;
 }

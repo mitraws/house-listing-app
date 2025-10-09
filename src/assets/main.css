@@ -16,13 +16,12 @@
 #app > header > .header-inner,
 nav {
   display: flex;
-  gap: var(--spacing-xxl);
+  gap: var(--spacing-xl);
 }
 
 #app > header > .header-inner {
   align-items: center;
   height: 3.4375rem;
-
   padding: 0 var(--spacing-xxl);
 }
 
@@ -101,9 +100,6 @@ nav a.router-link-exact-active {
   #app > header > .header-inner,
   nav {
     gap: var(--spacing-lg);
-  }
-  #app > header > .header-inner {
-    padding: 0 var(--spacing-lg);
   }
   .sort-buttons button {
     font-size: 0.75rem;
