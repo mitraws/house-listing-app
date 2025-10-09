@@ -1,23 +1,12 @@
 <template>
   <div class="page-title-bar">
     <h1>Houses</h1>
-    <div class="sort-buttons">
-      <button
-        :class="{ active: currentSortKey === 'price' }"
-        @click="sortBy('price')"
-      >
-        Price
-      </button>
-      <button
-        :class="{ active: currentSortKey === 'size' }"
-        @click="sortBy('size')"
-      >
-        Size
-      </button>
+    <div class="create-new-button">
+      <RouterLink to="/create">+ CREATE NEW</RouterLink>
     </div>
   </div>
 
-  <div class="search-input-wrapper">
+  <div class="search-and-sort-bar">
     <span class="search-icon-wrapper">
       <img
         src="@/components/icons/IconSearch.png"
@@ -38,7 +27,22 @@
         class="icon"
       />
     </span>
+    <div class="sort-buttons">
+      <button
+        :class="{ active: currentSortKey === 'price' }"
+        @click="sortBy('price')"
+      >
+        Price
+      </button>
+      <button
+        :class="{ active: currentSortKey === 'size' }"
+        @click="sortBy('size')"
+      >
+        Size
+      </button>
+    </div>
   </div>
+
   <div>
     <p v-if="searchInput && filteredHouses.length" class="search-results-info">
       {{ filteredHouses.length }} results found
@@ -125,11 +129,23 @@ const sortedHouses = computed(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: var(--spacing-xl) var(--spacing-md);
+  margin-top: var(--spacing-md);
 }
 
-.search-input-wrapper {
+.search-and-sort-bar {
   position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-sm);
+}
+
+.create-new-button a {
+  background-color: var(--color-element-primary);
+  color: var(--color-background-2);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius);
+  font-weight: var(--font-weight-bold);
+  font-size: 1rem;
 }
 
 .house-search-input {
@@ -140,6 +156,7 @@ const sortedHouses = computed(() => {
 
 .search-icon-wrapper,
 .clear-icon-wrapper {
+  display: flex;
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -151,7 +168,7 @@ const sortedHouses = computed(() => {
 }
 
 .clear-icon-wrapper {
-  right: 28.75rem;
+  right: 30rem;
   cursor: pointer;
 }
 
@@ -190,6 +207,9 @@ const sortedHouses = computed(() => {
 @media (max-width: 768px) {
   .error-message {
     font-size: 0.75rem;
+  }
+  .create-new-button a {
+    font-size: 0.667rem; /* 12px */
   }
 }
 </style>
