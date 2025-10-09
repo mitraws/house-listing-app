@@ -1,15 +1,13 @@
 <template>
-  <div>
-    <button class="back-button" @click="BackToOverview()">
-      <img
-        src="../components/icons/IconBackGrey.png"
-        alt="Back icon"
-        class="icon"
-      />
-      Back to overview
-    </button>
-  </div>
-  
+  <button class="back-button" @click="BackToOverview()">
+    <img
+      src="../components/icons/IconBackGrey.png"
+      alt="Back icon"
+      class="icon"
+    />
+    Back to overview
+  </button>
+
   <div v-if="loading">Loading...</div>
   <div v-if="error" class="error-message">{{ error }}</div>
   <div v-else-if="house">

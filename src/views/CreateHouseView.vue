@@ -75,25 +75,25 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { ref } from "vue";
+import { useRouter } from "vue-router";
 
 const router = useRouter();
 
 const form = ref({
-  street: '',
-  number: '',
-  addition: '',
-  zip: '',
-  city: '',
+  street: "",
+  number: "",
+  addition: "",
+  zip: "",
+  city: "",
   image: null,
   price: null,
   size: null,
-  hasGarage: '',
+  hasGarage: "",
   bedrooms: null,
   bathrooms: null,
-  constructionYear: '',
-  description: ''
+  constructionYear: "",
+  description: "",
 });
 
 const handleImageUpload = (event) => {
@@ -105,7 +105,7 @@ const createHouse = () => {
 };
 
 const BackToOverview = () => {
-  router.push('/');
+  router.push("/");
 };
 </script>
 

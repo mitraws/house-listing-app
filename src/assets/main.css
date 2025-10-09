@@ -21,10 +21,8 @@ nav {
 
 #app > header > .header-inner {
   align-items: center;
-  justify-content: flex-start;
   height: 3.4375rem;
-  max-width: var(--layout-max-width);
-  margin: 0 auto;
+
   padding: 0 var(--spacing-xxl);
 }
 
