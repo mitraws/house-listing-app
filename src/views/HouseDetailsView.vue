@@ -127,7 +127,7 @@ const BackToOverview = () => {
 }
 
 .listing-details {
-  padding: 20px;
+  padding: var(--spacing-md);
   background-color: var(--color-background-2);
   font-weight: var(--font-weight-semibold);
 }

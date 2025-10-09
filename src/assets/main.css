@@ -61,11 +61,8 @@ nav a.router-link-exact-active {
 }
 
 .sort-buttons {
-  display: flex;
   border-radius: var(--border-radius);
   overflow: hidden;
-  width: fit-content;
-  border: 1px solid var(--color-element-tertiary-2);
 }
 
 .sort-buttons button {
@@ -73,18 +70,13 @@ nav a.router-link-exact-active {
   border: none;
   background-color: var(--color-element-tertiary-2);
   color: var(--color-background-2);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
-  transition: background-color 0.2s;
-  font-size: 1.125rem;
+  font-size: 1rem;
 }
 
 .sort-buttons button.active {
   background-color: var(--color-element-primary);
-}
-
-.sort-buttons button:not(:last-child) {
-  border-right: 1px solid var(--color-element-tertiary-2);
 }
 
 .icon {
