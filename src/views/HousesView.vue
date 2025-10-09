@@ -5,7 +5,7 @@
       <RouterLink to="/create">
         <img
           src="@/components/icons/IconPlusWhite.png"
-          alt="Plus icon"
+          alt="Create icon"
           class="icon"
         />CREATE NEW</RouterLink
       >
