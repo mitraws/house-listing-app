@@ -9,6 +9,7 @@
       Back to overview
     </button>
   </div>
+  
   <div v-if="loading">Loading...</div>
   <div v-if="error" class="error-message">{{ error }}</div>
   <div v-else-if="house">
