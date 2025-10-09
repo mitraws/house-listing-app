@@ -64,6 +64,40 @@
           </div>
         </div>
 
+        <div class="form-group">
+          <label for="image">Upload picture (PNG or JPG)*</label>
+          <div class="upload-picture">
+            <label v-if="!hasUploaded" for="file-upload" class="upload-label">
+              <img :src="IconUpload" alt="Upload icon" class="icon" />
+            </label>
+            <div v-else class="uploaded-wrapper">
+              <img
+                :src="previewImage"
+                alt="Uploaded preview"
+                class="uploaded"
+              />
+
+              <button
+                type="button"
+                class="remove-btn"
+                @click.stop.prevent="removeImage"
+              >
+                <img
+                  :src="IconClearWhite"
+                  alt="Remove uploaded image"
+                  class="remove-icon"
+                />
+              </button>
+            </div>
+          </div>
+          <input
+            type="file"
+            id="file-upload"
+            class="hidden"
+            accept="image/png, image/jpeg"
+            @change="handleImageUpload"
+          />
+        </div>
 
         <div class="form-group">
           <label for="price">Price*</label>
@@ -143,6 +177,8 @@
 </template>
 
 <script setup>
+import IconClearWhite from "@/components/icons/IconClearWhite.png";
+import IconUpload from "@/components/icons/IconUpload.png";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 
@@ -164,8 +200,27 @@ const form = ref({
   description: "",
 });
 
+const previewImage = ref(null);
+const hasUploaded = ref(false);
+
 const handleImageUpload = (event) => {
-  form.value.image = event.target.files[0];
+  const file = event.target.files[0];
+  if (file) {
+    form.value.image = file;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      previewImage.value = e.target.result;
+      hasUploaded.value = true;
+    };
+    reader.readAsDataURL(file);
+  }
+};
+
+const removeImage = () => {
+  form.value.image = null;
+  previewImage.value = null;
+  hasUploaded.value = false;
 };
 
 const createHouse = () => {
@@ -200,6 +255,54 @@ const BackToOverview = () => {
 
 textarea {
   min-height: 8rem;
+}
+
+.upload-picture {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 108px;
+  height: 108px;
+  border: 2px dashed var(--color-element-tertiary-2);
+  cursor: pointer;
+  margin-bottom: var(--spacing-sm);
+}
+
+.uploaded-wrapper {
+  height: 100%;
+}
+
+.uploaded {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  transform: scale(1.15);
+}
+
+.remove-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hidden {
+  display: none;
 }
 
 .form-grid {
