@@ -310,4 +310,24 @@ textarea {
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
+
+.button-wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+button.post-button {
+  padding: var(--spacing-xs) var(--spacing-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-background-2);
+  background-color: var(--color-element-primary);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  margin-bottom: var(--spacing-sm);
+}
+
+button.post-button:hover {
+  background-color: #d34230;
+}
 </style>
