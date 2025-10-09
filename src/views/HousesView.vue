@@ -2,7 +2,13 @@
   <div class="page-title-bar">
     <h1>Houses</h1>
     <div class="create-new-button">
-      <RouterLink to="/create">+ CREATE NEW</RouterLink>
+      <RouterLink to="/create">
+        <img
+          src="@/components/icons/IconPlusWhite.png"
+          alt="Plus icon"
+          class="icon"
+        />CREATE NEW</RouterLink
+      >
     </div>
   </div>
 
@@ -140,12 +146,20 @@ const sortedHouses = computed(() => {
 }
 
 .create-new-button a {
+  display: flex;
+  align-items: center;
   background-color: var(--color-element-primary);
   color: var(--color-background-2);
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--border-radius);
   font-weight: var(--font-weight-bold);
   font-size: 1rem;
+}
+
+.create-new-button .icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: var(--spacing-xs);
 }
 
 .house-search-input {
