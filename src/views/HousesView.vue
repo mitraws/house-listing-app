@@ -63,7 +63,7 @@
   </div>
   <div v-if="loading">Loading...</div>
   <div v-if="error" class="error-message">{{ error }}</div>
-  <HouseCards v-else :houses="sortedHouses" />
+  <HouseCards v-else :houses="sortedHouses" @delete-house="handleDeleteHouse" />
 </template>
 
 <script setup>
@@ -80,6 +80,10 @@ const loading = ref(false);
 const error = ref(null);
 const searchInput = ref("");
 const currentSortKey = ref("price");
+
+const handleDeleteHouse = (id) => {
+  console.log("Delete event received from HouseCardItem for ID:", id);
+};
 
 const filteredHouses = computed(() => {
   if (searchInput.value) {

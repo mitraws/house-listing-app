@@ -16,7 +16,7 @@
           <RouterLink :to="`/houses/${house.id}/edit`" class="edit-button">
             <img :src="IconEdit" alt="Edit icon" class="icon" />
           </RouterLink>
-          <button class="delete-button">
+          <button class="delete-button" @click="handleDeleteClick">
             <img :src="IconDelete" alt="Delete icon" class="icon" />
           </button>
         </div>
@@ -112,6 +112,10 @@ onMounted(async () => {
 
 const BackToOverview = () => {
   router.push("/");
+};
+
+const handleDeleteClick = () => {
+  console.log("Delete button clicked for house ID:", props.id);
 };
 </script>
 

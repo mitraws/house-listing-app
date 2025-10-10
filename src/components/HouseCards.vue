@@ -12,12 +12,13 @@
       :size="house.size"
       :rooms="house.rooms"
       :isOwner="house.madeByMe"
+      @delete-house="handleDeleteHouse"
     />
   </div>
 </template>
 
 <script setup>
-import { defineProps } from "vue";
+import { defineEmits, defineProps } from "vue";
 import HouseCardItem from "./HouseCardItem.vue";
 
 const props = defineProps({
@@ -26,6 +27,12 @@ const props = defineProps({
     required: true,
   },
 });
+
+const emit = defineEmits(["delete-house"]);
+
+const handleDeleteHouse = (id) => {
+  emit("delete-house", id);
+};
 </script>
 
 <style scoped>

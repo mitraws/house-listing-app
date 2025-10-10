@@ -4,7 +4,12 @@
       <RouterLink :to="`/houses/${id}/edit`">
         <img :src="IconEdit" alt="Edit icon" class="icon" />
       </RouterLink>
-      <img :src="IconDelete" alt="Delete icon" class="icon" />
+      <img
+        :src="IconDelete"
+        alt="Delete icon"
+        class="icon"
+        @click.stop="handleDeleteClick(id)"
+      />
     </div>
     <img :src="image" alt="House image" class="house-image" />
 
@@ -40,6 +45,11 @@ import IconSize from "@/components/icons/IconSize.png";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
+const emit = defineEmits(["delete-house"]);
+
+const handleDeleteClick = (id) => {
+  emit("delete-house", id);
+};
 
 defineProps({
   image: String,
