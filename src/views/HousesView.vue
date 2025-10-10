@@ -3,11 +3,8 @@
     <h1>Houses</h1>
     <div class="create-new-button">
       <RouterLink to="/create">
-        <img
-          src="@/components/icons/IconPlusWhite.png"
-          alt="Create icon"
-          class="icon"
-        />CREATE NEW</RouterLink
+        <img :src="IconPlusWhite" alt="Create icon" class="icon" />CREATE
+        NEW</RouterLink
       >
     </div>
   </div>
@@ -15,11 +12,7 @@
   <div class="search-and-sort-bar">
     <div class="search-input-wrapper">
       <span class="search-icon-wrapper">
-        <img
-          src="@/components/icons/IconSearch.png"
-          alt="Search icon"
-          class="icon"
-        />
+        <img :src="IconSearch" alt="Search icon" class="icon" />
       </span>
 
       <input
@@ -30,11 +23,7 @@
       />
 
       <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
-        <img
-          src="@/components/icons/IconClear.png"
-          alt="Clear search icon"
-          class="icon"
-        />
+        <img :src="IconClear" alt="Clear search icon" class="icon" />
       </span>
     </div>
     <div class="sort-buttons">
@@ -62,7 +51,7 @@
       class="no-results-message"
     >
       <img
-        src="@/assets/imgEmptyHouses.png"
+        :src="imgEmptyHouses"
         alt="No houses found"
         class="empty-houses-image"
       />
@@ -74,11 +63,15 @@
   </div>
   <div v-if="loading">Loading...</div>
   <div v-if="error" class="error-message">{{ error }}</div>
-  <HouseCards v-else :houses="sortedHouses" />
+  <HouseCards v-else :houses="sortedHouses" @delete-house="handleDeleteHouse" />
 </template>
 
 <script setup>
 import { getHouses } from "@/api";
+import imgEmptyHouses from "@/assets/imgEmptyHouses.png";
+import IconClear from "@/components/icons/IconClear.png";
+import IconPlusWhite from "@/components/icons/IconPlusWhite.png";
+import IconSearch from "@/components/icons/IconSearch.png";
 import { computed, onMounted, ref } from "vue";
 import HouseCards from "../components/HouseCards.vue";
 
@@ -87,6 +80,10 @@ const loading = ref(false);
 const error = ref(null);
 const searchInput = ref("");
 const currentSortKey = ref("price");
+
+const handleDeleteHouse = (id) => {
+  console.log("Delete event received from HouseCardItem for ID:", id);
+};
 
 const filteredHouses = computed(() => {
   if (searchInput.value) {
@@ -210,12 +207,6 @@ const sortedHouses = computed(() => {
   font-size: 1.125rem;
 }
 
-@media (max-width: 768px) {
-  .no-results-message {
-    font-size: 0.875rem;
-  }
-}
-
 .empty-houses-image {
   max-width: 250px;
   height: auto;
@@ -234,6 +225,11 @@ const sortedHouses = computed(() => {
   .error-message {
     font-size: 0.75rem;
   }
+
+  .no-results-message {
+    font-size: 0.875rem;
+  }
+
   .create-new-button a {
     font-size: 0.667rem; /* 12px */
   }

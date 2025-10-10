@@ -3,7 +3,7 @@
     <HouseCardItem
       v-for="house in props.houses"
       :key="house.id"
-      :id="house.id"
+      :id="String(house.id)"
       :image="house.image"
       :location="house.location"
       :price="house.price"
@@ -11,12 +11,14 @@
       :city="house.location.city"
       :size="house.size"
       :rooms="house.rooms"
+      :isOwner="house.madeByMe"
+      @delete-house="handleDeleteHouse"
     />
   </div>
 </template>
 
 <script setup>
-import { defineProps } from "vue";
+import { defineEmits, defineProps } from "vue";
 import HouseCardItem from "./HouseCardItem.vue";
 
 const props = defineProps({
@@ -25,6 +27,12 @@ const props = defineProps({
     required: true,
   },
 });
+
+const emit = defineEmits(["delete-house"]);
+
+const handleDeleteHouse = (id) => {
+  emit("delete-house", id);
+};
 </script>
 
 <style scoped>

@@ -254,11 +254,11 @@
 </template>
 
 <script setup>
+import { createHouse as createHouseApi, uploadImage } from "@/api";
 import IconClearWhite from "@/components/icons/IconClearWhite.png";
 import IconUpload from "@/components/icons/IconUpload.png";
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
-import { createHouse as createHouseApi, uploadImage } from "@/api";
 
 const fileInput = ref(null);
 const isSubmitting = ref(false);
@@ -344,7 +344,7 @@ const removeImage = () => {
 const createHouse = async () => {
   if (validate()) {
     formError.value = null;
-    isSubmitting.value = true; // Disable button
+    isSubmitting.value = true;
 
     const formData = new FormData();
     for (const key in form.value) {
@@ -363,10 +363,11 @@ const createHouse = async () => {
       }
 
       router.push(`/houses/${newHouse.id}`);
-    } catch {
+    } catch (error) {
+      console.error("Error creating house:", error);
       formError.value = "Failed to create house. Please try again.";
     } finally {
-      isSubmitting.value = false; // Re-enable button
+      isSubmitting.value = false;
     }
   } else {
     formError.value = "Please fill in all required fields.";

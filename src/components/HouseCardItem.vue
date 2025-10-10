@@ -1,5 +1,16 @@
 <template>
-  <div class="house-card" @click="goToDetails(id)">
+  <div class="house-card" @click="goToDetails($event, id)">
+    <div v-if="isOwner" class="action-icons" @click.stop>
+      <RouterLink :to="`/houses/${id}/edit`">
+        <img :src="IconEdit" alt="Edit icon" class="icon" />
+      </RouterLink>
+      <img
+        :src="IconDelete"
+        alt="Delete icon"
+        class="icon"
+        @click.stop="handleDeleteClick(id)"
+      />
+    </div>
     <img :src="image" alt="House image" class="house-image" />
 
     <div class="listing-information">
@@ -9,26 +20,15 @@
 
       <div class="stats">
         <span class="stat">
-          <img
-            src="../components/icons/IconBed.png"
-            alt="Bed icon"
-            class="icon"
-          />
+          <img :src="IconBed" alt="Bed icon" class="icon" />
           {{ rooms.bedrooms }}
         </span>
         <span class="stat">
-          <img
-            src="../components/icons/IconBath.png"
-            alt="Bath icon"
-            class="icon"
-          />{{ rooms.bathrooms }}
+          <img :src="IconBath" alt="Bath icon" class="icon" />
+          {{ rooms.bathrooms }}
         </span>
         <span class="stat">
-          <img
-            src="../components/icons/IconSize.png"
-            alt="Size icon"
-            class="icon"
-          />{{ size }} m²
+          <img :src="IconSize" alt="Size icon" class="icon" />{{ size }} m²
         </span>
       </div>
     </div>
@@ -36,9 +36,19 @@
 </template>
 
 <script setup>
+import IconBath from "@/components/icons/IconBath.png";
+import IconBed from "@/components/icons/IconBed.png";
+import IconDelete from "@/components/icons/IconDelete.png";
+import IconEdit from "@/components/icons/IconEdit.png";
+import IconSize from "@/components/icons/IconSize.png";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
+const emit = defineEmits(["delete-house"]);
+
+const handleDeleteClick = (id) => {
+  emit("delete-house", id);
+};
 
 defineProps({
   image: String,
@@ -47,9 +57,13 @@ defineProps({
   size: Number,
   rooms: Object,
   id: String,
+  isOwner: Boolean,
 });
 
-const goToDetails = (id) => {
+const goToDetails = (event, id) => {
+  if (event.target.closest(".action-icons")) {
+    return;
+  }
   router.push({ name: "house-details", params: { id } });
 };
 </script>
@@ -87,6 +101,16 @@ const goToDetails = (id) => {
 
 .location {
   color: var(--color-element-tertiary-2);
+}
+
+.house-card {
+  position: relative;
+}
+
+.action-icons {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
 }
 
 @media (max-width: 768px) {
