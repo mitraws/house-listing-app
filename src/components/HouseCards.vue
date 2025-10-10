@@ -11,6 +11,7 @@
       :city="house.location.city"
       :size="house.size"
       :rooms="house.rooms"
+      :isOwner="house.madeByMe"
     />
   </div>
 </template>

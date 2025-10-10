@@ -1,5 +1,9 @@
 <template>
   <div class="house-card" @click="goToDetails(id)">
+    <div v-if="isOwner" class="action-icons">
+      <img :src="IconEdit" alt="Edit icon" class="icon" />
+      <img :src="IconDelete" alt="Delete icon" class="icon" />
+    </div>
     <img :src="image" alt="House image" class="house-image" />
 
     <div class="listing-information">
@@ -28,6 +32,8 @@
 <script setup>
 import IconBath from "@/components/icons/IconBath.png";
 import IconBed from "@/components/icons/IconBed.png";
+import IconDelete from "@/components/icons/IconDelete.png";
+import IconEdit from "@/components/icons/IconEdit.png";
 import IconSize from "@/components/icons/IconSize.png";
 import { useRouter } from "vue-router";
 
@@ -40,6 +46,7 @@ defineProps({
   size: Number,
   rooms: Object,
   id: String,
+  isOwner: Boolean,
 });
 
 const goToDetails = (id) => {
@@ -86,5 +93,24 @@ const goToDetails = (id) => {
   .listing-information {
     font-size: 0.75rem;
   }
+}
+
+.house-card {
+  position: relative; /* To allow absolute positioning of children */
+}
+
+.action-icons {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  display: flex;
+  gap: var(--spacing-xs);
+  z-index: 10; /* Ensure icons are above other content */
+}
+
+.action-icons .icon {
+  width: 20px; /* Adjust size as needed */
+  height: 20px; /* Adjust size as needed */
+  cursor: pointer;
 }
 </style>
