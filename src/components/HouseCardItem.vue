@@ -96,7 +96,7 @@ const goToDetails = (id) => {
 }
 
 .house-card {
-  position: relative; /* To allow absolute positioning of children */
+  position: relative;
 }
 
 .action-icons {
@@ -105,12 +105,12 @@ const goToDetails = (id) => {
   right: var(--spacing-sm);
   display: flex;
   gap: var(--spacing-xs);
-  z-index: 10; /* Ensure icons are above other content */
+  z-index: 10;
 }
 
 .action-icons .icon {
-  width: 20px; /* Adjust size as needed */
-  height: 20px; /* Adjust size as needed */
+  width: 20px;
+  height: 20px;
   cursor: pointer;
 }
 </style>
