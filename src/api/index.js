@@ -24,3 +24,14 @@ export const getHouseById = async (id) => {
   const data = await handleApiResponse(response).json();
   return data[0] || null;
 };
+
+export const createHouse = async (houseData) => {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "X-Api-Key": API_KEY,
+    },
+    body: houseData,
+  });
+  return handleApiResponse(response).json();
+};

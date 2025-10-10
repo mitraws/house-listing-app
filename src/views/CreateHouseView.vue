@@ -13,41 +13,41 @@
     <div class="form-content-wrapper">
       <form @submit.prevent="createHouse">
         <div class="form-group">
-          <label for="street">Street name*</label>
+          <label for="streetName">Street name*</label>
           <input
             type="text"
-            id="street"
-            v-model="form.street"
+            id="streetName"
+            v-model="form.streetName"
             placeholder="Enter the street name"
-            :class="{ error: errors.street }"
-            @blur="validate('street')"
+            :class="{ error: errors.streetName }"
+            @blur="validate('streetName')"
           />
-          <div v-if="errors.street" class="error-message">
-            {{ errors.street }}
+          <div v-if="errors.streetName" class="error-message">
+            {{ errors.streetName }}
           </div>
         </div>
 
         <div class="form-grid">
           <div class="form-group">
-            <label for="number">House number*</label>
+            <label for="houseNumber">House number*</label>
             <input
               type="text"
-              id="number"
-              v-model="form.number"
+              id="houseNumber"
+              v-model="form.houseNumber"
               placeholder="Enter house number"
-              :class="{ error: errors.number }"
-              @blur="validate('number')"
+              :class="{ error: errors.houseNumber }"
+              @blur="validate('houseNumber')"
             />
-            <div v-if="errors.number" class="error-message">
-              {{ errors.number }}
+            <div v-if="errors.houseNumber" class="error-message">
+              {{ errors.houseNumber }}
             </div>
           </div>
           <div class="form-group">
-            <label for="addition">Addition (optional)</label>
+            <label for="numberAddition">Addition (optional)</label>
             <input
               type="text"
-              id="addition"
-              v-model="form.addition"
+              id="numberAddition"
+              v-model="form.numberAddition"
               placeholder="e.g. A"
             />
           </div>
@@ -258,6 +258,7 @@ import IconClearWhite from "@/components/icons/IconClearWhite.png";
 import IconUpload from "@/components/icons/IconUpload.png";
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
+import { createHouse as createHouseApi } from "@/api";
 
 const fileInput = ref(null);
 
@@ -268,9 +269,9 @@ const BackToOverview = () => {
 };
 
 const form = ref({
-  street: "",
-  number: "",
-  addition: "",
+  streetName: "",
+  houseNumber: "",
+  numberAddition: "",
   zip: "",
   city: "",
   image: null,
@@ -288,7 +289,7 @@ const formError = ref(null);
 
 const isFormValid = computed(() => {
   const requiredFields = [
-    "street",
+    "streetName",
     "zip",
     "city",
     "image",
@@ -339,12 +340,36 @@ const removeImage = () => {
   validate("image");
 };
 
-const createHouse = () => {
+const createHouse = async () => {
   if (validate()) {
     formError.value = null;
-    console.log("Form is valid", form.value);
+
+    const formData = new FormData();
+
+    for (const key in form.value) {
+      if (key === "hasGarage") {
+        formData.append(key, String(form.value[key]));
+      } else if (key !== "image" && form.value[key] !== null) {
+        formData.append(key, form.value[key]);
+      }
+    }
+
+    for (let [key, value] of formData.entries()) {
+      console.log(`${key}: ${value}`);
+    }
+
+    try {
+      const newHouse = await createHouseApi(formData);
+
+      router.push(`/houses/${newHouse.id}`);
+    } catch (error) {
+      formError.value = "Failed to create house. Please try again.";
+
+      console.error("Error creating house:", error);
+    }
   } else {
     formError.value = "Please fill in all required fields.";
+
     console.log("Form is invalid", errors.value);
   }
 };
@@ -356,8 +381,8 @@ const validate = (field = null) => {
   const fieldsToValidate = field
     ? [field]
     : [
-        "street",
-        "number",
+        "streetName",
+        "houseNumber",
         "zip",
         "city",
         "price",
