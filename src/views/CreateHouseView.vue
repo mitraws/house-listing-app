@@ -363,15 +363,13 @@ const createHouse = async () => {
       }
 
       router.push(`/houses/${newHouse.id}`);
-    } catch (error) {
+    } catch {
       formError.value = "Failed to create house. Please try again.";
-      console.error("Error creating house:", error);
     } finally {
       isSubmitting.value = false; // Re-enable button
     }
   } else {
     formError.value = "Please fill in all required fields.";
-    console.log("Form is invalid", errors.value);
   }
 };
 

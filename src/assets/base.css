@@ -84,11 +84,6 @@ textarea {
   border-radius: var(--border-radius);
   padding: var(--spacing-xs) var(--spacing-sm);
   background-color: var(--color-background-2);
-}
-
-input,
-select,
-textarea {
   color: var(--color-text-primary);
 }
 
