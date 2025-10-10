@@ -1,6 +1,42 @@
 <template>
   <div class="page-title-bar">
     <h1>Houses</h1>
+    <div class="create-new-button">
+      <RouterLink to="/create">
+        <img
+          src="@/components/icons/IconPlusWhite.png"
+          alt="Create icon"
+          class="icon"
+        />CREATE NEW</RouterLink
+      >
+    </div>
+  </div>
+
+  <div class="search-and-sort-bar">
+    <div class="search-input-wrapper">
+      <span class="search-icon-wrapper">
+        <img
+          src="@/components/icons/IconSearch.png"
+          alt="Search icon"
+          class="icon"
+        />
+      </span>
+
+      <input
+        v-model="searchInput"
+        type="text"
+        placeholder="Search for a house"
+        class="house-search-input"
+      />
+
+      <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
+        <img
+          src="@/components/icons/IconClear.png"
+          alt="Clear search icon"
+          class="icon"
+        />
+      </span>
+    </div>
     <div class="sort-buttons">
       <button
         :class="{ active: currentSortKey === 'price' }"
@@ -17,28 +53,6 @@
     </div>
   </div>
 
-  <div class="search-input-wrapper">
-    <span class="search-icon-wrapper">
-      <img
-        src="@/components/icons/IconSearch.png"
-        alt="Search icon"
-        class="icon"
-      />
-    </span>
-    <input
-      v-model="searchInput"
-      type="text"
-      placeholder="Search for a house"
-      class="house-search-input"
-    />
-    <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
-      <img
-        src="@/components/icons/IconClear.png"
-        alt="Clear search icon"
-        class="icon"
-      />
-    </span>
-  </div>
   <div>
     <p v-if="searchInput && filteredHouses.length" class="search-results-info">
       {{ filteredHouses.length }} results found
@@ -125,34 +139,61 @@ const sortedHouses = computed(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: var(--spacing-xl) var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.create-new-button a {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-element-primary);
+  color: var(--color-background-2);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius);
+  font-weight: var(--font-weight-bold);
+  font-size: 1rem;
+}
+
+.create-new-button .icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: var(--spacing-xs);
+}
+
+.search-and-sort-bar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-sm);
 }
 
 .search-input-wrapper {
   position: relative;
+  width: 50%;
+  display: inline-block;
 }
 
 .house-search-input {
-  width: 50%;
-  padding: var(--spacing-xs) var(--spacing-xl);
+  width: 100%;
   background-color: var(--color-element-tertiary-1);
+  padding: var(--spacing-xs) var(--spacing-xl);
 }
 
 .search-icon-wrapper,
 .clear-icon-wrapper {
   position: absolute;
   top: 50%;
+  display: flex;
   transform: translateY(-50%);
 }
 
 .search-icon-wrapper {
-  left: 5.75rem;
   pointer-events: none;
+  left: var(--spacing-xs);
 }
 
 .clear-icon-wrapper {
-  right: 28.75rem;
   cursor: pointer;
+  right: var(--spacing-xs);
 }
 
 .search-results-info {
@@ -162,7 +203,9 @@ const sortedHouses = computed(() => {
 
 .no-results-message {
   text-align: center;
-  margin-top: var(--spacing-xxl);
+  position: fixed;
+  top: 40%;
+  left: 40%;
   color: var(--color-text-secondary);
   font-size: 1.125rem;
 }
@@ -190,6 +233,9 @@ const sortedHouses = computed(() => {
 @media (max-width: 768px) {
   .error-message {
     font-size: 0.75rem;
+  }
+  .create-new-button a {
+    font-size: 0.667rem; /* 12px */
   }
 }
 </style>

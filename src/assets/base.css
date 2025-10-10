@@ -26,7 +26,7 @@
   --spacing-md: 1.5rem;
   --spacing-lg: 2rem;
   --spacing-xl: 2.5rem;
-  --spacing-xxl: 5rem;
+  --spacing-xxl: 10rem;
 
   --border-radius: 8px;
 }
@@ -72,18 +72,30 @@ a {
 h1 {
   font-family: "Montserrat", sans-serif;
   font-weight: var(--font-weight-bold);
-  font-size: 2rem;
+  font-size: 1.778rem;
   color: var(--color-heading);
 }
 
-input[type="text"] {
-  font-size: 0.875rem;
+input,
+select,
+textarea {
+  font-size: 0.778rem;
   border: none;
   border-radius: var(--border-radius);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-background-2);
+  color: var(--color-text-primary);
 }
 
-input[type="text"]:focus {
+input:focus,
+select:focus,
+textarea:focus {
   outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-element-tertiary-2);
 }
 
 @media (max-width: 768px) {

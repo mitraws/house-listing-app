@@ -1,14 +1,13 @@
 <template>
-  <div>
-    <button class="back-button" @click="BackToOverview()">
-      <img
-        src="../components/icons/IconBackGrey.png"
-        alt="Back icon"
-        class="icon"
-      />
-      Back to overview
-    </button>
-  </div>
+  <button class="back-button" @click="BackToOverview()">
+    <img
+      src="../components/icons/IconBackGrey.png"
+      alt="Back icon"
+      class="icon"
+    />
+    Back to overview
+  </button>
+
   <div v-if="loading">Loading...</div>
   <div v-if="error" class="error-message">{{ error }}</div>
   <div v-else-if="house">
@@ -127,7 +126,7 @@ const BackToOverview = () => {
 }
 
 .listing-details {
-  padding: 20px;
+  padding: var(--spacing-md);
   background-color: var(--color-background-2);
   font-weight: var(--font-weight-semibold);
 }
