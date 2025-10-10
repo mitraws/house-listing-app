@@ -83,6 +83,13 @@ textarea {
   border: none;
   border-radius: var(--border-radius);
   padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-background-2);
+}
+
+input,
+select,
+textarea {
+  color: var(--color-text-primary);
 }
 
 input:focus,
@@ -94,14 +101,6 @@ textarea:focus {
 input::placeholder,
 textarea::placeholder {
   color: var(--color-element-tertiary-2);
-}
-
-select:invalid {
-  color: var(--color-element-tertiary-2); /* placeholder color */
-}
-
-select {
-  color: var(--color-text-primary);
 }
 
 @media (max-width: 768px) {
