@@ -35,3 +35,21 @@ export const createHouse = async (houseData) => {
   });
   return handleApiResponse(response).json();
 };
+
+export const uploadImage = async (houseId, imageFile) => {
+  const formData = new FormData();
+  formData.append("image", imageFile);
+
+  const response = await fetch(`${API_URL}/${houseId}/upload`, {
+    method: "POST",
+    headers: {
+      "X-Api-Key": API_KEY,
+    },
+    body: formData,
+  });
+  const apiResponse = handleApiResponse(response);
+  if (apiResponse.status === 204) {
+    return; // No content to parse
+  }
+  return apiResponse.json();
+};

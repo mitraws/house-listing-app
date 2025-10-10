@@ -241,8 +241,8 @@
             <button
               type="submit"
               class="post-button"
-              :disabled="!isFormValid"
-              :class="{ 'btn-disabled': !isFormValid }"
+              :disabled="!isFormValid || isSubmitting"
+              :class="{ 'btn-disabled': !isFormValid || isSubmitting }"
             >
               Post
             </button>
@@ -258,9 +258,10 @@ import IconClearWhite from "@/components/icons/IconClearWhite.png";
 import IconUpload from "@/components/icons/IconUpload.png";
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
-import { createHouse as createHouseApi } from "@/api";
+import { createHouse as createHouseApi, uploadImage } from "@/api";
 
 const fileInput = ref(null);
+const isSubmitting = ref(false);
 
 const router = useRouter();
 
@@ -343,9 +344,9 @@ const removeImage = () => {
 const createHouse = async () => {
   if (validate()) {
     formError.value = null;
+    isSubmitting.value = true; // Disable button
 
     const formData = new FormData();
-
     for (const key in form.value) {
       if (key === "hasGarage") {
         formData.append(key, String(form.value[key]));
@@ -354,22 +355,22 @@ const createHouse = async () => {
       }
     }
 
-    for (let [key, value] of formData.entries()) {
-      console.log(`${key}: ${value}`);
-    }
-
     try {
       const newHouse = await createHouseApi(formData);
+
+      if (form.value.image) {
+        await uploadImage(newHouse.id, form.value.image);
+      }
 
       router.push(`/houses/${newHouse.id}`);
     } catch (error) {
       formError.value = "Failed to create house. Please try again.";
-
       console.error("Error creating house:", error);
+    } finally {
+      isSubmitting.value = false; // Re-enable button
     }
   } else {
     formError.value = "Please fill in all required fields.";
-
     console.log("Form is invalid", errors.value);
   }
 };
