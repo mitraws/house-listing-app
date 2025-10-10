@@ -12,7 +12,7 @@
     <div class="listing-details">
       <div class="detail-header">
         <h1 class="address">{{ house.location.street }}</h1>
-        <div v-if="house.madeByMe" class="action-buttons">
+        <div v-if="house.madeByMe" class="action-icons">
           <RouterLink :to="`/houses/${house.id}/edit`" class="edit-button">
             <img :src="IconEdit" alt="Edit icon" class="icon" />
           </RouterLink>

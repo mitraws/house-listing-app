@@ -111,9 +111,6 @@ const goToDetails = (event, id) => {
   position: absolute;
   top: var(--spacing-sm);
   right: var(--spacing-sm);
-  display: flex;
-  gap: var(--spacing-xs);
-  z-index: 10;
 }
 
 @media (max-width: 768px) {

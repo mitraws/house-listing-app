@@ -82,6 +82,13 @@ nav a.router-link-exact-active {
   display: inline-block;
 }
 
+.action-icons {
+  display: flex;
+  gap: var(--spacing-sm);
+  z-index: 10;
+  align-items: baseline;
+}
+
 .stats {
   display: flex;
   flex-wrap: wrap;
