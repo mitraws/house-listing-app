@@ -14,7 +14,17 @@
     <img :src="house.image" alt="House image" class="house-image" />
 
     <div class="listing-details">
-      <h1 class="address">{{ house.location.street }}</h1>
+      <div class="detail-header">
+        <h1 class="address">{{ house.location.street }}</h1>
+        <div v-if="house.madeByMe" class="action-buttons">
+          <RouterLink :to="`/houses/${house.id}/edit`" class="edit-button">
+            <img :src="IconEdit" alt="Edit icon" class="icon" />
+          </RouterLink>
+          <button class="delete-button">
+            <img :src="IconDelete" alt="Delete icon" class="icon" />
+          </button>
+        </div>
+      </div>
       <div class="stats">
         <span class="stat">
           <img
@@ -86,6 +96,8 @@
 
 <script setup>
 import { getHouseById } from "@/api";
+import IconDelete from "@/components/icons/IconDelete.png";
+import IconEdit from "@/components/icons/IconEdit.png";
 import { defineProps, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 
@@ -133,5 +145,16 @@ const BackToOverview = () => {
 
 .stat {
   margin-bottom: var(--spacing-sm);
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.delete-button {
+  all: unset;
 }
 </style>
