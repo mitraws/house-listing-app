@@ -1,10 +1,6 @@
 <template>
   <button class="back-button" @click="BackToOverview()">
-    <img
-      src="../components/icons/IconBackGrey.png"
-      alt="Back icon"
-      class="icon"
-    />
+    <img :src="IconBackGrey" alt="Back icon" class="icon" />
     Back to overview
   </button>
 
@@ -27,33 +23,24 @@
       </div>
       <div class="stats">
         <span class="stat">
-          <img
-            src="../components/icons/IconLocation.png"
-            alt="Location icon"
-            class="icon"
-          />{{ house.location.zip }} {{ house.location.city }}
+          <img :src="IconLocation" alt="Location icon" class="icon" />{{
+            house.location.zip
+          }}
+          {{ house.location.city }}
         </span>
       </div>
       <div class="stats">
         <span class="stat">
-          <img
-            src="../components/icons/IconPrice.png"
-            alt="Price icon"
-            class="icon"
-          />
+          <img :src="IconPrice" alt="Price icon" class="icon" />
           € {{ house.price.toLocaleString() }}
         </span>
         <span class="stat">
-          <img
-            src="../components/icons/IconSize.png"
-            alt="Size icon"
-            class="icon"
-          />
+          <img :src="IconSize" alt="Size icon" class="icon" />
           {{ house.size }} m²
         </span>
         <span class="stat">
           <img
-            src="../components/icons/IconConstructionYear.png"
+            :src="IconConstructionYear"
             alt="Construction year icon"
             class="icon"
           />
@@ -62,26 +49,16 @@
       </div>
       <div class="stats">
         <span class="stat">
-          <img
-            src="../components/icons/IconBed.png"
-            alt="Bed icon"
-            class="icon"
-          />
+          <img :src="IconBed" alt="Bed icon" class="icon" />
           {{ house.rooms.bedrooms }}
         </span>
         <span class="stat">
-          <img
-            src="../components/icons/IconBath.png"
-            alt="bath icon"
-            class="icon"
-          />{{ house.rooms.bathrooms }}
+          <img :src="IconBath" alt="bath icon" class="icon" />{{
+            house.rooms.bathrooms
+          }}
         </span>
         <span class="stat">
-          <img
-            src="../components/icons/IconGarage.png"
-            alt="Garage icon"
-            class="icon"
-          />
+          <img :src="IconGarage" alt="Garage icon" class="icon" />
           {{ house.hasGarage ? "Yes" : "No" }}
         </span>
       </div>
@@ -96,8 +73,16 @@
 
 <script setup>
 import { getHouseById } from "@/api";
+import IconBackGrey from "@/components/icons/IconBackGrey.png";
+import IconBath from "@/components/icons/IconBath.png";
+import IconBed from "@/components/icons/IconBed.png";
+import IconConstructionYear from "@/components/icons/IconConstructionYear.png";
 import IconDelete from "@/components/icons/IconDelete.png";
 import IconEdit from "@/components/icons/IconEdit.png";
+import IconGarage from "@/components/icons/IconGarage.png";
+import IconLocation from "@/components/icons/IconLocation.png";
+import IconPrice from "@/components/icons/IconPrice.png";
+import IconSize from "@/components/icons/IconSize.png";
 import { defineProps, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 

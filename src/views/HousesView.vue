@@ -3,11 +3,8 @@
     <h1>Houses</h1>
     <div class="create-new-button">
       <RouterLink to="/create">
-        <img
-          src="@/components/icons/IconPlusWhite.png"
-          alt="Create icon"
-          class="icon"
-        />CREATE NEW</RouterLink
+        <img :src="IconPlusWhite" alt="Create icon" class="icon" />CREATE
+        NEW</RouterLink
       >
     </div>
   </div>
@@ -15,11 +12,7 @@
   <div class="search-and-sort-bar">
     <div class="search-input-wrapper">
       <span class="search-icon-wrapper">
-        <img
-          src="@/components/icons/IconSearch.png"
-          alt="Search icon"
-          class="icon"
-        />
+        <img :src="IconSearch" alt="Search icon" class="icon" />
       </span>
 
       <input
@@ -30,11 +23,7 @@
       />
 
       <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
-        <img
-          src="@/components/icons/IconClear.png"
-          alt="Clear search icon"
-          class="icon"
-        />
+        <img :src="IconClear" alt="Clear search icon" class="icon" />
       </span>
     </div>
     <div class="sort-buttons">
@@ -62,7 +51,7 @@
       class="no-results-message"
     >
       <img
-        src="@/assets/imgEmptyHouses.png"
+        :src="imgEmptyHouses"
         alt="No houses found"
         class="empty-houses-image"
       />
@@ -79,6 +68,10 @@
 
 <script setup>
 import { getHouses } from "@/api";
+import imgEmptyHouses from "@/assets/imgEmptyHouses.png";
+import IconClear from "@/components/icons/IconClear.png";
+import IconPlusWhite from "@/components/icons/IconPlusWhite.png";
+import IconSearch from "@/components/icons/IconSearch.png";
 import { computed, onMounted, ref } from "vue";
 import HouseCards from "../components/HouseCards.vue";
 
