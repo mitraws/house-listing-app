@@ -1,7 +1,9 @@
 <template>
-  <div class="house-card" @click="goToDetails(id)">
-    <div v-if="isOwner" class="action-icons">
-      <img :src="IconEdit" alt="Edit icon" class="icon" />
+  <div class="house-card" @click="goToDetails($event, id)">
+    <div v-if="isOwner" class="action-icons" @click.stop>
+      <RouterLink :to="`/houses/${id}/edit`">
+        <img :src="IconEdit" alt="Edit icon" class="icon" />
+      </RouterLink>
       <img :src="IconDelete" alt="Delete icon" class="icon" />
     </div>
     <img :src="image" alt="House image" class="house-image" />
@@ -49,7 +51,10 @@ defineProps({
   isOwner: Boolean,
 });
 
-const goToDetails = (id) => {
+const goToDetails = (event, id) => {
+  if (event.target.closest(".action-icons")) {
+    return;
+  }
   router.push({ name: "house-details", params: { id } });
 };
 </script>

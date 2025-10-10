@@ -3,7 +3,7 @@
     <HouseCardItem
       v-for="house in props.houses"
       :key="house.id"
-      :id="house.id"
+      :id="String(house.id)"
       :image="house.image"
       :location="house.location"
       :price="house.price"
