@@ -23,9 +23,8 @@
       </div>
       <div class="stats">
         <span class="stat">
-          <img :src="IconLocation" alt="Location icon" class="icon" />{{
-            house.location.zip
-          }}
+          <img :src="IconLocation" alt="Location icon" class="icon" />
+          {{ house.location.zip }}
           {{ house.location.city }}
         </span>
       </div>
@@ -53,9 +52,8 @@
           {{ house.rooms.bedrooms }}
         </span>
         <span class="stat">
-          <img :src="IconBath" alt="bath icon" class="icon" />{{
-            house.rooms.bathrooms
-          }}
+          <img :src="IconBath" alt="bath icon" class="icon" />
+          {{ house.rooms.bathrooms }}
         </span>
         <span class="stat">
           <img :src="IconGarage" alt="Garage icon" class="icon" />

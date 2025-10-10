@@ -207,12 +207,6 @@ const sortedHouses = computed(() => {
   font-size: 1.125rem;
 }
 
-@media (max-width: 768px) {
-  .no-results-message {
-    font-size: 0.875rem;
-  }
-}
-
 .empty-houses-image {
   max-width: 250px;
   height: auto;
@@ -231,6 +225,11 @@ const sortedHouses = computed(() => {
   .error-message {
     font-size: 0.75rem;
   }
+
+  .no-results-message {
+    font-size: 0.875rem;
+  }
+
   .create-new-button a {
     font-size: 0.667rem; /* 12px */
   }

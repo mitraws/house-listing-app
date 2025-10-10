@@ -24,9 +24,8 @@
           {{ rooms.bedrooms }}
         </span>
         <span class="stat">
-          <img :src="IconBath" alt="Bath icon" class="icon" />{{
-            rooms.bathrooms
-          }}
+          <img :src="IconBath" alt="Bath icon" class="icon" />
+          {{ rooms.bathrooms }}
         </span>
         <span class="stat">
           <img :src="IconSize" alt="Size icon" class="icon" />{{ size }} m²
@@ -104,12 +103,6 @@ const goToDetails = (event, id) => {
   color: var(--color-element-tertiary-2);
 }
 
-@media (max-width: 768px) {
-  .listing-information {
-    font-size: 0.75rem;
-  }
-}
-
 .house-card {
   position: relative;
 }
@@ -123,9 +116,9 @@ const goToDetails = (event, id) => {
   z-index: 10;
 }
 
-.action-icons .icon {
-  width: 20px;
-  height: 20px;
-  cursor: pointer;
+@media (max-width: 768px) {
+  .listing-information {
+    font-size: 0.75rem;
+  }
 }
 </style>
