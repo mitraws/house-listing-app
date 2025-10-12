@@ -111,28 +111,4 @@ const handleFormSubmit = async (formDataFromForm) => {
 };
 </script>
 
-<style scoped>
-.background-image-container {
-  max-width: none !important;
-  background-image: url("@/assets/imgBackground.png");
-  background-size: cover;
-  background-attachment: fixed;
-}
-
-.form-content-wrapper {
-  max-width: 20rem;
-  font-size: 0.778rem;
-  margin-top: var(--spacing-sm);
-}
-
-.form-content-wrapper input,
-.form-content-wrapper select,
-.form-content-wrapper textarea {
-  width: 100%;
-  margin-bottom: var(--spacing-sm);
-}
-
-textarea {
-  min-height: 8rem;
-}
-</style>
+<style scoped></style>
