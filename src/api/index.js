@@ -68,3 +68,11 @@ export const updateHouse = async (houseId, houseData) => {
   }
   return apiResponse.json();
 };
+
+export const deleteHouse = async (houseId) => {
+  const response = await fetch(`${API_URL}/${houseId}`, {
+    method: "DELETE",
+    headers: API_HEADERS,
+  });
+  return handleApiResponse(response);
+};
