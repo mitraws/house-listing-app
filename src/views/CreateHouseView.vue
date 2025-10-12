@@ -25,15 +25,13 @@ import { createHouse as createHouseApi, uploadImage } from "@/api";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import HouseForm from "@/components/HouseForm.vue";
+import { useNavigation } from "@/composables/useNavigation";
+
+const router = useRouter();
+const { BackToOverview } = useNavigation();
 
 const isSubmitting = ref(false);
 const formError = ref(null);
-
-const router = useRouter();
-
-const BackToOverview = () => {
-  router.push("/");
-};
 
 const handleFormSubmit = async (formDataFromForm) => {
   formError.value = null;

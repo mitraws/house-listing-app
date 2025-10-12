@@ -82,9 +82,9 @@ import IconLocation from "@/components/icons/IconLocation.png";
 import IconPrice from "@/components/icons/IconPrice.png";
 import IconSize from "@/components/icons/IconSize.png";
 import { defineProps, onMounted, ref } from "vue";
-import { useRouter } from "vue-router";
+import { useNavigation } from "@/composables/useNavigation";
 
-const router = useRouter();
+const { BackToOverview } = useNavigation();
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -107,10 +107,6 @@ onMounted(async () => {
     loading.value = false;
   }
 });
-
-const BackToOverview = () => {
-  router.push("/");
-};
 
 const handleDeleteClick = () => {
   console.log("Delete button clicked for house ID:", props.id);
