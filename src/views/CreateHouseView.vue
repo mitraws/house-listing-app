@@ -26,6 +26,7 @@ import { ref } from "vue";
 import { useRouter } from "vue-router";
 import HouseForm from "@/components/HouseForm.vue";
 import { useNavigation } from "@/composables/useNavigation";
+import { createHouseFormData } from "@/utils/formDataHelper";
 
 const router = useRouter();
 const { BackToOverview } = useNavigation();
@@ -37,14 +38,7 @@ const handleFormSubmit = async (formDataFromForm) => {
   formError.value = null;
   isSubmitting.value = true;
 
-  const formData = new FormData();
-  for (const key in formDataFromForm) {
-    if (key === "hasGarage") {
-      formData.append(key, String(formDataFromForm[key]));
-    } else if (key !== "image" && formDataFromForm[key] !== null) {
-      formData.append(key, formDataFromForm[key]);
-    }
-  }
+  const formData = createHouseFormData(formDataFromForm);
 
   try {
     const newHouse = await createHouseApi(formData);
