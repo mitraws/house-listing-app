@@ -53,3 +53,18 @@ export const uploadImage = async (houseId, imageFile) => {
   }
   return apiResponse.json();
 };
+
+export const updateHouse = async (houseId, houseData) => {
+  const response = await fetch(`${API_URL}/${houseId}`, {
+    method: "POST", // The API expects POST for update, not PUT
+    headers: {
+      "X-Api-Key": API_KEY,
+    },
+    body: houseData,
+  });
+  const apiResponse = handleApiResponse(response);
+  if (apiResponse.status === 204) {
+    return; // No content to parse
+  }
+  return apiResponse.json();
+};
