@@ -1,5 +1,8 @@
 <script setup>
 import { RouterLink, RouterView } from "vue-router";
+import { useHouseStore } from "@/stores/houseStore";
+
+const houseStore = useHouseStore();
 </script>
 
 <template>
@@ -13,4 +16,8 @@ import { RouterLink, RouterView } from "vue-router";
     </div>
   </header>
   <RouterView />
+
+  <div v-if="houseStore.isLoadingRoute" class="loading-overlay">
+    <div class="spinner"></div>
+  </div>
 </template>
