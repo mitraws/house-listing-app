@@ -37,7 +37,7 @@ export function useDeleteHouse(router, onSuccessCallback) {
 
   const handleCancelDelete = () => {
     isModalVisible.value = false;
-    houseToDeleteId.value = null; 
+    houseToDeleteId.value = null;
   };
 
   return {
