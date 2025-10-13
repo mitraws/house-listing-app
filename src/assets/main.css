@@ -173,3 +173,30 @@ textarea.error::placeholder {
 textarea {
   min-height: 8rem;
 }
+
+.btn {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: var(--font-weight-bold);
+  font-size: 1.125rem; /* 18px desktop */
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--color-element-primary);
+  color: var(--color-background-2);
+}
+
+.btn-primary:hover {
+  background-color: #d34230;
+}
+
+.btn-secondary {
+  background-color: var(--color-element-secondary);
+  color: var(--color-background-2);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-element-tertiary-1);
+}
