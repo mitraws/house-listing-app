@@ -67,10 +67,22 @@
       </div>
     </div>
   </div>
+
+  <ConfirmationModal
+    :isVisible="isModalVisible"
+    title="Delete listing"
+    message="Are you sure you want to delete this listing?"
+    subMessage="This action cannot be undone."
+    confirmText="YES, DELETE"
+    cancelText="GO BACK"
+    @confirm="handleConfirmDelete"
+    @cancel="handleCancelDelete"
+  />
 </template>
 
 <script setup>
-import { getHouseById } from "@/api";
+import { deleteHouse, getHouseById } from "@/api";
+import { useRouter } from "vue-router";
 import IconBackGrey from "@/components/icons/IconBackGrey.png";
 import IconBath from "@/components/icons/IconBath.png";
 import IconBed from "@/components/icons/IconBed.png";
@@ -82,9 +94,13 @@ import IconLocation from "@/components/icons/IconLocation.png";
 import IconPrice from "@/components/icons/IconPrice.png";
 import IconSize from "@/components/icons/IconSize.png";
 import { defineProps, onMounted, ref } from "vue";
+import ConfirmationModal from "@/components/ConfirmationModal.vue";
 import { useNavigation } from "@/composables/useNavigation";
 
+const isModalVisible = ref(false);
+
 const { BackToOverview } = useNavigation();
+const router = useRouter();
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -109,7 +125,22 @@ onMounted(async () => {
 });
 
 const handleDeleteClick = () => {
-  console.log("Delete button clicked for house ID:", props.id);
+  isModalVisible.value = true;
+};
+
+const handleConfirmDelete = async () => {
+  isModalVisible.value = false;
+  try {
+    await deleteHouse(props.id);
+    router.push("/");
+  } catch (err) {
+    console.error("Error deleting house:", err);
+    error.value = "Failed to delete house. Please try again.";
+  }
+};
+
+const handleCancelDelete = () => {
+  isModalVisible.value = false;
 };
 </script>
 
@@ -139,5 +170,6 @@ const handleDeleteClick = () => {
 
 .delete-button {
   all: unset;
+  cursor: pointer;
 }
 </style>
