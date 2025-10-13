@@ -45,9 +45,6 @@ const route = useRoute();
 const { BackToOverview } = useNavigation();
 const houseStore = useHouseStore();
 
-onMounted(() => {
-  houseStore.fetchHouseById(route.params.id);
-});
 
 const formattedHouseData = computed(() => {
   if (!houseStore.house) return null;

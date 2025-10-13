@@ -14,6 +14,7 @@ export const useHouseStore = defineStore("house", {
     house: null,
     loading: false,
     error: null,
+    isLoadingRoute: false,
   }),
   actions: {
     async fetchHouses() {

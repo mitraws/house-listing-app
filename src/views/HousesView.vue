@@ -142,7 +142,7 @@ const clearSearch = () => {
   searchInput.value = "";
 };
 
-onMounted(houseStore.fetchHouses);
+
 </script>
 
 <style scoped>
