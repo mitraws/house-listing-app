@@ -62,18 +62,40 @@
     </div>
   </div>
   <div v-if="loading">Loading...</div>
-  <div v-if="error" class="error-message">{{ error }}</div>
-  <HouseCards v-else :houses="sortedHouses" @delete-house="handleDeleteHouse" />
+  <div v-if="error || deleteError" class="error-message">
+    {{ error || deleteError }}
+  </div>
+  <HouseCards
+    v-if="!loading && !error && !deleteError"
+    :houses="sortedHouses"
+    @delete-house="handleDeleteClick"
+  />
+
+  <ConfirmationModal
+    :isVisible="deleteModalVisible"
+    title="Delete listing"
+    message="Are you sure you want to delete this listing?"
+    subMessage="This action cannot be undone."
+    confirmText="YES, DELETE"
+    cancelText="GO BACK"
+    @confirm="handleConfirmDelete"
+    @cancel="handleCancelDelete"
+  />
 </template>
 
 <script setup>
 import { getHouses } from "@/api";
 import imgEmptyHouses from "@/assets/imgEmptyHouses.png";
+import ConfirmationModal from "@/components/ConfirmationModal.vue";
+import HouseCards from "@/components/HouseCards.vue";
 import IconClear from "@/components/icons/IconClear.png";
 import IconPlusWhite from "@/components/icons/IconPlusWhite.png";
 import IconSearch from "@/components/icons/IconSearch.png";
+import { useDeleteHouse } from "@/composables/useDeleteHouse";
 import { computed, onMounted, ref } from "vue";
-import HouseCards from "../components/HouseCards.vue";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 
 const houses = ref([]);
 const loading = ref(false);
@@ -81,54 +103,58 @@ const error = ref(null);
 const searchInput = ref("");
 const currentSortKey = ref("price");
 
-const handleDeleteHouse = (id) => {
-  console.log("Delete event received from HouseCardItem for ID:", id);
-};
-
-const filteredHouses = computed(() => {
-  if (searchInput.value) {
-    return houses.value.filter((house) => {
-      const city = house.location?.city?.toLowerCase() || "";
-      const street = house.location?.street?.toLowerCase() || "";
-      const query = searchInput.value.toLowerCase();
-
-      return city.includes(query) || street.includes(query);
-    });
-  }
-  return houses.value;
-});
-
-const clearSearch = () => {
-  searchInput.value = "";
-};
-
-onMounted(async () => {
-  error.value = houses.value = null;
+const fetchHouses = async () => {
   loading.value = true;
-
+  error.value = null;
   try {
     houses.value = await getHouses();
-  } catch (error) {
-    console.error("Error fetching houses:", error);
-    error.value = error.toString();
+  } catch (err) {
+    error.value = "Failed to fetch houses.";
+    console.error(err);
   } finally {
     loading.value = false;
   }
-});
-
-const sortBy = (key) => {
-  currentSortKey.value = key;
 };
+
+const {
+  isModalVisible: deleteModalVisible,
+  deleteError,
+  handleDeleteClick,
+  handleConfirmDelete,
+  handleCancelDelete,
+} = useDeleteHouse(router, fetchHouses);
+
+const filteredHouses = computed(() => {
+  if (!searchInput.value) {
+    return houses.value;
+  }
+  const query = searchInput.value.toLowerCase();
+  return houses.value.filter((house) => {
+    const city = house.location?.city?.toLowerCase() || "";
+    const street = house.location?.street?.toLowerCase() || "";
+    return city.includes(query) || street.includes(query);
+  });
+});
 
 const sortedHouses = computed(() => {
   const housesCopy = [...filteredHouses.value];
   if (currentSortKey.value === "price") {
     return housesCopy.sort((a, b) => a.price - b.price);
   } else if (currentSortKey.value === "size") {
-    return housesCopy.sort((a, b) => a.size - b.size);
+    return housesCopy.sort((a, b) => b.size - a.size);
   }
   return housesCopy;
 });
+
+const sortBy = (key) => {
+  currentSortKey.value = key;
+};
+
+const clearSearch = () => {
+  searchInput.value = "";
+};
+
+onMounted(fetchHouses);
 </script>
 
 <style scoped>

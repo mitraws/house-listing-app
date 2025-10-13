@@ -5,7 +5,9 @@
   </button>
 
   <div v-if="loading">Loading...</div>
-  <div v-if="error" class="error-message">{{ error }}</div>
+  <div v-if="error || deleteError" class="error-message">
+    {{ error || deleteError }}
+  </div>
   <div v-else-if="house">
     <img :src="house.image" alt="House image" class="house-image" />
 
@@ -16,7 +18,7 @@
           <RouterLink :to="`/houses/${house.id}/edit`" class="edit-button">
             <img :src="IconEdit" alt="Edit icon" class="icon" />
           </RouterLink>
-          <button class="delete-button" @click="handleDeleteClick">
+          <button class="delete-button" @click="handleDeleteClick(props.id)">
             <img :src="IconDelete" alt="Delete icon" class="icon" />
           </button>
         </div>
@@ -67,10 +69,22 @@
       </div>
     </div>
   </div>
+
+  <ConfirmationModal
+    :isVisible="deleteModalVisible"
+    title="Delete listing"
+    message="Are you sure you want to delete this listing?"
+    subMessage="This action cannot be undone."
+    confirmText="YES, DELETE"
+    cancelText="GO BACK"
+    @confirm="handleConfirmDelete"
+    @cancel="handleCancelDelete"
+  />
 </template>
 
 <script setup>
 import { getHouseById } from "@/api";
+import ConfirmationModal from "@/components/ConfirmationModal.vue";
 import IconBackGrey from "@/components/icons/IconBackGrey.png";
 import IconBath from "@/components/icons/IconBath.png";
 import IconBed from "@/components/icons/IconBed.png";
@@ -81,10 +95,13 @@ import IconGarage from "@/components/icons/IconGarage.png";
 import IconLocation from "@/components/icons/IconLocation.png";
 import IconPrice from "@/components/icons/IconPrice.png";
 import IconSize from "@/components/icons/IconSize.png";
-import { defineProps, onMounted, ref } from "vue";
+import { useDeleteHouse } from "@/composables/useDeleteHouse";
 import { useNavigation } from "@/composables/useNavigation";
+import { defineProps, onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
 
 const { BackToOverview } = useNavigation();
+const router = useRouter();
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -108,9 +125,13 @@ onMounted(async () => {
   }
 });
 
-const handleDeleteClick = () => {
-  console.log("Delete button clicked for house ID:", props.id);
-};
+const {
+  isModalVisible: deleteModalVisible,
+  deleteError,
+  handleDeleteClick,
+  handleConfirmDelete,
+  handleCancelDelete,
+} = useDeleteHouse(router, () => router.push("/"));
 </script>
 
 <style scoped>
@@ -139,5 +160,6 @@ const handleDeleteClick = () => {
 
 .delete-button {
   all: unset;
+  cursor: pointer;
 }
 </style>

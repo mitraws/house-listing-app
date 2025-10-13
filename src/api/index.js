@@ -30,8 +30,9 @@ export const createHouse = async (houseData) => {
     method: "POST",
     headers: {
       "X-Api-Key": API_KEY,
+      "Content-Type": "application/json",
     },
-    body: houseData,
+    body: JSON.stringify(houseData),
   });
   return handleApiResponse(response).json();
 };
@@ -49,14 +50,14 @@ export const uploadImage = async (houseId, imageFile) => {
   });
   const apiResponse = handleApiResponse(response);
   if (apiResponse.status === 204) {
-    return; // No content to parse
+    return;
   }
   return apiResponse.json();
 };
 
 export const updateHouse = async (houseId, houseData) => {
   const response = await fetch(`${API_URL}/${houseId}`, {
-    method: "POST", // The API expects POST for update, not PUT
+    method: "POST",
     headers: {
       "X-Api-Key": API_KEY,
     },
@@ -64,7 +65,15 @@ export const updateHouse = async (houseId, houseData) => {
   });
   const apiResponse = handleApiResponse(response);
   if (apiResponse.status === 204) {
-    return; // No content to parse
+    return;
   }
   return apiResponse.json();
+};
+
+export const deleteHouse = async (houseId) => {
+  const response = await fetch(`${API_URL}/${houseId}`, {
+    method: "DELETE",
+    headers: API_HEADERS,
+  });
+  return handleApiResponse(response);
 };

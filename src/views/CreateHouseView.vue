@@ -22,11 +22,11 @@
 
 <script setup>
 import { createHouse as createHouseApi, uploadImage } from "@/api";
-import { ref } from "vue";
-import { useRouter } from "vue-router";
 import HouseForm from "@/components/HouseForm.vue";
 import { useNavigation } from "@/composables/useNavigation";
 import { createHouseFormData } from "@/utils/formDataHelper";
+import { ref } from "vue";
+import { useRouter } from "vue-router";
 
 const router = useRouter();
 const { BackToOverview } = useNavigation();
@@ -38,10 +38,10 @@ const handleFormSubmit = async (formDataFromForm) => {
   formError.value = null;
   isSubmitting.value = true;
 
-  const formData = createHouseFormData(formDataFromForm);
+  const houseData = createHouseFormData(formDataFromForm);
 
   try {
-    const newHouse = await createHouseApi(formData);
+    const newHouse = await createHouseApi(houseData);
 
     if (formDataFromForm.image) {
       await uploadImage(newHouse.id, formDataFromForm.image);
