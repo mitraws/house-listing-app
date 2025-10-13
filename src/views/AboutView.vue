@@ -1,15 +1,34 @@
 <template>
-  <div class="about">
-    <h1>This is an about page</h1>
+  <h1 class="about-title">About DTT Real Estate</h1>
+  <p class="about-paragraph">
+    Welcome to the DTT House Listing Application, developed as part of the DTT
+    front-end assessment. This project showcases a clean, simple, and minimal
+    implementation for managing house listings, allowing users to view, create,
+    edit, and delete properties. Built with modern web technologies including
+    Vue.js 3, Vite, Vue Router, and Pinia, and styled exclusively with plain
+    CSS, this application reflects DTT's commitment to a detail-oriented
+    approach, high-quality standards, and a strong work ethic, values
+    consistently applied when working with renowned international brands such as
+    Greenpeace, Randstad, ING, Philips, Rabobank, FOX Sports, and KPMG.
+  </p>
+
+  <h1 class="about-subtitle">Design and Development</h1>
+  <div class="dtt-section">
+    <img src="@/assets/logo.png" alt="DTT Logo" class="dtt-logo" />
+    <div class="dtt-info">
+      <p>By DTT</p>
+      <a href="https://www.d-tt.nl" target="_blank">www.d-tt.nl</a>
+    </div>
   </div>
 </template>
 
-<style>
-@media (min-width: 1024px) {
-  .about {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-  }
+<script setup>
+// No script needed for this static page
+</script>
+
+<style scoped>
+.about-paragraph,
+.about-subtitle {
+  margin-top: 1.5rem;
 }
 </style>

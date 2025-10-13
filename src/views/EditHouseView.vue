@@ -32,7 +32,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from "vue";
+import { computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import HouseForm from "@/components/HouseForm.vue";
 import { useNavigation } from "@/composables/useNavigation";
@@ -44,7 +44,6 @@ const route = useRoute();
 
 const { BackToOverview } = useNavigation();
 const houseStore = useHouseStore();
-
 
 const formattedHouseData = computed(() => {
   if (!houseStore.house) return null;

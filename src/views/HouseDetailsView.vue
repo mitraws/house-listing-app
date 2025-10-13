@@ -4,7 +4,6 @@
     Back to overview
   </button>
 
-  <div v-if="houseStore.loading"></div>
   <div v-if="houseStore.error || deleteError" class="error-message">
     {{ houseStore.error || deleteError }}
   </div>
@@ -107,17 +106,13 @@ import IconPrice from "@/components/icons/IconPrice.png";
 import IconSize from "@/components/icons/IconSize.png";
 import { useDeleteHouse } from "@/composables/useDeleteHouse";
 import { useNavigation } from "@/composables/useNavigation";
-import { defineProps, onMounted } from "vue";
+
 import { useRouter } from "vue-router";
 import { useHouseStore } from "@/stores/houseStore";
 
 const { BackToOverview } = useNavigation();
 const router = useRouter();
 const houseStore = useHouseStore();
-
-const props = defineProps({
-  id: { type: String, required: true },
-});
 
 
 
