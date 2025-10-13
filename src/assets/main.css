@@ -4,11 +4,6 @@
   width: 100%;
 }
 
-#app > *:not(header) {
-  max-width: var(--layout-max-width);
-  padding: 0 var(--spacing-xxl);
-}
-
 #app > header {
   background-color: var(--color-background-2);
 }
@@ -31,6 +26,12 @@ header .logo {
   width: auto;
 }
 
+.main-content-wrapper {
+  max-width: var(--layout-max-width);
+  padding: 0 var(--spacing-xxl);
+  margin-top: var(--spacing-xl);
+}
+
 nav a {
   font-family: "Montserrat", sans-serif;
   font-weight: var(--font-weight-medium);
@@ -49,7 +50,6 @@ nav a.router-link-exact-active {
   display: inline-flex;
   align-items: center;
   margin-bottom: var(--spacing-md);
-  margin-top: var(--spacing-xl);
   gap: var(--spacing-xs);
   font-family: "Montserrat", sans-serif;
   font-weight: var(--font-weight-semibold);
@@ -224,6 +224,22 @@ textarea {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.dtt-section {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.dtt-logo {
+  width: auto;
+  height: 4rem;
 }

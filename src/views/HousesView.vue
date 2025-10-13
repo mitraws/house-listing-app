@@ -91,7 +91,7 @@ import IconClear from "@/components/icons/IconClear.png";
 import IconPlusWhite from "@/components/icons/IconPlusWhite.png";
 import IconSearch from "@/components/icons/IconSearch.png";
 import { useDeleteHouse } from "@/composables/useDeleteHouse";
-import { computed, onMounted, ref } from "vue";
+import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useHouseStore } from "@/stores/houseStore";
 
@@ -141,8 +141,6 @@ const sortBy = (key) => {
 const clearSearch = () => {
   searchInput.value = "";
 };
-
-
 </script>
 
 <style scoped>
@@ -150,7 +148,6 @@ const clearSearch = () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: var(--spacing-md);
 }
 
 .create-new-button a {

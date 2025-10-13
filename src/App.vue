@@ -15,7 +15,9 @@ const houseStore = useHouseStore();
       </nav>
     </div>
   </header>
-  <RouterView />
+  <div class="main-content-wrapper">
+    <RouterView />
+  </div>
 
   <div v-if="houseStore.isLoadingRoute" class="loading-overlay">
     <div class="spinner"></div>
