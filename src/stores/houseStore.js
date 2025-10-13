@@ -17,40 +17,11 @@ export const useHouseStore = defineStore("house", {
     isLoadingRoute: false,
   }),
   actions: {
-    async fetchHouses() {
+    async withLoadingAndError(action) {
       this.loading = true;
       this.error = null;
       try {
-        const response = await apiFetchHouses();
-        this.houses = response;
-      } catch (error) {
-        this.error = error;
-      } finally {
-        this.loading = false;
-      }
-    },
-    async fetchHouseById(id) {
-      this.loading = true;
-      this.error = null;
-      try {
-        const response = await apiFetchHouseById(id);
-        this.house = response;
-      } catch (error) {
-        this.error = error;
-      } finally {
-        this.loading = false;
-      }
-    },
-    async createHouse(houseData, imageFile) {
-      this.loading = true;
-      this.error = null;
-      try {
-        const newHouse = await apiCreateHouse(houseData);
-        if (imageFile) {
-          await apiUploadImage(newHouse.id, imageFile);
-        }
-        this.house = newHouse;
-        return newHouse;
+        await action();
       } catch (error) {
         this.error = error;
         throw error;
@@ -58,26 +29,40 @@ export const useHouseStore = defineStore("house", {
         this.loading = false;
       }
     },
+    async fetchHouses() {
+      await this.withLoadingAndError(async () => {
+        const response = await apiFetchHouses();
+        this.houses = response;
+      });
+    },
+    async fetchHouseById(id) {
+      await this.withLoadingAndError(async () => {
+        const response = await apiFetchHouseById(id);
+        this.house = response;
+      });
+    },
+    async createHouse(houseData, imageFile) {
+      let newHouseResult;
+      await this.withLoadingAndError(async () => {
+        newHouseResult = await apiCreateHouse(houseData);
+        if (imageFile) {
+          await apiUploadImage(newHouseResult.id, imageFile);
+        }
+        this.house = newHouseResult;
+      });
+      return newHouseResult;
+    },
     async deleteHouse(id) {
-      this.loading = true;
-      this.error = null;
-      try {
+      await this.withLoadingAndError(async () => {
         await apiDeleteHouse(id);
         this.houses = this.houses.filter((house) => house.id !== id);
         if (this.house && this.house.id === id) {
           this.house = null;
         }
-      } catch (error) {
-        this.error = error;
-        throw error;
-      } finally {
-        this.loading = false;
-      }
+      });
     },
     async updateHouse(houseId, houseData, imageFile) {
-      this.loading = true;
-      this.error = null;
-      try {
+      await this.withLoadingAndError(async () => {
         await apiUpdateHouse(houseId, houseData);
         if (imageFile && typeof imageFile !== "string") {
           await apiUploadImage(houseId, imageFile);
@@ -87,12 +72,7 @@ export const useHouseStore = defineStore("house", {
           await this.fetchHouseById(houseId);
           this.houses[index] = this.house;
         }
-      } catch (error) {
-        this.error = error;
-        throw error;
-      } finally {
-        this.loading = false;
-      }
+      });
     },
   },
 });
