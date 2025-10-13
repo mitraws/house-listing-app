@@ -4,6 +4,7 @@ import {
   fetchHouseById as apiFetchHouseById,
   createHouse as apiCreateHouse,
   uploadImage as apiUploadImage,
+  deleteHouse as apiDeleteHouse,
 } from "../api";
 
 export const useHouseStore = defineStore("house", {
@@ -47,6 +48,22 @@ export const useHouseStore = defineStore("house", {
           await apiUploadImage(newHouse.id, imageFile);
         }
         return newHouse;
+      } catch (error) {
+        this.error = error;
+        throw error;
+      } finally {
+        this.loading = false;
+      }
+    },
+    async deleteHouse(id) {
+      this.loading = true;
+      this.error = null;
+      try {
+        await apiDeleteHouse(id);
+        this.houses = this.houses.filter((house) => house.id !== id);
+        if (this.house && this.house.id === id) {
+          this.house = null;
+        }
       } catch (error) {
         this.error = error;
         throw error;

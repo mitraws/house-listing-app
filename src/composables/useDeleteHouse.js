@@ -1,11 +1,12 @@
-import { deleteHouse } from "@/api";
 import { onUnmounted, ref } from "vue";
+import { useHouseStore } from "@/stores/houseStore";
 
 export function useDeleteHouse(router, onSuccessCallback) {
   const isModalVisible = ref(false);
   const houseToDeleteId = ref(null);
   const deleteError = ref(null);
   const isComponentMounted = ref(true);
+  const houseStore = useHouseStore();
 
   onUnmounted(() => {
     isComponentMounted.value = false;
@@ -21,7 +22,7 @@ export function useDeleteHouse(router, onSuccessCallback) {
     isModalVisible.value = false;
     if (houseToDeleteId.value) {
       try {
-        await deleteHouse(houseToDeleteId.value);
+        await houseStore.deleteHouse(houseToDeleteId.value);
         if (onSuccessCallback) {
           onSuccessCallback();
         } else if (isComponentMounted.value) {
@@ -30,7 +31,8 @@ export function useDeleteHouse(router, onSuccessCallback) {
         houseToDeleteId.value = null;
       } catch (err) {
         console.error("Error deleting house:", err);
-        deleteError.value = "Failed to delete house. Please try again.";
+        deleteError.value =
+          houseStore.error || "Failed to delete house. Please try again.";
       }
     }
   };
