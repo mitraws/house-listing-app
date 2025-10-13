@@ -61,12 +61,12 @@
       </p>
     </div>
   </div>
-  <div v-if="loading">Loading...</div>
-  <div v-if="error || deleteError" class="error-message">
-    {{ error || deleteError }}
+  <div v-if="houseStore.loading">Loading...</div>
+  <div v-if="houseStore.error || deleteError" class="error-message">
+    {{ houseStore.error || deleteError }}
   </div>
   <HouseCards
-    v-if="!loading && !error && !deleteError"
+    v-if="!houseStore.loading && !houseStore.error && !deleteError"
     :houses="sortedHouses"
     @delete-house="handleDeleteClick"
   />
@@ -84,7 +84,6 @@
 </template>
 
 <script setup>
-import { getHouses } from "@/api";
 import imgEmptyHouses from "@/assets/imgEmptyHouses.png";
 import ConfirmationModal from "@/components/ConfirmationModal.vue";
 import HouseCards from "@/components/HouseCards.vue";
@@ -94,27 +93,12 @@ import IconSearch from "@/components/icons/IconSearch.png";
 import { useDeleteHouse } from "@/composables/useDeleteHouse";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
+import { useHouseStore } from "@/stores/houseStore";
 
 const router = useRouter();
-
-const houses = ref([]);
-const loading = ref(false);
-const error = ref(null);
+const houseStore = useHouseStore();
 const searchInput = ref("");
 const currentSortKey = ref("price");
-
-const fetchHouses = async () => {
-  loading.value = true;
-  error.value = null;
-  try {
-    houses.value = await getHouses();
-  } catch (err) {
-    error.value = "Failed to fetch houses.";
-    console.error(err);
-  } finally {
-    loading.value = false;
-  }
-};
 
 const {
   isModalVisible: deleteModalVisible,
@@ -122,14 +106,14 @@ const {
   handleDeleteClick,
   handleConfirmDelete,
   handleCancelDelete,
-} = useDeleteHouse(router, fetchHouses);
+} = useDeleteHouse(router, houseStore.fetchHouses);
 
 const filteredHouses = computed(() => {
   if (!searchInput.value) {
-    return houses.value;
+    return houseStore.houses;
   }
   const query = searchInput.value.toLowerCase();
-  return houses.value.filter((house) => {
+  return houseStore.houses.filter((house) => {
     const city = house.location?.city?.toLowerCase() || "";
     const street = house.location?.street?.toLowerCase() || "";
     return city.includes(query) || street.includes(query);
@@ -154,7 +138,7 @@ const clearSearch = () => {
   searchInput.value = "";
 };
 
-onMounted(fetchHouses);
+onMounted(houseStore.fetchHouses);
 </script>
 
 <style scoped>
