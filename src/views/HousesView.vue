@@ -62,11 +62,17 @@
     </div>
   </div>
   <div v-if="loading">Loading...</div>
-  <div v-if="error" class="error-message">{{ error }}</div>
-  <HouseCards v-else :houses="sortedHouses" @delete-house="handleDeleteHouse" />
+  <div v-if="error || deleteError" class="error-message">
+    {{ error || deleteError }}
+  </div>
+  <HouseCards
+    v-if="!loading && !error && !deleteError"
+    :houses="sortedHouses"
+    @delete-house="handleDeleteClick"
+  />
 
   <ConfirmationModal
-    :isVisible="isModalVisible"
+    :isVisible="deleteModalVisible"
     title="Delete listing"
     message="Are you sure you want to delete this listing?"
     subMessage="This action cannot be undone."
@@ -78,17 +84,18 @@
 </template>
 
 <script setup>
-import { deleteHouse, getHouses } from "@/api";
+import { getHouses } from "@/api";
 import imgEmptyHouses from "@/assets/imgEmptyHouses.png";
+import ConfirmationModal from "@/components/ConfirmationModal.vue";
+import HouseCards from "@/components/HouseCards.vue";
 import IconClear from "@/components/icons/IconClear.png";
 import IconPlusWhite from "@/components/icons/IconPlusWhite.png";
 import IconSearch from "@/components/icons/IconSearch.png";
+import { useDeleteHouse } from "@/composables/useDeleteHouse";
 import { computed, onMounted, ref } from "vue";
-import ConfirmationModal from "@/components/ConfirmationModal.vue";
-import HouseCards from "../components/HouseCards.vue";
+import { useRouter } from "vue-router";
 
-const isModalVisible = ref(false);
-const houseToDeleteId = ref(null);
+const router = useRouter();
 
 const houses = ref([]);
 const loading = ref(false);
@@ -96,76 +103,58 @@ const error = ref(null);
 const searchInput = ref("");
 const currentSortKey = ref("price");
 
-const handleDeleteHouse = (id) => {
-  houseToDeleteId.value = id;
-  isModalVisible.value = true;
-};
-
-const handleConfirmDelete = async () => {
-  isModalVisible.value = false;
-  if (houseToDeleteId.value) {
-    try {
-      await deleteHouse(houseToDeleteId.value);
-      await fetchHouses();
-      houseToDeleteId.value = null;
-    } catch (err) {
-      console.error("Error deleting house:", err);
-      error.value = "Failed to delete house. Please try again.";
-    }
-  }
-};
-
-const handleCancelDelete = () => {
-  isModalVisible.value = false;
-  houseToDeleteId.value = null;
-};
-
-const filteredHouses = computed(() => {
-  if (searchInput.value) {
-    return houses.value.filter((house) => {
-      const city = house.location?.city?.toLowerCase() || "";
-      const street = house.location?.street?.toLowerCase() || "";
-      const query = searchInput.value.toLowerCase();
-
-      return city.includes(query) || street.includes(query);
-    });
-  }
-  return houses.value;
-});
-
-const clearSearch = () => {
-  searchInput.value = "";
-};
-
 const fetchHouses = async () => {
-  error.value = houses.value = null;
   loading.value = true;
-
+  error.value = null;
   try {
     houses.value = await getHouses();
   } catch (err) {
-    console.error("Error fetching houses:", err);
-    error.value = err.toString();
+    error.value = "Failed to fetch houses.";
+    console.error(err);
   } finally {
     loading.value = false;
   }
 };
 
-onMounted(fetchHouses);
+const {
+  isModalVisible: deleteModalVisible,
+  deleteError,
+  handleDeleteClick,
+  handleConfirmDelete,
+  handleCancelDelete,
+} = useDeleteHouse(router, fetchHouses);
 
-const sortBy = (key) => {
-  currentSortKey.value = key;
-};
+const filteredHouses = computed(() => {
+  if (!searchInput.value) {
+    return houses.value;
+  }
+  const query = searchInput.value.toLowerCase();
+  return houses.value.filter((house) => {
+    const city = house.location?.city?.toLowerCase() || "";
+    const street = house.location?.street?.toLowerCase() || "";
+    return city.includes(query) || street.includes(query);
+  });
+});
 
 const sortedHouses = computed(() => {
   const housesCopy = [...filteredHouses.value];
   if (currentSortKey.value === "price") {
     return housesCopy.sort((a, b) => a.price - b.price);
   } else if (currentSortKey.value === "size") {
-    return housesCopy.sort((a, b) => a.size - b.size);
+    return housesCopy.sort((a, b) => b.size - a.size);
   }
   return housesCopy;
 });
+
+const sortBy = (key) => {
+  currentSortKey.value = key;
+};
+
+const clearSearch = () => {
+  searchInput.value = "";
+};
+
+onMounted(fetchHouses);
 </script>
 
 <style scoped>

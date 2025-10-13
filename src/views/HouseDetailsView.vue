@@ -5,7 +5,9 @@
   </button>
 
   <div v-if="loading">Loading...</div>
-  <div v-if="error" class="error-message">{{ error }}</div>
+  <div v-if="error || deleteError" class="error-message">
+    {{ error || deleteError }}
+  </div>
   <div v-else-if="house">
     <img :src="house.image" alt="House image" class="house-image" />
 
@@ -16,7 +18,7 @@
           <RouterLink :to="`/houses/${house.id}/edit`" class="edit-button">
             <img :src="IconEdit" alt="Edit icon" class="icon" />
           </RouterLink>
-          <button class="delete-button" @click="handleDeleteClick">
+          <button class="delete-button" @click="handleDeleteClick(props.id)">
             <img :src="IconDelete" alt="Delete icon" class="icon" />
           </button>
         </div>
@@ -69,7 +71,7 @@
   </div>
 
   <ConfirmationModal
-    :isVisible="isModalVisible"
+    :isVisible="deleteModalVisible"
     title="Delete listing"
     message="Are you sure you want to delete this listing?"
     subMessage="This action cannot be undone."
@@ -81,8 +83,8 @@
 </template>
 
 <script setup>
-import { deleteHouse, getHouseById } from "@/api";
-import { useRouter } from "vue-router";
+import { getHouseById } from "@/api";
+import ConfirmationModal from "@/components/ConfirmationModal.vue";
 import IconBackGrey from "@/components/icons/IconBackGrey.png";
 import IconBath from "@/components/icons/IconBath.png";
 import IconBed from "@/components/icons/IconBed.png";
@@ -93,11 +95,10 @@ import IconGarage from "@/components/icons/IconGarage.png";
 import IconLocation from "@/components/icons/IconLocation.png";
 import IconPrice from "@/components/icons/IconPrice.png";
 import IconSize from "@/components/icons/IconSize.png";
-import { defineProps, onMounted, ref } from "vue";
-import ConfirmationModal from "@/components/ConfirmationModal.vue";
+import { useDeleteHouse } from "@/composables/useDeleteHouse";
 import { useNavigation } from "@/composables/useNavigation";
-
-const isModalVisible = ref(false);
+import { defineProps, onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
 
 const { BackToOverview } = useNavigation();
 const router = useRouter();
@@ -124,24 +125,13 @@ onMounted(async () => {
   }
 });
 
-const handleDeleteClick = () => {
-  isModalVisible.value = true;
-};
-
-const handleConfirmDelete = async () => {
-  isModalVisible.value = false;
-  try {
-    await deleteHouse(props.id);
-    router.push("/");
-  } catch (err) {
-    console.error("Error deleting house:", err);
-    error.value = "Failed to delete house. Please try again.";
-  }
-};
-
-const handleCancelDelete = () => {
-  isModalVisible.value = false;
-};
+const {
+  isModalVisible: deleteModalVisible,
+  deleteError,
+  handleDeleteClick,
+  handleConfirmDelete,
+  handleCancelDelete,
+} = useDeleteHouse(router, () => router.push("/"));
 </script>
 
 <style scoped>
