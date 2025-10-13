@@ -109,6 +109,10 @@ const {
 } = useDeleteHouse(router, houseStore.fetchHouses);
 
 const filteredHouses = computed(() => {
+  if (!Array.isArray(houseStore.houses)) {
+    return [];
+  }
+
   if (!searchInput.value) {
     return houseStore.houses;
   }

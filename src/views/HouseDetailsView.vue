@@ -4,7 +4,7 @@
     Back to overview
   </button>
 
-  <div v-if="houseStore.loading">Loading...</div>
+  <div v-if="houseStore.loading"></div>
   <div v-if="houseStore.error || deleteError" class="error-message">
     {{ houseStore.error || deleteError }}
   </div>
@@ -13,7 +13,12 @@
 
     <div class="listing-details">
       <div class="detail-header">
-        <h1 class="address">{{ houseStore.house.location.street }}</h1>
+        <h1
+          class="address"
+          v-if="houseStore.house && houseStore.house.location"
+        >
+          {{ houseStore.house.location.street }}
+        </h1>
         <div v-if="houseStore.house.madeByMe" class="action-icons">
           <RouterLink
             :to="`/houses/${houseStore.house.id}/edit`"
@@ -30,7 +35,7 @@
         </div>
       </div>
       <div class="stats">
-        <span class="stat">
+        <span class="stat" v-if="houseStore.house && houseStore.house.location">
           <img :src="IconLocation" alt="Location icon" class="icon" />
           {{ houseStore.house.location.zip }}
           {{ houseStore.house.location.city }}
@@ -114,9 +119,7 @@ const props = defineProps({
   id: { type: String, required: true },
 });
 
-onMounted(() => {
-  houseStore.fetchHouseById(props.id);
-});
+
 
 const {
   isModalVisible: deleteModalVisible,

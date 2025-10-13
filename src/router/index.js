@@ -3,6 +3,7 @@ import EditHouseView from "@/views/EditHouseView.vue";
 import HouseDetailsView from "@/views/HouseDetailsView.vue";
 import HousesView from "@/views/HousesView.vue";
 import { createRouter, createWebHistory } from "vue-router";
+import { useHouseStore } from "@/stores/houseStore";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -17,6 +18,11 @@ const router = createRouter({
       name: "house-details",
       component: HouseDetailsView,
       props: true,
+      beforeEnter: async (to, from, next) => {
+        const houseStore = useHouseStore();
+        await houseStore.fetchHouseById(to.params.id);
+        next();
+      },
     },
     {
       path: "/houses/:id/edit",

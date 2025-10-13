@@ -1,10 +1,11 @@
 import { defineStore } from "pinia";
 import {
-  fetchHouses as apiFetchHouses,
-  fetchHouseById as apiFetchHouseById,
+  getHouses as apiFetchHouses,
+  getHouseById as apiFetchHouseById,
   createHouse as apiCreateHouse,
   uploadImage as apiUploadImage,
   deleteHouse as apiDeleteHouse,
+  updateHouse as apiUpdateHouse,
 } from "../api";
 
 export const useHouseStore = defineStore("house", {
@@ -20,7 +21,7 @@ export const useHouseStore = defineStore("house", {
       this.error = null;
       try {
         const response = await apiFetchHouses();
-        this.houses = response.data;
+        this.houses = response;
       } catch (error) {
         this.error = error;
       } finally {
@@ -32,7 +33,7 @@ export const useHouseStore = defineStore("house", {
       this.error = null;
       try {
         const response = await apiFetchHouseById(id);
-        this.house = response.data;
+        this.house = response;
       } catch (error) {
         this.error = error;
       } finally {
@@ -47,6 +48,7 @@ export const useHouseStore = defineStore("house", {
         if (imageFile) {
           await apiUploadImage(newHouse.id, imageFile);
         }
+        this.house = newHouse;
         return newHouse;
       } catch (error) {
         this.error = error;
@@ -63,6 +65,26 @@ export const useHouseStore = defineStore("house", {
         this.houses = this.houses.filter((house) => house.id !== id);
         if (this.house && this.house.id === id) {
           this.house = null;
+        }
+      } catch (error) {
+        this.error = error;
+        throw error;
+      } finally {
+        this.loading = false;
+      }
+    },
+    async updateHouse(houseId, houseData, imageFile) {
+      this.loading = true;
+      this.error = null;
+      try {
+        await apiUpdateHouse(houseId, houseData);
+        if (imageFile && typeof imageFile !== "string") {
+          await apiUploadImage(houseId, imageFile);
+        }
+        const index = this.houses.findIndex((house) => house.id === houseId);
+        if (index !== -1) {
+          await this.fetchHouseById(houseId);
+          this.houses[index] = this.house;
         }
       } catch (error) {
         this.error = error;

@@ -15,8 +15,8 @@
         v-if="formattedHouseData"
         :initialData="formattedHouseData"
         @submit="handleFormSubmit"
-        :isSubmitting="isSubmitting"
-        :formError="formError"
+        :isSubmitting="houseStore.loading"
+        :formError="houseStore.error"
       />
       <div
         v-else-if="!houseStore.loading && !houseStore.house"
@@ -32,9 +32,8 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
-import { updateHouse as updateHouseApi, uploadImage } from "@/api";
 import HouseForm from "@/components/HouseForm.vue";
 import { useNavigation } from "@/composables/useNavigation";
 import { createHouseFormData } from "@/utils/formDataHelper";
@@ -45,8 +44,6 @@ const route = useRoute();
 
 const { BackToOverview } = useNavigation();
 const houseStore = useHouseStore();
-const isSubmitting = ref(false);
-const formError = ref(null);
 
 onMounted(() => {
   houseStore.fetchHouseById(route.params.id);
@@ -73,25 +70,13 @@ const formattedHouseData = computed(() => {
 });
 
 const handleFormSubmit = async (formDataFromForm) => {
-  formError.value = null;
-  isSubmitting.value = true;
-
-  const formData = createHouseFormData(formDataFromForm);
-
   try {
     const houseId = route.params.id;
-    await updateHouseApi(houseId, formData);
-
-    if (formDataFromForm.image && typeof formDataFromForm.image !== "string") {
-      await uploadImage(houseId, formDataFromForm.image);
-    }
-
+    const formData = createHouseFormData(formDataFromForm);
+    await houseStore.updateHouse(houseId, formData, formDataFromForm.image);
     router.push(`/houses/${houseId}`);
   } catch (error) {
     console.error("Error updating house:", error);
-    formError.value = "Failed to update house. Please try again.";
-  } finally {
-    isSubmitting.value = false;
   }
 };
 </script>
