@@ -78,7 +78,8 @@ nav a.router-link-exact-active {
 
 .icon {
   width: var(--spacing-sm);
-  height: auto;
+  height: var(--spacing-sm);
+  object-fit: contain;
   display: inline-block;
 }
 
@@ -314,9 +315,19 @@ textarea::placeholder {
     padding: 0 var(--spacing-sm) 5rem;
   }
 
-  .icon {
+  .house-details-parent {
+    padding: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .action-icons .icon {
     width: 0.7rem;
     height: auto;
+  }
+
+  .icon {
+    width: 1rem;
+    height: 1rem;
   }
 
   input[type="text"] {

@@ -1,23 +1,29 @@
+import { useHouseStore } from "@/stores/houseStore";
 import CreateHouseView from "@/views/CreateHouseView.vue";
 import EditHouseView from "@/views/EditHouseView.vue";
 import HouseDetailsView from "@/views/HouseDetailsView.vue";
 import HousesView from "@/views/HousesView.vue";
 import { createRouter, createWebHistory } from "vue-router";
-import { useHouseStore } from "@/stores/houseStore";
 
-const houseDataGuard = async (to, from, next) => {
+export const houseDataGuard = async (to, from, next) => {
   const houseStore = useHouseStore();
-  houseStore.isLoadingRoute = true;
+
   try {
+    houseStore.isLoadingRoute = true;
+
     if (to.params.id) {
       await houseStore.fetchHouseById(to.params.id);
     } else {
       await houseStore.fetchHouses();
     }
+
+    next();
+  } catch (error) {
+    console.error("Error loading house data:", error);
+    next("/");
   } finally {
     houseStore.isLoadingRoute = false;
   }
-  next();
 };
 
 const router = createRouter({

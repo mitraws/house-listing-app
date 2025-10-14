@@ -8,8 +8,13 @@
       </nav>
     </div>
   </header>
-  <div class="main-content-wrapper">
-    <RouterView />
+  <div
+    :class="[
+      'main-content-wrapper',
+      { 'house-details-parent': isHouseDetailsPage },
+    ]"
+  >
+    <router-view />
   </div>
 
   <div v-if="houseStore.isLoadingRoute" class="loading-overlay">
@@ -21,7 +26,11 @@
 <script setup>
 import BottomNavBar from "@/components/BottomNavBar.vue";
 import { useHouseStore } from "@/stores/houseStore";
-import { RouterLink, RouterView } from "vue-router";
+import { computed } from "vue";
+import { RouterLink, RouterView, useRoute } from "vue-router";
 
 const houseStore = useHouseStore();
+
+const route = useRoute();
+const isHouseDetailsPage = computed(() => route.name === "house-details");
 </script>
