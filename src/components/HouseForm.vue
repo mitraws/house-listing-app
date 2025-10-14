@@ -228,7 +228,7 @@
           :disabled="!isFormValid || isSubmitting"
           :class="{ 'btn-disabled': !isFormValid || isSubmitting }"
         >
-          Post
+          {{ isEditMode ? "Save" : "Post" }}
         </button>
       </div>
     </div>
@@ -239,6 +239,7 @@
 import IconClearWhite from "@/components/icons/IconClearWhite.png";
 import IconUpload from "@/components/icons/IconUpload.png";
 import { computed, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 
 const props = defineProps({
   initialData: {
@@ -268,6 +269,10 @@ const props = defineProps({
     default: null,
   },
 });
+
+const route = useRoute();
+
+const isEditMode = computed(() => route.name === 'edit-house')
 
 const emit = defineEmits(["submit"]);
 
