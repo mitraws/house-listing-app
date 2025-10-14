@@ -1,12 +1,13 @@
 <script setup>
-import { RouterLink, RouterView } from "vue-router";
+import BottomNavBar from "@/components/BottomNavBar.vue";
 import { useHouseStore } from "@/stores/houseStore";
+import { RouterLink, RouterView } from "vue-router";
 
 const houseStore = useHouseStore();
 </script>
 
 <template>
-  <header>
+  <header class="desktop-header">
     <div class="header-inner">
       <img alt="DTT logo" class="logo" src="@/assets/logo.png" />
       <nav>
@@ -22,4 +23,5 @@ const houseStore = useHouseStore();
   <div v-if="houseStore.isLoadingRoute" class="loading-overlay">
     <div class="spinner"></div>
   </div>
+  <BottomNavBar />
 </template>
