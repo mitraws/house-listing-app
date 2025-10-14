@@ -132,59 +132,6 @@ textarea.error::placeholder {
   margin-bottom: 0.5rem;
 }
 
-@media (max-width: 768px) {
-  .desktop-header {
-    display: none;
-  }
-
-  .main-content-wrapper {
-    padding: 0 var(--spacing-sm) 5rem;
-  }
-
-  #app > header > .header-inner,
-  nav {
-    gap: var(--spacing-lg);
-  }
-  .sort-buttons button {
-    font-size: 0.75rem;
-  }
-  .error-message {
-    font-size: 12px;
-  }
-
-  .stats {
-    font-size: 0.667rem;
-  }
-
-  .listing-information {
-    gap: 0;
-  }
-
-  .listing-information h3.address,
-  .listing-information p {
-    line-height: 1;
-  }
-
-  .stats {
-    margin-top: var(--spacing-xs);
-  }
-
-  .action-icons .icon {
-    width: 0.667rem;
-    height: 0.667rem;
-  }
-
-  .sort-buttons {
-    margin-top: var(--spacing-sm);
-    width: 100%;
-    display: flex;
-  }
-
-  .no-results-active .sort-buttons {
-    display: none;
-  }
-}
-
 .btn-disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -201,14 +148,6 @@ textarea.error::placeholder {
   max-width: 20rem;
   font-size: 0.778rem;
   margin-top: var(--spacing-sm);
-}
-
-@media (max-width: 768px) {
-  .form-content-wrapper {
-    max-width: 100%;
-    font-size: 0.75rem;
-    margin-top: var(--spacing-sm);
-  }
 }
 
 .form-content-wrapper input,
@@ -332,14 +271,104 @@ textarea {
   right: var(--spacing-sm);
 }
 
+h1 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: var(--font-weight-bold);
+  font-size: 1.778rem;
+  color: var(--color-heading);
+}
+
+input,
+select,
+textarea {
+  font-size: 0.778rem;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-background-2);
+  color: var(--color-text-primary);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-element-tertiary-2);
+}
+
 @media (max-width: 768px) {
+  .desktop-header {
+    display: none;
+  }
+
+  #app > header > .header-inner,
+  nav {
+    gap: var(--spacing-lg);
+  }
+
+  .main-content-wrapper {
+    padding: 0 var(--spacing-sm) 5rem;
+  }
+
+  .icon {
+    width: 0.7rem;
+    height: auto;
+  }
+
+  input[type="text"] {
+    font-size: 0.75rem;
+  }
+
+  .sort-buttons {
+    margin-top: var(--spacing-sm);
+    width: 100%;
+    display: flex;
+  }
+
+  .sort-buttons button {
+    font-size: 0.75rem;
+  }
+
+  .no-results-active .sort-buttons {
+    display: none;
+  }
+
+  .listing-information {
+    gap: 0;
+  }
+
+  .listing-information h3.address,
+  .listing-information p {
+    line-height: 1;
+  }
+
+  .stats {
+    font-size: 0.75rem;
+    margin-top: var(--spacing-xs);
+  }
+
+  .error-message {
+    font-size: 12px;
+  }
+
+  .form-content-wrapper {
+    max-width: 100%;
+    font-size: 0.75rem;
+  }
+
   .listing-information {
     font-size: 0.75rem;
   }
-}
 
-@media (min-width: 768px) {
   .house-card {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  h1 {
+    font-size: 1.125rem;
   }
 }

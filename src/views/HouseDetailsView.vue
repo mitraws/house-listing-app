@@ -114,8 +114,6 @@ const { BackToOverview } = useNavigation();
 const router = useRouter();
 const houseStore = useHouseStore();
 
-
-
 const {
   isModalVisible: deleteModalVisible,
   deleteError,

@@ -30,7 +30,7 @@ const isAboutActive = computed(() => route.path === "/about");
 
 <style scoped>
 .bottom-nav-bar {
-  display: none; /* Hidden by default */
+  display: none;
 }
 
 @media (max-width: 768px) {
@@ -49,7 +49,7 @@ const isAboutActive = computed(() => route.path === "/about");
   }
 
   .bottom-nav-bar img {
-    height: 1.5rem; /* Adjust size as needed */
+    height: 1.5rem;
     width: auto;
   }
 }

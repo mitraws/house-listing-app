@@ -484,4 +484,10 @@ button.post-button {
 button.post-button:hover {
   background-color: #d34230;
 }
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

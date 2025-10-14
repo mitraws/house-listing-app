@@ -1,11 +1,3 @@
-<script setup>
-import BottomNavBar from "@/components/BottomNavBar.vue";
-import { useHouseStore } from "@/stores/houseStore";
-import { RouterLink, RouterView } from "vue-router";
-
-const houseStore = useHouseStore();
-</script>
-
 <template>
   <header class="desktop-header">
     <div class="header-inner">
@@ -25,3 +17,11 @@ const houseStore = useHouseStore();
   </div>
   <BottomNavBar />
 </template>
+
+<script setup>
+import BottomNavBar from "@/components/BottomNavBar.vue";
+import { useHouseStore } from "@/stores/houseStore";
+import { RouterLink, RouterView } from "vue-router";
+
+const houseStore = useHouseStore();
+</script>

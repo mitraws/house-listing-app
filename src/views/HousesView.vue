@@ -12,7 +12,10 @@
     </div>
   </div>
 
-  <div class="search-and-sort-bar" :class="{ 'no-results-active': searchInput && !filteredHouses.length }">
+  <div
+    class="search-and-sort-bar"
+    :class="{ 'no-results-active': searchInput && !filteredHouses.length }"
+  >
     <div class="search-input-wrapper">
       <span class="search-icon-wrapper">
         <img :src="IconSearch" alt="Search icon" class="icon" />
@@ -91,13 +94,13 @@ import imgEmptyHouses from "@/assets/imgEmptyHouses.png";
 import ConfirmationModal from "@/components/ConfirmationModal.vue";
 import HouseCards from "@/components/HouseCards.vue";
 import IconClear from "@/components/icons/IconClear.png";
+import IconPlusGrey from "@/components/icons/IconPlusGrey.png";
 import IconPlusWhite from "@/components/icons/IconPlusWhite.png";
 import IconSearch from "@/components/icons/IconSearch.png";
-import IconPlusGrey from "@/components/icons/IconPlusGrey.png";
 import { useDeleteHouse } from "@/composables/useDeleteHouse";
+import { useHouseStore } from "@/stores/houseStore";
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
-import { useHouseStore } from "@/stores/houseStore";
 
 const router = useRouter();
 const houseStore = useHouseStore();
@@ -163,12 +166,6 @@ const clearSearch = () => {
   border-radius: var(--border-radius);
   font-weight: var(--font-weight-bold);
   font-size: 1rem;
-}
-
-.create-new-button .desktop-create-new .icon {
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: var(--spacing-xs);
 }
 
 .create-new-button .mobile-create-new {
@@ -241,10 +238,6 @@ const clearSearch = () => {
 }
 
 @media (max-width: 768px) {
-  .error-message {
-    font-size: 0.75rem;
-  }
-
   .no-results-message {
     font-size: 0.875rem;
     position: fixed;
@@ -262,12 +255,7 @@ const clearSearch = () => {
     align-items: center;
     justify-content: center;
     background-color: transparent; /* No background for just the icon */
-      : 0; /* No padding for just the icon */
-  }
-
-  .create-new-button .mobile-create-new .icon {
-    width: 16px; /* Adjust icon size for mobile */
-    height: 16px;
+    padding: 0;
   }
 
   .page-title-bar h1 {
@@ -285,7 +273,8 @@ const clearSearch = () => {
   }
 
   .house-search-input {
-    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) var(--spacing-lg); /* top right bottom left */
+    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs)
+      var(--spacing-lg);
   }
 
   .search-icon-wrapper .icon,

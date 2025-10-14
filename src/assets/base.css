@@ -70,43 +70,8 @@ a {
   font-weight: var(--font-weight-semibold);
 }
 
-h1 {
-  font-family: "Montserrat", sans-serif;
-  font-weight: var(--font-weight-bold);
-  font-size: 1.778rem;
-  color: var(--color-heading);
-}
-
-input,
-select,
-textarea {
-  font-size: 0.778rem;
-  border: none;
-  border-radius: var(--border-radius);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background-color: var(--color-background-2);
-  color: var(--color-text-primary);
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: var(--color-element-tertiary-2);
-}
-
 @media (max-width: 768px) {
   body {
-    font-size: 0.75rem;
-  }
-  h1 {
-    font-size: 1.125rem;
-  }
-  input[type="text"] {
     font-size: 0.75rem;
   }
 }
