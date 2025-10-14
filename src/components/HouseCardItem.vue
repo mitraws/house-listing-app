@@ -117,5 +117,15 @@ const goToDetails = (event, id) => {
   .listing-information {
     font-size: 0.75rem;
   }
+
+  .house-image {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .action-icons {
+    top: var(--spacing-sm);
+    gap: var(--spacing-xs);
+  }
 }
 </style>

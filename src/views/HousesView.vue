@@ -2,14 +2,17 @@
   <div class="page-title-bar">
     <h1>Houses</h1>
     <div class="create-new-button">
-      <RouterLink to="/create">
+      <RouterLink to="/create" class="desktop-create-new">
         <img :src="IconPlusWhite" alt="Create icon" class="icon" />CREATE
         NEW</RouterLink
       >
+      <RouterLink to="/create" class="mobile-create-new">
+        <img :src="IconPlusGrey" alt="Create icon" class="icon" />
+      </RouterLink>
     </div>
   </div>
 
-  <div class="search-and-sort-bar">
+  <div class="search-and-sort-bar" :class="{ 'no-results-active': searchInput && !filteredHouses.length }">
     <div class="search-input-wrapper">
       <span class="search-icon-wrapper">
         <img :src="IconSearch" alt="Search icon" class="icon" />
@@ -90,6 +93,7 @@ import HouseCards from "@/components/HouseCards.vue";
 import IconClear from "@/components/icons/IconClear.png";
 import IconPlusWhite from "@/components/icons/IconPlusWhite.png";
 import IconSearch from "@/components/icons/IconSearch.png";
+import IconPlusGrey from "@/components/icons/IconPlusGrey.png";
 import { useDeleteHouse } from "@/composables/useDeleteHouse";
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
@@ -150,7 +154,7 @@ const clearSearch = () => {
   align-items: center;
 }
 
-.create-new-button a {
+.create-new-button .desktop-create-new {
   display: flex;
   align-items: center;
   background-color: var(--color-element-primary);
@@ -161,10 +165,14 @@ const clearSearch = () => {
   font-size: 1rem;
 }
 
-.create-new-button .icon {
+.create-new-button .desktop-create-new .icon {
   display: inline-block;
   vertical-align: middle;
   margin-right: var(--spacing-xs);
+}
+
+.create-new-button .mobile-create-new {
+  display: none; /* Hidden by default */
 }
 
 .search-and-sort-bar {
@@ -239,10 +247,60 @@ const clearSearch = () => {
 
   .no-results-message {
     font-size: 0.875rem;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 
-  .create-new-button a {
-    font-size: 0.667rem; /* 12px */
+  .create-new-button .desktop-create-new {
+    display: none; /* Hide desktop version on mobile */
+  }
+
+  .create-new-button .mobile-create-new {
+    display: flex; /* Show mobile version on mobile */
+    align-items: center;
+    justify-content: center;
+    background-color: transparent; /* No background for just the icon */
+      : 0; /* No padding for just the icon */
+  }
+
+  .create-new-button .mobile-create-new .icon {
+    width: 16px; /* Adjust icon size for mobile */
+    height: 16px;
+  }
+
+  .page-title-bar h1 {
+    font-size: 1.125rem; /* 18px mobile */
+    flex-grow: 1;
+    text-align: center;
+  }
+
+  .search-and-sort-bar {
+    display: block;
+  }
+
+  .search-input-wrapper {
+    width: 100%;
+  }
+
+  .house-search-input {
+    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) var(--spacing-lg); /* top right bottom left */
+  }
+
+  .search-icon-wrapper .icon,
+  .clear-icon-wrapper .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .sort-buttons {
+    margin-top: var(--spacing-sm);
+    width: 100%;
+  }
+
+  .sort-buttons button {
+    flex-grow: 1;
   }
 }
 </style>
