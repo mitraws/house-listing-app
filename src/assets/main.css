@@ -130,10 +130,9 @@ textarea.error::placeholder {
   font-family: "Montserrat", sans-serif;
   font-style: italic;
   font-weight: var(--font-weight-medium);
-  font-size: 14px;
+  font-size: 0.778rem;
   color: var(--color-element-primary);
   margin-top: -0.5rem;
-  margin-bottom: 0.5rem;
 }
 
 .btn-disabled {
@@ -232,7 +231,7 @@ textarea {
 
 .dtt-logo {
   width: auto;
-  height: 4rem;
+  height: 2rem;
 }
 
 .house-card {

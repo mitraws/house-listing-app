@@ -41,7 +41,7 @@
       </div>
     </div>
 
-    <div class="form-grid">
+    <div class="form-grid postal-city-grid">
       <div class="form-group">
         <label for="zip">Postal code*</label>
         <input
@@ -410,7 +410,6 @@ const handleSubmit = () => {
 .form-content-wrapper select,
 .form-content-wrapper textarea {
   width: 100%;
-  margin-bottom: var(--spacing-sm);
 }
 
 textarea {
@@ -467,7 +466,15 @@ textarea {
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: var(--spacing-xs);
+}
+
+.form-grid.postal-city-grid {
+  grid-template-columns: 1fr;
+}
+
+.form-footer {
+  margin-top: var(--spacing-xs);
 }
 
 .button-wrapper {
@@ -483,16 +490,19 @@ button.post-button {
   border: none;
   border-radius: var(--border-radius);
   cursor: pointer;
-  margin-bottom: var(--spacing-sm);
+}
+
+@media (max-width: 768px) {
+  .button-wrapper {
+    justify-content: center;
+  }
+
+  button.post-button {
+    width: 100%;
+  }
 }
 
 button.post-button:hover {
   background-color: #d34230;
-}
-
-@media (max-width: 768px) {
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

@@ -1,15 +1,6 @@
 <template>
-  <div class="background-image-container">
-    <button class="back-button" @click="BackToOverview()">
-      <img
-        src="../components/icons/IconBackGrey.png"
-        alt="Back icon"
-        class="icon"
-      />
-      Back to overview
-    </button>
-    <h1>Create new listing</h1>
-
+  <FormPageLayout>
+    <template #title>Create new listing</template>
     <div class="form-content-wrapper">
       <HouseForm
         @submit="handleFormSubmit"
@@ -17,18 +8,17 @@
         :formError="houseStore.error"
       />
     </div>
-  </div>
+  </FormPageLayout>
 </template>
 
 <script setup>
+import FormPageLayout from "@/components/FormPageLayout.vue";
 import HouseForm from "@/components/HouseForm.vue";
-import { useNavigation } from "@/composables/useNavigation";
+import { useHouseStore } from "@/stores/houseStore";
 import { createHouseFormData } from "@/utils/formDataHelper";
 import { useRouter } from "vue-router";
-import { useHouseStore } from "@/stores/houseStore";
 
 const router = useRouter();
-const { BackToOverview } = useNavigation();
 const houseStore = useHouseStore();
 
 const handleFormSubmit = async (formDataFromForm) => {
@@ -44,5 +34,3 @@ const handleFormSubmit = async (formDataFromForm) => {
   }
 };
 </script>
-
-<style scoped></style>

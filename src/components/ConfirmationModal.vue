@@ -93,7 +93,7 @@ const cancel = () => {
   font-family: "Open Sans", sans-serif;
   font-size: 1.125rem;
   color: var(--color-text-primary);
-  margin-bottom: var(--spacing-xs);
+  margin-bottom: 0;
 }
 
 .modal-sub-message {
