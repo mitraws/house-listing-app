@@ -16,6 +16,9 @@
 </template>
 
 <script setup>
+/**
+ * Mobile-specific bottom navigation bar for primary routes.
+ */
 import { computed } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import IconMobileHome from "@/components/icons/IconMobileHome.png";

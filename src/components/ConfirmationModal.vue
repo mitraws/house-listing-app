@@ -17,6 +17,17 @@
 </template>
 
 <script setup>
+/**
+ * A generic confirmation modal component.
+ * @props {boolean} isVisible - Controls the visibility of the modal.
+ * @props {string} title - The title of the modal.
+ * @props {string} message - The main message of the modal.
+ * @props {string} subMessage - A secondary message for the modal.
+ * @props {string} confirmText - Text for the confirm button.
+ * @props {string} cancelText - Text for the cancel button.
+ * @emits {confirm} - Emitted when the confirm button is clicked.
+ * @emits {cancel} - Emitted when the cancel button is clicked.
+ */
 import { defineEmits, defineProps } from "vue";
 
 defineProps({

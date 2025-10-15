@@ -23,6 +23,9 @@
 </template>
 
 <script setup>
+/**
+ * Page for editing an existing house listing.
+ */
 import FormPageLayout from "@/components/FormPageLayout.vue";
 import HouseForm from "@/components/HouseForm.vue";
 import { useHouseStore } from "@/stores/houseStore";
