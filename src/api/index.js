@@ -14,9 +14,14 @@ const handleApiResponse = (response) => {
 /**
  * Generic helper function for making API requests.
  */
-const request = async (endpoint, method = 'GET', body = null, contentType = 'application/json') => {
+const request = async (
+  endpoint,
+  method = "GET",
+  body = null,
+  contentType = "application/json",
+) => {
   const headers = {
-    'X-Api-Key': API_KEY,
+    "X-Api-Key": API_KEY,
   };
 
   const options = {
@@ -25,8 +30,8 @@ const request = async (endpoint, method = 'GET', body = null, contentType = 'app
   };
 
   if (body) {
-    if (contentType === 'application/json') {
-      headers['Content-Type'] = contentType;
+    if (contentType === "application/json") {
+      headers["Content-Type"] = contentType;
       options.body = JSON.stringify(body);
     } else {
       // For FormData, browser sets Content-Type automatically
@@ -42,7 +47,7 @@ const request = async (endpoint, method = 'GET', body = null, contentType = 'app
  * Fetches all houses from the API.
  */
 export const getHouses = async () => {
-  const response = await request('', 'GET');
+  const response = await request("", "GET");
   return response.json();
 };
 
@@ -50,7 +55,7 @@ export const getHouses = async () => {
  * Fetches a single house by its ID.
  */
 export const getHouseById = async (id) => {
-  const response = await request(`/${id}`, 'GET');
+  const response = await request(`/${id}`, "GET");
   const data = await response.json();
   return data[0] || null;
 };
@@ -59,7 +64,7 @@ export const getHouseById = async (id) => {
  * Creates a new house listing.
  */
 export const createHouse = async (houseData) => {
-  const response = await request('', 'POST', houseData, 'application/json');
+  const response = await request("", "POST", houseData, "application/json");
   return response.json();
 };
 
@@ -70,7 +75,7 @@ export const uploadImage = async (houseId, imageFile) => {
   const formData = new FormData();
   formData.append("image", imageFile);
 
-  const response = await request(`/${houseId}/upload`, 'POST', formData, null);
+  const response = await request(`/${houseId}/upload`, "POST", formData, null);
   if (response.status === 204) {
     return;
   }
@@ -81,7 +86,7 @@ export const uploadImage = async (houseId, imageFile) => {
  * Updates an existing house listing.
  */
 export const updateHouse = async (houseId, houseData) => {
-  const response = await request(`/${houseId}`, 'POST', houseData, null);
+  const response = await request(`/${houseId}`, "POST", houseData, null);
   if (response.status === 204) {
     return;
   }
@@ -92,6 +97,6 @@ export const updateHouse = async (houseId, houseData) => {
  * Deletes a house listing.
  */
 export const deleteHouse = async (houseId) => {
-  const response = await request(`/${houseId}`, 'DELETE');
+  const response = await request(`/${houseId}`, "DELETE");
   return response;
 };
