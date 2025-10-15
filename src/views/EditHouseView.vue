@@ -1,15 +1,6 @@
 <template>
-  <div class="background-image-container">
-    <button class="back-button" @click="BackToOverview()">
-      <img
-        src="../components/icons/IconBackGrey.png"
-        alt="Back icon"
-        class="icon"
-      />
-      Back to overview
-    </button>
-    <h1>Edit listing</h1>
-
+  <FormPageLayout>
+    <template #title>Edit listing</template>
     <div class="form-content-wrapper">
       <HouseForm
         v-if="formattedHouseData"
@@ -28,21 +19,20 @@
         Loading house details...
       </div>
     </div>
-  </div>
+  </FormPageLayout>
 </template>
 
 <script setup>
-import { computed } from "vue";
-import { useRouter, useRoute } from "vue-router";
+import FormPageLayout from "@/components/FormPageLayout.vue";
 import HouseForm from "@/components/HouseForm.vue";
-import { useNavigation } from "@/composables/useNavigation";
-import { createHouseFormData } from "@/utils/formDataHelper";
 import { useHouseStore } from "@/stores/houseStore";
+import { createHouseFormData } from "@/utils/formDataHelper";
+import { computed } from "vue";
+import { useRoute, useRouter } from "vue-router";
 
 const router = useRouter();
 const route = useRoute();
 
-const { BackToOverview } = useNavigation();
 const houseStore = useHouseStore();
 
 const formattedHouseData = computed(() => {
@@ -76,5 +66,3 @@ const handleFormSubmit = async (formDataFromForm) => {
   }
 };
 </script>
-
-<style scoped></style>

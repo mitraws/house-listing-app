@@ -41,7 +41,7 @@
       </div>
     </div>
 
-    <div class="form-grid">
+    <div class="form-grid postal-city-grid">
       <div class="form-group">
         <label for="zip">Postal code*</label>
         <input
@@ -228,7 +228,7 @@
           :disabled="!isFormValid || isSubmitting"
           :class="{ 'btn-disabled': !isFormValid || isSubmitting }"
         >
-          Post
+          {{ isEditMode ? "Save" : "Post" }}
         </button>
       </div>
     </div>
@@ -239,6 +239,7 @@
 import IconClearWhite from "@/components/icons/IconClearWhite.png";
 import IconUpload from "@/components/icons/IconUpload.png";
 import { computed, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 
 const props = defineProps({
   initialData: {
@@ -268,6 +269,10 @@ const props = defineProps({
     default: null,
   },
 });
+
+const route = useRoute();
+
+const isEditMode = computed(() => route.name === "edit-house");
 
 const emit = defineEmits(["submit"]);
 
@@ -405,7 +410,6 @@ const handleSubmit = () => {
 .form-content-wrapper select,
 .form-content-wrapper textarea {
   width: 100%;
-  margin-bottom: var(--spacing-sm);
 }
 
 textarea {
@@ -462,7 +466,15 @@ textarea {
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: var(--spacing-xs);
+}
+
+.form-grid.postal-city-grid {
+  grid-template-columns: 1fr;
+}
+
+.form-footer {
+  margin-top: var(--spacing-xs);
 }
 
 .button-wrapper {
@@ -478,7 +490,20 @@ button.post-button {
   border: none;
   border-radius: var(--border-radius);
   cursor: pointer;
-  margin-bottom: var(--spacing-sm);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-xxs);
+}
+
+@media (max-width: 768px) {
+  .button-wrapper {
+    justify-content: center;
+  }
+
+  button.post-button {
+    width: 100%;
+  }
 }
 
 button.post-button:hover {

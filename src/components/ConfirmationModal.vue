@@ -77,7 +77,7 @@ const cancel = () => {
   border-radius: var(--border-radius);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   text-align: center;
-  max-width: 400px;
+  max-width: 500px;
   width: 90%;
 }
 
@@ -93,7 +93,7 @@ const cancel = () => {
   font-family: "Open Sans", sans-serif;
   font-size: 1.125rem;
   color: var(--color-text-primary);
-  margin-bottom: var(--spacing-xs);
+  margin-bottom: 0;
 }
 
 .modal-sub-message {

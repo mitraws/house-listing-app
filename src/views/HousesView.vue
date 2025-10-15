@@ -1,86 +1,101 @@
 <template>
-  <div class="page-title-bar">
-    <h1>Houses</h1>
-    <div class="create-new-button">
-      <RouterLink to="/create">
-        <img :src="IconPlusWhite" alt="Create icon" class="icon" />CREATE
-        NEW</RouterLink
-      >
+  <div class="main-content-wrapper">
+    <div class="page-title-bar">
+      <h1>Houses</h1>
+      <div class="create-new-button">
+        <RouterLink to="/create" class="desktop-create-new">
+          <img :src="IconPlusWhite" alt="Create icon" class="icon" />CREATE
+          NEW</RouterLink
+        >
+        <RouterLink to="/create" class="mobile-create-new">
+          <img :src="IconPlusGrey" alt="Create icon" class="icon" />
+        </RouterLink>
+      </div>
     </div>
-  </div>
 
-  <div class="search-and-sort-bar">
-    <div class="search-input-wrapper">
-      <span class="search-icon-wrapper">
-        <img :src="IconSearch" alt="Search icon" class="icon" />
-      </span>
-
-      <input
-        v-model="searchInput"
-        type="text"
-        placeholder="Search for a house"
-        class="house-search-input"
-      />
-
-      <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
-        <img :src="IconClear" alt="Clear search icon" class="icon" />
-      </span>
-    </div>
-    <div class="sort-buttons">
-      <button
-        :class="{ active: currentSortKey === 'price' }"
-        @click="sortBy('price')"
-      >
-        Price
-      </button>
-      <button
-        :class="{ active: currentSortKey === 'size' }"
-        @click="sortBy('size')"
-      >
-        Size
-      </button>
-    </div>
-  </div>
-
-  <div>
-    <p v-if="searchInput && filteredHouses.length" class="search-results-info">
-      {{ filteredHouses.length }} results found
-    </p>
     <div
-      v-else-if="searchInput && !filteredHouses.length"
-      class="no-results-message"
+      class="search-and-sort-bar"
+      :class="{ 'no-results-active': searchInput && !filteredHouses.length }"
     >
-      <img
-        :src="imgEmptyHouses"
-        alt="No houses found"
-        class="empty-houses-image"
-      />
-      <p>
-        No results found. <br />
-        Please try another keyword.
-      </p>
-    </div>
-  </div>
-  <div v-if="houseStore.loading">Loading...</div>
-  <div v-if="houseStore.error || deleteError" class="error-message">
-    {{ houseStore.error || deleteError }}
-  </div>
-  <HouseCards
-    v-if="!houseStore.loading && !houseStore.error && !deleteError"
-    :houses="sortedHouses"
-    @delete-house="handleDeleteClick"
-  />
+      <div class="search-input-wrapper">
+        <span class="search-icon-wrapper">
+          <img :src="IconSearch" alt="Search icon" class="icon" />
+        </span>
 
-  <ConfirmationModal
-    :isVisible="deleteModalVisible"
-    title="Delete listing"
-    message="Are you sure you want to delete this listing?"
-    subMessage="This action cannot be undone."
-    confirmText="YES, DELETE"
-    cancelText="GO BACK"
-    @confirm="handleConfirmDelete"
-    @cancel="handleCancelDelete"
-  />
+        <input
+          v-model="searchInput"
+          type="text"
+          placeholder="Search for a house"
+          class="house-search-input"
+        />
+
+        <span
+          v-if="searchInput"
+          @click="clearSearch"
+          class="clear-icon-wrapper"
+        >
+          <img :src="IconClear" alt="Clear search icon" class="icon" />
+        </span>
+      </div>
+      <div class="sort-buttons">
+        <button
+          :class="{ active: currentSortKey === 'price' }"
+          @click="sortBy('price')"
+        >
+          Price
+        </button>
+        <button
+          :class="{ active: currentSortKey === 'size' }"
+          @click="sortBy('size')"
+        >
+          Size
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <p
+        v-if="searchInput && filteredHouses.length"
+        class="search-results-info"
+      >
+        {{ filteredHouses.length }} results found
+      </p>
+      <div
+        v-else-if="searchInput && !filteredHouses.length"
+        class="no-results-message"
+      >
+        <img
+          :src="imgEmptyHouses"
+          alt="No houses found"
+          class="empty-houses-image"
+        />
+        <p>
+          No results found. <br />
+          Please try another keyword.
+        </p>
+      </div>
+    </div>
+    <div v-if="houseStore.loading">Loading...</div>
+    <div v-if="houseStore.error || deleteError" class="error-message">
+      {{ houseStore.error || deleteError }}
+    </div>
+    <HouseCards
+      v-if="!houseStore.loading && !houseStore.error && !deleteError"
+      :houses="sortedHouses"
+      @delete-house="handleDeleteClick"
+    />
+
+    <ConfirmationModal
+      :isVisible="deleteModalVisible"
+      title="Delete listing"
+      message="Are you sure you want to delete this listing?"
+      subMessage="This action cannot be undone."
+      confirmText="YES, DELETE"
+      cancelText="GO BACK"
+      @confirm="handleConfirmDelete"
+      @cancel="handleCancelDelete"
+    />
+  </div>
 </template>
 
 <script setup>
@@ -88,12 +103,13 @@ import imgEmptyHouses from "@/assets/imgEmptyHouses.png";
 import ConfirmationModal from "@/components/ConfirmationModal.vue";
 import HouseCards from "@/components/HouseCards.vue";
 import IconClear from "@/components/icons/IconClear.png";
+import IconPlusGrey from "@/components/icons/IconPlusGrey.png";
 import IconPlusWhite from "@/components/icons/IconPlusWhite.png";
 import IconSearch from "@/components/icons/IconSearch.png";
 import { useDeleteHouse } from "@/composables/useDeleteHouse";
+import { useHouseStore } from "@/stores/houseStore";
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
-import { useHouseStore } from "@/stores/houseStore";
 
 const router = useRouter();
 const houseStore = useHouseStore();
@@ -150,7 +166,7 @@ const clearSearch = () => {
   align-items: center;
 }
 
-.create-new-button a {
+.create-new-button .desktop-create-new {
   display: flex;
   align-items: center;
   background-color: var(--color-element-primary);
@@ -161,10 +177,8 @@ const clearSearch = () => {
   font-size: 1rem;
 }
 
-.create-new-button .icon {
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: var(--spacing-xs);
+.create-new-button .mobile-create-new {
+  display: none; /* Hidden by default */
 }
 
 .search-and-sort-bar {
@@ -232,17 +246,55 @@ const clearSearch = () => {
   font-size: 0.875rem;
 }
 
-@media (max-width: 768px) {
-  .error-message {
-    font-size: 0.75rem;
-  }
+.create-new-button .desktop-create-new .icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: var(--spacing-xs);
+}
 
+@media (max-width: 768px) {
   .no-results-message {
     font-size: 0.875rem;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 
-  .create-new-button a {
-    font-size: 0.667rem; /* 12px */
+  .create-new-button .desktop-create-new {
+    display: none; /* Hide desktop version on mobile */
+  }
+
+  .create-new-button .mobile-create-new {
+    display: flex; /* Show mobile version on mobile */
+    align-items: center;
+    justify-content: center;
+    background-color: transparent; /* No background for just the icon */
+    padding: 0;
+  }
+
+  .page-title-bar h1 {
+    flex-grow: 1;
+    text-align: center;
+  }
+
+  .search-and-sort-bar {
+    display: block;
+  }
+
+  .search-input-wrapper {
+    width: 100%;
+  }
+
+  .house-search-input {
+    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs)
+      var(--spacing-lg);
+  }
+
+  .search-icon-wrapper .icon,
+  .clear-icon-wrapper .icon {
+    width: 1rem;
+    height: 1rem;
   }
 }
 </style>

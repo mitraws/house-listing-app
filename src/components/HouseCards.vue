@@ -42,4 +42,12 @@ const handleDeleteHouse = (id) => {
   gap: var(--spacing-sm);
   margin: var(--spacing-sm) 0;
 }
+
+@media (max-width: 768px) {
+  .house-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--spacing-sm);
+  }
+}
 </style>

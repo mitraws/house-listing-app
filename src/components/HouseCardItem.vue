@@ -44,11 +44,6 @@ import IconSize from "@/components/icons/IconSize.png";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
-const emit = defineEmits(["delete-house"]);
-
-const handleDeleteClick = (id) => {
-  emit("delete-house", id);
-};
 
 defineProps({
   image: String,
@@ -59,6 +54,12 @@ defineProps({
   id: String,
   isOwner: Boolean,
 });
+
+const emit = defineEmits(["delete-house"]);
+
+const handleDeleteClick = (id) => {
+  emit("delete-house", id);
+};
 
 const goToDetails = (event, id) => {
   if (event.target.closest(".action-icons")) {
@@ -91,7 +92,6 @@ const goToDetails = (event, id) => {
   flex-direction: column;
   gap: var(--spacing-xs);
   font-weight: var(--font-weight-semibold);
-  font-size: 1rem;
   font-size: 0.9rem;
 }
 
@@ -116,6 +116,16 @@ const goToDetails = (event, id) => {
 @media (max-width: 768px) {
   .listing-information {
     font-size: 0.75rem;
+  }
+
+  .house-image {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .action-icons {
+    top: var(--spacing-sm);
+    gap: var(--spacing-xs);
   }
 }
 </style>

@@ -1,12 +1,5 @@
-<script setup>
-import { RouterLink, RouterView } from "vue-router";
-import { useHouseStore } from "@/stores/houseStore";
-
-const houseStore = useHouseStore();
-</script>
-
 <template>
-  <header>
+  <header class="desktop-header">
     <div class="header-inner">
       <img alt="DTT logo" class="logo" src="@/assets/logo.png" />
       <nav>
@@ -15,11 +8,24 @@ const houseStore = useHouseStore();
       </nav>
     </div>
   </header>
-  <div class="main-content-wrapper">
-    <RouterView />
+  <div :class="[{ 'house-details-parent': isHouseDetailsPage }]">
+    <router-view />
   </div>
 
   <div v-if="houseStore.isLoadingRoute" class="loading-overlay">
     <div class="spinner"></div>
   </div>
+  <BottomNavBar />
 </template>
+
+<script setup>
+import BottomNavBar from "@/components/BottomNavBar.vue";
+import { useHouseStore } from "@/stores/houseStore";
+import { computed } from "vue";
+import { RouterLink, RouterView, useRoute } from "vue-router";
+
+const houseStore = useHouseStore();
+
+const route = useRoute();
+const isHouseDetailsPage = computed(() => route.name === "house-details");
+</script>

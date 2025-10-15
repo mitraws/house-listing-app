@@ -35,7 +35,7 @@ header .logo {
 nav a {
   font-family: "Montserrat", sans-serif;
   font-weight: var(--font-weight-medium);
-  font-size: 1.125rem;
+  font-size: 1rem;
   color: var(--color-text-secondary);
 }
 
@@ -53,13 +53,15 @@ nav a.router-link-exact-active {
   gap: var(--spacing-xs);
   font-family: "Montserrat", sans-serif;
   font-weight: var(--font-weight-semibold);
-  font-size: 1rem;
+  font-size: 0.889rem;
   cursor: pointer;
 }
 
 .sort-buttons {
   border-radius: var(--border-radius);
   overflow: hidden;
+  display: flex;
+  width: 30%;
 }
 
 .sort-buttons button {
@@ -70,6 +72,7 @@ nav a.router-link-exact-active {
   font-weight: var(--font-weight-bold);
   cursor: pointer;
   font-size: 1rem;
+  flex-grow: 1;
 }
 
 .sort-buttons button.active {
@@ -78,7 +81,8 @@ nav a.router-link-exact-active {
 
 .icon {
   width: var(--spacing-sm);
-  height: auto;
+  height: var(--spacing-sm);
+  object-fit: contain;
   display: inline-block;
 }
 
@@ -126,23 +130,9 @@ textarea.error::placeholder {
   font-family: "Montserrat", sans-serif;
   font-style: italic;
   font-weight: var(--font-weight-medium);
-  font-size: 14px;
+  font-size: 0.778rem;
   color: var(--color-element-primary);
   margin-top: -0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-@media (max-width: 767px) {
-  #app > header > .header-inner,
-  nav {
-    gap: var(--spacing-lg);
-  }
-  .sort-buttons button {
-    font-size: 0.75rem;
-  }
-  .error-message {
-    font-size: 12px;
-  }
 }
 
 .btn-disabled {
@@ -151,10 +141,10 @@ textarea.error::placeholder {
 }
 
 .background-image-container {
-  max-width: none !important;
-  background-image: url("@/assets/imgBackground.png");
+  background-image: url("../assets/imgBackground.png");
   background-size: cover;
-  background-attachment: fixed;
+  background-position: center;
+  min-height: 100vh;
 }
 
 .form-content-wrapper {
@@ -179,7 +169,7 @@ textarea {
   border-radius: var(--border-radius);
   cursor: pointer;
   font-weight: var(--font-weight-bold);
-  font-size: 1.125rem; /* 18px desktop */
+  font-size: 1rem;
   border: none;
 }
 
@@ -242,4 +232,175 @@ textarea {
 .dtt-logo {
   width: auto;
   height: 4rem;
+}
+
+.house-card {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm);
+  background-color: var(--color-background-2);
+  align-items: center;
+  cursor: pointer;
+}
+
+.house-image {
+  width: 8.125rem;
+  height: 8.125rem;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+}
+
+.listing-information {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.9rem;
+}
+
+.listing-information .address {
+  font-weight: var(--font-weight-semibold);
+}
+
+.listing-information .location {
+  color: var(--color-element-tertiary-2);
+}
+
+.house-card .action-icons {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+}
+
+h1 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: var(--font-weight-bold);
+  font-size: 1.778rem;
+  color: var(--color-heading);
+}
+
+h2 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: var(--font-weight-bold);
+  font-size: 1.222rem;
+  color: var(--color-heading);
+}
+
+input,
+select,
+textarea {
+  font-size: 0.778rem;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-background-2);
+  color: var(--color-text-primary);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-element-tertiary-2);
+}
+
+@media (max-width: 768px) {
+  .desktop-header {
+    display: none;
+  }
+
+  #app > header > .header-inner,
+  nav {
+    gap: var(--spacing-lg);
+  }
+
+  .main-content-wrapper {
+    padding: 0 var(--spacing-sm) 5rem;
+  }
+
+  .house-details-parent {
+    padding: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .house-details-parent .main-content-wrapper {
+    padding: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .action-icons .icon {
+    width: 0.7rem;
+    height: auto;
+  }
+
+  .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  input[type="text"] {
+    font-size: 0.667rem;
+  }
+
+  .sort-buttons {
+    margin-top: var(--spacing-sm);
+    width: 100%;
+  }
+
+  .sort-buttons button {
+    font-size: 0.667rem;
+  }
+
+  .no-results-active .sort-buttons {
+    display: none;
+  }
+
+  .listing-information {
+    gap: 0;
+  }
+
+  .listing-information h3.address,
+  .listing-information p {
+    line-height: 1;
+  }
+
+  .stats {
+    font-size: 0.75rem;
+    margin-top: var(--spacing-xs);
+  }
+
+  .error-message {
+    font-size: 0.667rem;
+  }
+
+  .form-content-wrapper {
+    max-width: 100%;
+    font-size: 0.667rem;
+  }
+
+  .listing-information {
+    font-size: 0.667rem;
+  }
+
+  .house-card {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  h1 {
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: 0.778rem;
+  }
+
+  .dtt-logo {
+    height: 2rem;
+  }
 }
