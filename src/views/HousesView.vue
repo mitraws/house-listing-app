@@ -139,7 +139,10 @@ const filteredHouses = computed(() => {
   return houseStore.houses.filter((house) => {
     const city = house.location?.city?.toLowerCase() || "";
     const street = house.location?.street?.toLowerCase() || "";
-    return city.includes(query) || street.includes(query);
+    const zip = house.location?.zip?.toLowerCase() || "";
+    return (
+      city.includes(query) || street.includes(query) || zip.includes(query)
+    );
   });
 });
 
