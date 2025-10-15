@@ -43,6 +43,7 @@ const { BackToOverview } = useNavigation();
 
 @media (max-width: 768px) {
   .form-page-content {
+    padding-top: var(--spacing-sm);
   }
 
   .form-header {
@@ -51,7 +52,7 @@ const { BackToOverview } = useNavigation();
     justify-content: center;
     position: relative;
     width: 100%;
-    margin-bottom: 1rem;
+    margin-bottom: var(--spacing-sm);
   }
 
   .form-header .back-button {

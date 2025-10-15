@@ -212,9 +212,9 @@ const goToEdit = () => {
     display: flex;
     justify-content: space-between;
     position: fixed;
-    top: 16px;
-    left: 16px;
-    right: 16px;
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+    right: var(--spacing-sm);
     z-index: 10;
     padding: var(--spacing-xl) var(--spacing-xs);
   }

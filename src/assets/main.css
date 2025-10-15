@@ -345,7 +345,7 @@ textarea::placeholder {
   }
 
   input[type="text"] {
-    font-size: 0.75rem;
+    font-size: 0.667rem;
   }
 
   .sort-buttons {
@@ -354,7 +354,7 @@ textarea::placeholder {
   }
 
   .sort-buttons button {
-    font-size: 0.75rem;
+    font-size: 0.667rem;
   }
 
   .no-results-active .sort-buttons {
@@ -381,11 +381,11 @@ textarea::placeholder {
 
   .form-content-wrapper {
     max-width: 100%;
-    font-size: 0.75rem;
+    font-size: 0.667rem;
   }
 
   .listing-information {
-    font-size: 0.75rem;
+    font-size: 0.667rem;
   }
 
   .house-card {
@@ -393,7 +393,7 @@ textarea::placeholder {
   }
 
   h1 {
-    font-size: 1.125rem;
+    font-size: 1rem;
   }
 
   h2 {

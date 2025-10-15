@@ -492,6 +492,10 @@ button.post-button {
   cursor: pointer;
 }
 
+.form-group {
+  margin-bottom: var(--spacing-xxs);
+}
+
 @media (max-width: 768px) {
   .button-wrapper {
     justify-content: center;
