@@ -237,6 +237,12 @@ const clearSearch = () => {
   font-size: 0.875rem;
 }
 
+.create-new-button .desktop-create-new .icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: var(--spacing-xs);
+}
+
 @media (max-width: 768px) {
   .no-results-message {
     font-size: 0.875rem;
@@ -281,15 +287,6 @@ const clearSearch = () => {
   .clear-icon-wrapper .icon {
     width: 1rem;
     height: 1rem;
-  }
-
-  .sort-buttons {
-    margin-top: var(--spacing-sm);
-    width: 100%;
-  }
-
-  .sort-buttons button {
-    flex-grow: 1;
   }
 }
 </style>

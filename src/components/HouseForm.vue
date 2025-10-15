@@ -272,7 +272,7 @@ const props = defineProps({
 
 const route = useRoute();
 
-const isEditMode = computed(() => route.name === 'edit-house')
+const isEditMode = computed(() => route.name === "edit-house");
 
 const emit = defineEmits(["submit"]);
 
