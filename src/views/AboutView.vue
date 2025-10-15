@@ -1,6 +1,8 @@
 <template>
   <div class="main-content-wrapper">
-    <h1 class="about-title">About DTT Real Estate</h1>
+    <h1 class="mobile-page-title">About</h1>
+    <h1 class="about-title desktop-only">About DTT Real Estate</h1>
+    <h2 class="about-title mobile-only">About DTT Real Estate</h2>
     <p class="about-paragraph">
       Welcome to the DTT House Listing Application, developed as part of the DTT
       front-end assessment. This project showcases a clean, simple, and minimal
@@ -14,7 +16,8 @@
       and KPMG.
     </p>
 
-    <h1 class="about-subtitle">Design and Development</h1>
+    <h1 class="about-subtitle desktop-only">Design and Development</h1>
+    <h2 class="about-subtitle mobile-only">Design and Development</h2>
     <div class="dtt-section">
       <img src="@/assets/logo.png" alt="DTT Logo" class="dtt-logo" />
       <div class="dtt-info">
@@ -25,9 +28,49 @@
   </div>
 </template>
 
+<script setup></script>
+
 <style scoped>
 .about-paragraph,
 .about-subtitle {
   margin-top: 1.5rem;
+}
+
+.mobile-page-title {
+  display: none;
+}
+
+h1.about-title.desktop-only,
+h1.about-subtitle.desktop-only {
+  display: block;
+}
+
+h2.about-title.mobile-only,
+h2.about-subtitle.mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  h1.about-title.desktop-only,
+  h1.about-subtitle.desktop-only {
+    display: none;
+  }
+
+  h2.about-title.mobile-only,
+  h2.about-subtitle.mobile-only {
+    display: block;
+  }
+
+  .mobile-page-title {
+    display: block;
+    text-align: center;
+  }
+
+  .about-paragraph,
+  .about-title,
+  .about-subtitle,
+  .dtt-section {
+    margin-top: var(--spacing-sm);
+  }
 }
 </style>

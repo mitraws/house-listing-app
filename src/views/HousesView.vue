@@ -274,7 +274,6 @@ const clearSearch = () => {
   }
 
   .page-title-bar h1 {
-    font-size: 1.125rem; /* 18px mobile */
     flex-grow: 1;
     text-align: center;
   }

@@ -66,8 +66,6 @@ const { BackToOverview } = useNavigation();
   }
 
   .page-title {
-    font-size: 1.125rem;
-    margin: 0;
     flex-grow: 1;
     text-align: center;
   }

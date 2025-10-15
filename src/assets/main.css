@@ -35,7 +35,7 @@ header .logo {
 nav a {
   font-family: "Montserrat", sans-serif;
   font-weight: var(--font-weight-medium);
-  font-size: 1.125rem;
+  font-size: 1rem;
   color: var(--color-text-secondary);
 }
 
@@ -53,7 +53,7 @@ nav a.router-link-exact-active {
   gap: var(--spacing-xs);
   font-family: "Montserrat", sans-serif;
   font-weight: var(--font-weight-semibold);
-  font-size: 1rem;
+  font-size: 0.889rem;
   cursor: pointer;
 }
 
@@ -169,7 +169,7 @@ textarea {
   border-radius: var(--border-radius);
   cursor: pointer;
   font-weight: var(--font-weight-bold);
-  font-size: 1.125rem; /* 18px desktop */
+  font-size: 1rem;
   border: none;
 }
 
@@ -231,7 +231,7 @@ textarea {
 
 .dtt-logo {
   width: auto;
-  height: 2rem;
+  height: 4rem;
 }
 
 .house-card {
@@ -278,6 +278,13 @@ h1 {
   font-family: "Montserrat", sans-serif;
   font-weight: var(--font-weight-bold);
   font-size: 1.778rem;
+  color: var(--color-heading);
+}
+
+h2 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: var(--font-weight-bold);
+  font-size: 1.222rem;
   color: var(--color-heading);
 }
 
@@ -369,7 +376,7 @@ textarea::placeholder {
   }
 
   .error-message {
-    font-size: 12px;
+    font-size: 0.667rem;
   }
 
   .form-content-wrapper {
@@ -387,5 +394,13 @@ textarea::placeholder {
 
   h1 {
     font-size: 1.125rem;
+  }
+
+  h2 {
+    font-size: 0.778rem;
+  }
+
+  .dtt-logo {
+    height: 2rem;
   }
 }
