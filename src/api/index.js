@@ -86,7 +86,12 @@ export const uploadImage = async (houseId, imageFile) => {
  * Updates an existing house listing.
  */
 export const updateHouse = async (houseId, houseData) => {
-  const response = await request(`/${houseId}`, "POST", houseData, null);
+  const response = await request(
+    `/${houseId}`,
+    "POST",
+    houseData,
+    "application/json",
+  );
   if (response.status === 204) {
     return;
   }
