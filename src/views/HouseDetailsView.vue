@@ -39,45 +39,48 @@
           </div>
 
           <div class="stats">
-            <span class="stat" v-if="houseStore.house?.location">
-              <img :src="IconLocation" alt="Location icon" class="icon" />
-              {{ houseStore.house.location.zip }}
-              {{ houseStore.house.location.city }}
-            </span>
+            <StatItem
+              v-if="houseStore.house?.location"
+              :iconSrc="IconLocation"
+              :value="`${houseStore.house.location.zip} ${houseStore.house.location.city}`"
+              alt="Location icon"
+            />
           </div>
 
           <div class="stats">
-            <span class="stat">
-              <img :src="IconPrice" alt="Price icon" class="icon" />
-              € {{ houseStore.house.price.toLocaleString() }}
-            </span>
-            <span class="stat">
-              <img :src="IconSize" alt="Size icon" class="icon" />
-              {{ houseStore.house.size }} m²
-            </span>
-            <span class="stat">
-              <img
-                :src="IconConstructionYear"
-                alt="Construction year icon"
-                class="icon"
-              />
-              Built in {{ houseStore.house.constructionYear }}
-            </span>
+            <StatItem
+              :iconSrc="IconPrice"
+              :value="`€ ${houseStore.house.price.toLocaleString()}`"
+              alt="Price icon"
+            />
+            <StatItem
+              :iconSrc="IconSize"
+              :value="`${houseStore.house.size} m²`"
+              alt="Size icon"
+            />
+            <StatItem
+              :iconSrc="IconConstructionYear"
+              :value="`Built in ${houseStore.house.constructionYear}`"
+              alt="Construction year icon"
+            />
           </div>
 
           <div class="stats">
-            <span class="stat">
-              <img :src="IconBed" alt="Bed icon" class="icon" />
-              {{ houseStore.house.rooms.bedrooms }}
-            </span>
-            <span class="stat">
-              <img :src="IconBath" alt="Bath icon" class="icon" />
-              {{ houseStore.house.rooms.bathrooms }}
-            </span>
-            <span class="stat">
-              <img :src="IconGarage" alt="Garage icon" class="icon" />
-              {{ houseStore.house.hasGarage ? "Yes" : "No" }}
-            </span>
+            <StatItem
+              :iconSrc="IconBed"
+              :value="houseStore.house.rooms.bedrooms"
+              alt="Bed icon"
+            />
+            <StatItem
+              :iconSrc="IconBath"
+              :value="houseStore.house.rooms.bathrooms"
+              alt="Bath icon"
+            />
+            <StatItem
+              :iconSrc="IconGarage"
+              :value="houseStore.house.hasGarage ? 'Yes' : 'No'"
+              alt="Garage icon"
+            />
           </div>
 
           <div>
@@ -138,6 +141,7 @@ import IconLocation from "@/components/icons/IconLocation.png";
 import IconPrice from "@/components/icons/IconPrice.png";
 import IconSize from "@/components/icons/IconSize.png";
 
+import StatItem from "@/components/StatItem.vue";
 import { useDeleteHouse } from "@/composables/useDeleteHouse";
 import { useNavigation } from "@/composables/useNavigation";
 import { useHouseStore } from "@/stores/houseStore";

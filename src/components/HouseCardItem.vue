@@ -19,17 +19,13 @@
       <p class="location">{{ location.zip }} {{ location.city }}</p>
 
       <div class="stats">
-        <span class="stat">
-          <img :src="IconBed" alt="Bed icon" class="icon" />
-          {{ rooms.bedrooms }}
-        </span>
-        <span class="stat">
-          <img :src="IconBath" alt="Bath icon" class="icon" />
-          {{ rooms.bathrooms }}
-        </span>
-        <span class="stat">
-          <img :src="IconSize" alt="Size icon" class="icon" />{{ size }} m²
-        </span>
+        <StatItem :iconSrc="IconBed" :value="rooms.bedrooms" alt="Bed icon" />
+        <StatItem
+          :iconSrc="IconBath"
+          :value="rooms.bathrooms"
+          alt="Bath icon"
+        />
+        <StatItem :iconSrc="IconSize" :value="`${size} m²`" alt="Size icon" />
       </div>
     </div>
   </div>
@@ -53,6 +49,7 @@ import IconDelete from "@/components/icons/IconDelete.png";
 import IconEdit from "@/components/icons/IconEdit.png";
 import IconSize from "@/components/icons/IconSize.png";
 import { useRouter } from "vue-router";
+import StatItem from "./StatItem.vue";
 
 const router = useRouter();
 
