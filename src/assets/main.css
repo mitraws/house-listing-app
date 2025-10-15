@@ -6,6 +6,10 @@
 
 #app > header {
   background-color: var(--color-background-2);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
 }
 
 #app > header > .header-inner,
@@ -29,7 +33,7 @@ header .logo {
 .main-content-wrapper {
   max-width: var(--layout-max-width);
   padding: 0 var(--spacing-xxl);
-  margin-top: var(--spacing-xl);
+  margin-top: calc(var(--spacing-xl) + 3.4375rem);
 }
 
 nav a {
@@ -322,6 +326,7 @@ textarea::placeholder {
 
   .main-content-wrapper {
     padding: 0 var(--spacing-sm) 5rem;
+    margin-top: var(--spacing-sm);
   }
 
   .house-details-parent {
