@@ -1,92 +1,101 @@
 <template>
-  <div class="page-title-bar">
-    <h1>Houses</h1>
-    <div class="create-new-button">
-      <RouterLink to="/create" class="desktop-create-new">
-        <img :src="IconPlusWhite" alt="Create icon" class="icon" />CREATE
-        NEW</RouterLink
-      >
-      <RouterLink to="/create" class="mobile-create-new">
-        <img :src="IconPlusGrey" alt="Create icon" class="icon" />
-      </RouterLink>
+  <div class="main-content-wrapper">
+    <div class="page-title-bar">
+      <h1>Houses</h1>
+      <div class="create-new-button">
+        <RouterLink to="/create" class="desktop-create-new">
+          <img :src="IconPlusWhite" alt="Create icon" class="icon" />CREATE
+          NEW</RouterLink
+        >
+        <RouterLink to="/create" class="mobile-create-new">
+          <img :src="IconPlusGrey" alt="Create icon" class="icon" />
+        </RouterLink>
+      </div>
     </div>
-  </div>
 
-  <div
-    class="search-and-sort-bar"
-    :class="{ 'no-results-active': searchInput && !filteredHouses.length }"
-  >
-    <div class="search-input-wrapper">
-      <span class="search-icon-wrapper">
-        <img :src="IconSearch" alt="Search icon" class="icon" />
-      </span>
-
-      <input
-        v-model="searchInput"
-        type="text"
-        placeholder="Search for a house"
-        class="house-search-input"
-      />
-
-      <span v-if="searchInput" @click="clearSearch" class="clear-icon-wrapper">
-        <img :src="IconClear" alt="Clear search icon" class="icon" />
-      </span>
-    </div>
-    <div class="sort-buttons">
-      <button
-        :class="{ active: currentSortKey === 'price' }"
-        @click="sortBy('price')"
-      >
-        Price
-      </button>
-      <button
-        :class="{ active: currentSortKey === 'size' }"
-        @click="sortBy('size')"
-      >
-        Size
-      </button>
-    </div>
-  </div>
-
-  <div>
-    <p v-if="searchInput && filteredHouses.length" class="search-results-info">
-      {{ filteredHouses.length }} results found
-    </p>
     <div
-      v-else-if="searchInput && !filteredHouses.length"
-      class="no-results-message"
+      class="search-and-sort-bar"
+      :class="{ 'no-results-active': searchInput && !filteredHouses.length }"
     >
-      <img
-        :src="imgEmptyHouses"
-        alt="No houses found"
-        class="empty-houses-image"
-      />
-      <p>
-        No results found. <br />
-        Please try another keyword.
-      </p>
-    </div>
-  </div>
-  <div v-if="houseStore.loading">Loading...</div>
-  <div v-if="houseStore.error || deleteError" class="error-message">
-    {{ houseStore.error || deleteError }}
-  </div>
-  <HouseCards
-    v-if="!houseStore.loading && !houseStore.error && !deleteError"
-    :houses="sortedHouses"
-    @delete-house="handleDeleteClick"
-  />
+      <div class="search-input-wrapper">
+        <span class="search-icon-wrapper">
+          <img :src="IconSearch" alt="Search icon" class="icon" />
+        </span>
 
-  <ConfirmationModal
-    :isVisible="deleteModalVisible"
-    title="Delete listing"
-    message="Are you sure you want to delete this listing?"
-    subMessage="This action cannot be undone."
-    confirmText="YES, DELETE"
-    cancelText="GO BACK"
-    @confirm="handleConfirmDelete"
-    @cancel="handleCancelDelete"
-  />
+        <input
+          v-model="searchInput"
+          type="text"
+          placeholder="Search for a house"
+          class="house-search-input"
+        />
+
+        <span
+          v-if="searchInput"
+          @click="clearSearch"
+          class="clear-icon-wrapper"
+        >
+          <img :src="IconClear" alt="Clear search icon" class="icon" />
+        </span>
+      </div>
+      <div class="sort-buttons">
+        <button
+          :class="{ active: currentSortKey === 'price' }"
+          @click="sortBy('price')"
+        >
+          Price
+        </button>
+        <button
+          :class="{ active: currentSortKey === 'size' }"
+          @click="sortBy('size')"
+        >
+          Size
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <p
+        v-if="searchInput && filteredHouses.length"
+        class="search-results-info"
+      >
+        {{ filteredHouses.length }} results found
+      </p>
+      <div
+        v-else-if="searchInput && !filteredHouses.length"
+        class="no-results-message"
+      >
+        <img
+          :src="imgEmptyHouses"
+          alt="No houses found"
+          class="empty-houses-image"
+        />
+        <p>
+          No results found. <br />
+          Please try another keyword.
+        </p>
+      </div>
+    </div>
+    <div v-if="houseStore.loading">Loading...</div>
+    <div v-if="houseStore.error || deleteError" class="error-message">
+      {{ houseStore.error || deleteError }}
+    </div>
+    <HouseCards
+      v-if="!houseStore.loading && !houseStore.error && !deleteError"
+      :houses="sortedHouses"
+      @delete-house="handleDeleteClick"
+    />
+
+    <ConfirmationModal
+      :isVisible="deleteModalVisible"
+      title="Delete listing"
+      message="Are you sure you want to delete this listing?"
+      subMessage="This action cannot be undone."
+      confirmText="YES, DELETE"
+      cancelText="GO BACK"
+      @confirm="handleConfirmDelete"
+      @cancel="handleCancelDelete"
+    />
+  </div>
 </template>
 
 <script setup>

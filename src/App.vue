@@ -8,12 +8,7 @@
       </nav>
     </div>
   </header>
-  <div
-    :class="[
-      'main-content-wrapper',
-      { 'house-details-parent': isHouseDetailsPage },
-    ]"
-  >
+  <div :class="[{ 'house-details-parent': isHouseDetailsPage }]">
     <router-view />
   </div>
 

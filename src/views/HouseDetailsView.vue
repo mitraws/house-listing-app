@@ -1,89 +1,91 @@
 <template>
   <div class="house-details-page">
-    <!-- Desktop Back Button -->
-    <button class="back-button" @click="BackToOverview()">
-      <img :src="IconBackGrey" alt="Back icon" class="icon" />
-      Back to overview
-    </button>
+    <div class="main-content-wrapper">
+      <!-- Desktop Back Button -->
+      <button class="back-button" @click="BackToOverview()">
+        <img :src="IconBackGrey" alt="Back icon" class="icon" />
+        Back to overview
+      </button>
 
-    <!-- Error message -->
-    <div v-if="houseStore.error || deleteError" class="error-message">
-      {{ houseStore.error || deleteError }}
-    </div>
+      <!-- Error message -->
+      <div v-if="houseStore.error || deleteError" class="error-message">
+        {{ houseStore.error || deleteError }}
+      </div>
 
-    <!-- House details -->
-    <div v-else-if="houseStore.house">
-      <img
-        :src="houseStore.house.image"
-        alt="House image"
-        class="house-detail-image"
-      />
+      <!-- House details -->
+      <div v-else-if="houseStore.house">
+        <img
+          :src="houseStore.house.image"
+          alt="House image"
+          class="house-detail-image"
+        />
 
-      <div class="listing-details">
-        <div class="detail-header">
-          <h1 class="address" v-if="houseStore.house?.location">
-            {{ houseStore.house.location.street }}
-          </h1>
-          <div v-if="houseStore.house.madeByMe" class="action-icons">
-            <RouterLink
-              :to="`/houses/${houseStore.house.id}/edit`"
-              class="edit-button"
-            >
-              <img :src="IconEdit" alt="Edit icon" class="icon" />
-            </RouterLink>
-            <button
-              class="delete-button"
-              @click="handleDeleteClick(houseStore.house.id)"
-            >
-              <img :src="IconDelete" alt="Delete icon" class="icon" />
-            </button>
+        <div class="listing-details">
+          <div class="detail-header">
+            <h1 class="address" v-if="houseStore.house?.location">
+              {{ houseStore.house.location.street }}
+            </h1>
+            <div v-if="houseStore.house.madeByMe" class="action-icons">
+              <RouterLink
+                :to="`/houses/${houseStore.house.id}/edit`"
+                class="edit-button"
+              >
+                <img :src="IconEdit" alt="Edit icon" class="icon" />
+              </RouterLink>
+              <button
+                class="delete-button"
+                @click="handleDeleteClick(houseStore.house.id)"
+              >
+                <img :src="IconDelete" alt="Delete icon" class="icon" />
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div class="stats">
-          <span class="stat" v-if="houseStore.house?.location">
-            <img :src="IconLocation" alt="Location icon" class="icon" />
-            {{ houseStore.house.location.zip }}
-            {{ houseStore.house.location.city }}
-          </span>
-        </div>
+          <div class="stats">
+            <span class="stat" v-if="houseStore.house?.location">
+              <img :src="IconLocation" alt="Location icon" class="icon" />
+              {{ houseStore.house.location.zip }}
+              {{ houseStore.house.location.city }}
+            </span>
+          </div>
 
-        <div class="stats">
-          <span class="stat">
-            <img :src="IconPrice" alt="Price icon" class="icon" />
-            € {{ houseStore.house.price.toLocaleString() }}
-          </span>
-          <span class="stat">
-            <img :src="IconSize" alt="Size icon" class="icon" />
-            {{ houseStore.house.size }} m²
-          </span>
-          <span class="stat">
-            <img
-              :src="IconConstructionYear"
-              alt="Construction year icon"
-              class="icon"
-            />
-            Built in {{ houseStore.house.constructionYear }}
-          </span>
-        </div>
+          <div class="stats">
+            <span class="stat">
+              <img :src="IconPrice" alt="Price icon" class="icon" />
+              € {{ houseStore.house.price.toLocaleString() }}
+            </span>
+            <span class="stat">
+              <img :src="IconSize" alt="Size icon" class="icon" />
+              {{ houseStore.house.size }} m²
+            </span>
+            <span class="stat">
+              <img
+                :src="IconConstructionYear"
+                alt="Construction year icon"
+                class="icon"
+              />
+              Built in {{ houseStore.house.constructionYear }}
+            </span>
+          </div>
 
-        <div class="stats">
-          <span class="stat">
-            <img :src="IconBed" alt="Bed icon" class="icon" />
-            {{ houseStore.house.rooms.bedrooms }}
-          </span>
-          <span class="stat">
-            <img :src="IconBath" alt="Bath icon" class="icon" />
-            {{ houseStore.house.rooms.bathrooms }}
-          </span>
-          <span class="stat">
-            <img :src="IconGarage" alt="Garage icon" class="icon" />
-            {{ houseStore.house.hasGarage ? "Yes" : "No" }}
-          </span>
-        </div>
+          <div class="stats">
+            <span class="stat">
+              <img :src="IconBed" alt="Bed icon" class="icon" />
+              {{ houseStore.house.rooms.bedrooms }}
+            </span>
+            <span class="stat">
+              <img :src="IconBath" alt="Bath icon" class="icon" />
+              {{ houseStore.house.rooms.bathrooms }}
+            </span>
+            <span class="stat">
+              <img :src="IconGarage" alt="Garage icon" class="icon" />
+              {{ houseStore.house.hasGarage ? "Yes" : "No" }}
+            </span>
+          </div>
 
-        <div>
-          <p>{{ houseStore.house.description }}</p>
+          <div>
+            <p>{{ houseStore.house.description }}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -153,9 +155,17 @@ const {
   handleConfirmDelete,
   handleCancelDelete,
 } = useDeleteHouse(router, () => router.push("/"));
+
+const goToEdit = () => {
+  router.push(`/houses/${houseStore.house.id}/edit`);
+};
 </script>
 
 <style scoped>
+.house-details-wrapper {
+  position: relative;
+}
+
 .house-detail-image {
   width: 100%;
   height: auto;
