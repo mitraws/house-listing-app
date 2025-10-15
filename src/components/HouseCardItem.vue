@@ -36,6 +36,17 @@
 </template>
 
 <script setup>
+/**
+ * Displays a single house listing as a card, with options for editing and deleting if the user is the owner.
+ * @props {string} id - The ID of the house.
+ * @props {string} image - URL of the house image.
+ * @props {object} location - Location details (street, zip, city).
+ * @props {number} price - Price of the house.
+ * @props {number} size - Size of the house in m².
+ * @props {object} rooms - Number of bedrooms and bathrooms.
+ * @props {boolean} isOwner - True if the current user owns this listing.
+ * @emits {delete-house} - Emitted when the delete icon is clicked.
+ */
 import IconBath from "@/components/icons/IconBath.png";
 import IconBed from "@/components/icons/IconBed.png";
 import IconDelete from "@/components/icons/IconDelete.png";

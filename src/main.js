@@ -1,3 +1,7 @@
+/**
+ * Main entry point for the Vue application.
+ * Initializes the app, Pinia store, and Vue Router.
+ */
 import "./assets/main.css";
 
 import { createApp } from "vue";

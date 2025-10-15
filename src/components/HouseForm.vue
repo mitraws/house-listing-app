@@ -236,6 +236,14 @@
 </template>
 
 <script setup>
+/**
+ * Reusable form component for creating and editing house listings.
+ * Handles input fields, image upload, and client-side validation.
+ * @props {object} initialData - Initial data to pre-fill the form (for editing).
+ * @props {boolean} isSubmitting - Indicates if the form is currently being submitted.
+ * @props {string} formError - General error message for the form.
+ * @emits {submit} - Emitted with form data when the form is successfully submitted.
+ */
 import IconClearWhite from "@/components/icons/IconClearWhite.png";
 import IconUpload from "@/components/icons/IconUpload.png";
 import { computed, ref, watch } from "vue";

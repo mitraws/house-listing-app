@@ -12,6 +12,9 @@
 </template>
 
 <script setup>
+/**
+ * Page for creating a new house listing.
+ */
 import FormPageLayout from "@/components/FormPageLayout.vue";
 import HouseForm from "@/components/HouseForm.vue";
 import { useHouseStore } from "@/stores/houseStore";

@@ -5,6 +5,9 @@ import HouseDetailsView from "@/views/HouseDetailsView.vue";
 import HousesView from "@/views/HousesView.vue";
 import { createRouter, createWebHistory } from "vue-router";
 
+/**
+ * Navigation guard to fetch house data before entering routes.
+ */
 export const houseDataGuard = async (to, from, next) => {
   const houseStore = useHouseStore();
 
@@ -26,6 +29,9 @@ export const houseDataGuard = async (to, from, next) => {
   }
 };
 
+/**
+ * Initializes and configures the Vue Router.
+ */
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [

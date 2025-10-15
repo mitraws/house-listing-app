@@ -15,6 +15,9 @@
 </template>
 
 <script setup>
+/**
+ * Layout component for form pages, providing a consistent header with a back button and a title slot.
+ */
 import IconBackGrey from "@/components/icons/IconBackGrey.png";
 import { useNavigation } from "@/composables/useNavigation";
 

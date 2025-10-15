@@ -1,3 +1,9 @@
+/**
+ * Transforms raw form data into a structured object suitable for the house API.
+ * Handles type conversions for numbers and booleans.
+ * @param {Object} data - The raw form data.
+ * @returns {Object} The formatted house data.
+ */
 export function createHouseFormData(data) {
   const houseData = {};
   for (const key in data) {

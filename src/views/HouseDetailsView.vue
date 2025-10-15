@@ -1,18 +1,15 @@
 <template>
   <div class="house-details-page">
     <div class="main-content-wrapper">
-      <!-- Desktop Back Button -->
       <button class="back-button" @click="BackToOverview()">
         <img :src="IconBackGrey" alt="Back icon" class="icon" />
         Back to overview
       </button>
 
-      <!-- Error message -->
       <div v-if="houseStore.error || deleteError" class="error-message">
         {{ houseStore.error || deleteError }}
       </div>
 
-      <!-- House details -->
       <div v-else-if="houseStore.house">
         <img
           :src="houseStore.house.image"
@@ -90,7 +87,6 @@
       </div>
     </div>
 
-    <!-- Mobile Top Toolbar -->
     <div class="mobile-top-toolbar" v-if="houseStore.house">
       <button class="mobile-actions" @click="BackToOverview">
         <img :src="IconBackWhite" alt="Back icon" class="icon" />
@@ -123,6 +119,9 @@
 </template>
 
 <script setup>
+/**
+ * Displays the detailed information of a single house, including edit and delete options.
+ */
 import ConfirmationModal from "@/components/ConfirmationModal.vue";
 
 import IconBackGrey from "@/components/icons/IconBackGrey.png";

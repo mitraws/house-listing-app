@@ -28,7 +28,11 @@
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+/**
+ * About page displaying information about the application and DTT.
+ */
+</script>
 
 <style scoped>
 .about-paragraph,

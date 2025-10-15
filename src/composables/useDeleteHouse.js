@@ -1,6 +1,11 @@
 import { onUnmounted, ref } from "vue";
 import { useHouseStore } from "@/stores/houseStore";
 
+/**
+ * Composable for handling house deletion, including confirmation modal and API call.
+ * @param {object} router - Vue Router instance.
+ * @param {Function} onSuccessCallback - Callback function to execute after successful deletion.
+ */
 export function useDeleteHouse(router, onSuccessCallback) {
   const isModalVisible = ref(false);
   const houseToDeleteId = ref(null);
@@ -12,12 +17,19 @@ export function useDeleteHouse(router, onSuccessCallback) {
     isComponentMounted.value = false;
   });
 
+  /**
+   * Initiates the delete process by showing the confirmation modal.
+   * @param {string} id - The ID of the house to be deleted.
+   */
   const handleDeleteClick = (id) => {
     houseToDeleteId.value = id;
     isModalVisible.value = true;
     deleteError.value = null; // Clear previous errors
   };
 
+  /**
+   * Handles the confirmation of deletion, calls the API, and redirects on success.
+   */
   const handleConfirmDelete = async () => {
     isModalVisible.value = false;
     if (houseToDeleteId.value) {
@@ -37,6 +49,9 @@ export function useDeleteHouse(router, onSuccessCallback) {
     }
   };
 
+  /**
+   * Cancels the delete operation and hides the confirmation modal.
+   */
   const handleCancelDelete = () => {
     isModalVisible.value = false;
     houseToDeleteId.value = null;

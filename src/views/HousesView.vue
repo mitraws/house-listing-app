@@ -99,6 +99,9 @@
 </template>
 
 <script setup>
+/**
+ * Houses overview page, displaying a list of houses with search, sort, and delete functionalities.
+ */
 import imgEmptyHouses from "@/assets/imgEmptyHouses.png";
 import ConfirmationModal from "@/components/ConfirmationModal.vue";
 import HouseCards from "@/components/HouseCards.vue";

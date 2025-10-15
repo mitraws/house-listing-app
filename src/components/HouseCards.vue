@@ -18,6 +18,11 @@
 </template>
 
 <script setup>
+/**
+ * Displays a collection of house cards.
+ * @props {Array<Object>} houses - An array of house objects to display.
+ * @emits {delete-house} - Emitted when a delete action is triggered on a HouseCardItem.
+ */
 import { defineEmits, defineProps } from "vue";
 import HouseCardItem from "./HouseCardItem.vue";
 

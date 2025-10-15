@@ -19,6 +19,9 @@
 </template>
 
 <script setup>
+/**
+ * Main application component, handling global layout, navigation, and loading states.
+ */
 import BottomNavBar from "@/components/BottomNavBar.vue";
 import { useHouseStore } from "@/stores/houseStore";
 import { computed } from "vue";
