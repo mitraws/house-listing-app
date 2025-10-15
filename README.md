@@ -52,7 +52,9 @@ To run the development server:
 ```sh
 npm run dev
 ```
-The application will be available at `http://localhost:5173` (or another port if 5173 is in use).
+The application will be available at http://localhost:8080.
+
+Note: The House API is only accessible through the browser from http://localhost:8080. Make sure to use this port when running the frontend.
 
 ## Building for Production
 To build the application for production:
@@ -75,7 +77,7 @@ npm run format
 ```
 
 ## Commit Conventions
-This project adheres to a commit message convention using a type prefix followed by a concise description (e.g., `feat: Add new feature`, `docs: Update documentation`).
+This project adheres to a commit message convention using a type prefix followed by a concise description (e.g., `feat: add new feature`, `docs: update documentation`).
 
 ## Code Quality & Design Guidelines
 
@@ -86,8 +88,8 @@ This project prioritizes clean, maintainable, and extensible code. Key aspects i
 *   **Extensibility:** Supported by a modular architecture with clear separation of concerns, an easily expandable Vue Router setup, a flexible Pinia store for new state/actions, component-based UI development, and a well-defined API layer.
 
 All styling is done with plain CSS, adhering to a defined style guide for element colors, text colors, font families, and font sizes. No UI libraries are used. For detailed design specifications, refer to the design overflow links:
-*   [Desktop workflow](https://www.figma.com/file/L462PS44r2T4d5f222bRPB/DTT-Front-end-Home-Assignment-Case?node-id=0%3A1)
-*   [Mobile workflow](https://www.figma.com/file/L462PS44r2T4d5f222bRPB/DTT-Front-end-Home-Assignment-Case?node-id=33%3A33)
+*   [Desktop workflow](https://overflow.io/s/SQY91U3K/?node=a1b1f199)
+*   [Mobile workflow](https://overflow.io/s/SQY91U3K/?node=08a536d0)
 
 ## User Stories Implemented
 All user stories (1-9) as defined in the `assessment.md` have been implemented:
