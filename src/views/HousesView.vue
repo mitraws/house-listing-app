@@ -140,7 +140,8 @@ const filteredHouses = computed(() => {
     const street = house.location?.street?.toLowerCase() || "";
     const zip = house.location?.zip?.toLowerCase() || "";
     const price = String(house.price).toLowerCase() || "";
-    return city.includes(query) || street.includes(query) || zip.includes(query) || price.includes(query);
+    const size = String(house.size).toLowerCase() || "";
+    return city.includes(query) || street.includes(query) || zip.includes(query) || price.includes(query) || size.includes(query);
   });
 });
 
