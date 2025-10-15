@@ -1,8 +1,6 @@
 const API_URL = import.meta.env.VITE_API_URL;
 const API_KEY = import.meta.env.VITE_API_KEY;
 
-const API_HEADERS = { "X-Api-Key": API_KEY };
-
 /**
  * Handles API responses, throwing an error if the response is not OK.
  */
@@ -14,23 +12,46 @@ const handleApiResponse = (response) => {
 };
 
 /**
+ * Generic helper function for making API requests.
+ */
+const request = async (endpoint, method = 'GET', body = null, contentType = 'application/json') => {
+  const headers = {
+    'X-Api-Key': API_KEY,
+  };
+
+  const options = {
+    method,
+    headers,
+  };
+
+  if (body) {
+    if (contentType === 'application/json') {
+      headers['Content-Type'] = contentType;
+      options.body = JSON.stringify(body);
+    } else {
+      // For FormData, browser sets Content-Type automatically
+      options.body = body;
+    }
+  }
+
+  const response = await fetch(`${API_URL}${endpoint}`, options);
+  return handleApiResponse(response);
+};
+
+/**
  * Fetches all houses from the API.
  */
 export const getHouses = async () => {
-  const response = await fetch(API_URL, {
-    headers: API_HEADERS,
-  });
-  return handleApiResponse(response).json();
+  const response = await request('', 'GET');
+  return response.json();
 };
 
 /**
  * Fetches a single house by its ID.
  */
 export const getHouseById = async (id) => {
-  const response = await fetch(`${API_URL}/${id}`, {
-    headers: API_HEADERS,
-  });
-  const data = await handleApiResponse(response).json();
+  const response = await request(`/${id}`, 'GET');
+  const data = await response.json();
   return data[0] || null;
 };
 
@@ -38,15 +59,8 @@ export const getHouseById = async (id) => {
  * Creates a new house listing.
  */
 export const createHouse = async (houseData) => {
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {
-      "X-Api-Key": API_KEY,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(houseData),
-  });
-  return handleApiResponse(response).json();
+  const response = await request('', 'POST', houseData, 'application/json');
+  return response.json();
 };
 
 /**
@@ -56,45 +70,28 @@ export const uploadImage = async (houseId, imageFile) => {
   const formData = new FormData();
   formData.append("image", imageFile);
 
-  const response = await fetch(`${API_URL}/${houseId}/upload`, {
-    method: "POST",
-    headers: {
-      "X-Api-Key": API_KEY,
-    },
-    body: formData,
-  });
-  const apiResponse = handleApiResponse(response);
-  if (apiResponse.status === 204) {
+  const response = await request(`/${houseId}/upload`, 'POST', formData, null);
+  if (response.status === 204) {
     return;
   }
-  return apiResponse.json();
+  return response.json();
 };
 
 /**
  * Updates an existing house listing.
  */
 export const updateHouse = async (houseId, houseData) => {
-  const response = await fetch(`${API_URL}/${houseId}`, {
-    method: "POST",
-    headers: {
-      "X-Api-Key": API_KEY,
-    },
-    body: houseData,
-  });
-  const apiResponse = handleApiResponse(response);
-  if (apiResponse.status === 204) {
+  const response = await request(`/${houseId}`, 'POST', houseData, null);
+  if (response.status === 204) {
     return;
   }
-  return apiResponse.json();
+  return response.json();
 };
 
 /**
  * Deletes a house listing.
  */
 export const deleteHouse = async (houseId) => {
-  const response = await fetch(`${API_URL}/${houseId}`, {
-    method: "DELETE",
-    headers: API_HEADERS,
-  });
-  return handleApiResponse(response);
+  const response = await request(`/${houseId}`, 'DELETE');
+  return response;
 };
