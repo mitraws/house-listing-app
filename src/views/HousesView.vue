@@ -137,6 +137,7 @@ const filteredHouses = computed(() => {
   }
   const query = searchInput.value.toLowerCase();
   return houseStore.houses.filter((house) => {
+    const city = house.location?.city?.toLowerCase() || "";
     const street = house.location?.street?.toLowerCase() || "";
     const zip = house.location?.zip?.toLowerCase() || "";
     const price = String(house.price).toLowerCase() || "";
