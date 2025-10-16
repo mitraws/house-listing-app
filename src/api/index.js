@@ -34,7 +34,6 @@ const request = async (
       headers["Content-Type"] = contentType;
       options.body = JSON.stringify(body);
     } else {
-      // For FormData, browser sets Content-Type automatically
       options.body = body;
     }
   }
