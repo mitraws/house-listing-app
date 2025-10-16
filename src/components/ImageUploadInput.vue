@@ -41,6 +41,13 @@
 </template>
 
 <script setup>
+/**
+ * Component for uploading and previewing images, with validation and removal functionality.
+ * @props {File|string|null} modelValue - The currently selected image file or its URL.
+ * @props {string} error - Error message to display for the input.
+ * @props {boolean} disabled - Disables the input and remove button.
+ * @emits {update:modelValue} - Emitted when the selected image changes or is removed.
+ */
 import IconClearWhite from "@/components/icons/IconClearWhite.png";
 import IconUpload from "@/components/icons/IconUpload.png";
 import { defineEmits, defineProps, ref, watch } from "vue";
@@ -87,6 +94,10 @@ watch(
   { immediate: true },
 );
 
+/**
+ * Handles the image file selection and updates the model value.
+ * @param {Event} event - The change event from the file input.
+ */
 const handleImageUpload = (event) => {
   const file = event.target.files[0];
   if (file) {
@@ -94,6 +105,9 @@ const handleImageUpload = (event) => {
   }
 };
 
+/**
+ * Removes the currently uploaded image.
+ */
 const removeImage = () => {
   emit("update:modelValue", null);
   if (fileInput.value) {

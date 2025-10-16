@@ -6,6 +6,10 @@
 </template>
 
 <script setup>
+/**
+ * Reusable back button component that adapts its appearance based on mobile or desktop context.
+ * @props {boolean} isMobile - Determines if the button should display mobile-specific styling (white icon, no text).
+ */
 import IconBackGrey from "@/components/icons/IconBackGrey.png";
 import IconBackWhite from "@/components/icons/IconBackWhite.png";
 import { computed } from "vue";
@@ -20,10 +24,17 @@ const props = defineProps({
 
 const router = useRouter();
 
+/**
+ * Navigates back to the previous page in the history.
+ */
 const goBack = () => {
   router.go(-1);
 };
 
+/**
+ * Computes the appropriate icon source based on the isMobile prop.
+ * @type {ComputedRef<string>}
+ */
 const iconSrc = computed(() => {
   return props.isMobile ? IconBackWhite : IconBackGrey;
 });

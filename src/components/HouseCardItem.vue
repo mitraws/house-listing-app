@@ -65,10 +65,19 @@ defineProps({
 
 const emit = defineEmits(["delete-house"]);
 
+/**
+ * Emits a 'delete-house' event with the house ID when the delete icon is clicked.
+ * @param {string} id - The ID of the house to be deleted.
+ */
 const handleDeleteClick = (id) => {
   emit("delete-house", id);
 };
 
+/**
+ * Navigates to the house details page unless an action icon was clicked.
+ * @param {Event} event - The click event.
+ * @param {string} id - The ID of the house to navigate to.
+ */
 const goToDetails = (event, id) => {
   if (event.target.closest(".action-icons")) {
     return;

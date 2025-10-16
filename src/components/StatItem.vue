@@ -6,6 +6,12 @@
 </template>
 
 <script setup>
+/**
+ * Displays a single statistic item with an icon and a value.
+ * @props {string} iconSrc - The source URL of the icon image.
+ * @props {string|number} value - The value to display next to the icon.
+ * @props {string} alt - The alt text for the icon image.
+ */
 import { computed, defineProps } from "vue";
 
 const props = defineProps({

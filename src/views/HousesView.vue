@@ -162,10 +162,17 @@ const sortedHouses = computed(() => {
   return housesCopy;
 });
 
+/**
+ * Sorts the list of houses based on the provided key.
+ * @param {string} key - The key to sort by (e.g., 'price', 'size').
+ */
 const sortBy = (key) => {
   currentSortKey.value = key;
 };
 
+/**
+ * Clears the search input.
+ */
 const clearSearch = () => {
   searchInput.value = "";
 };

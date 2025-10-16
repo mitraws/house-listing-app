@@ -151,6 +151,9 @@ const {
   handleCancelDelete,
 } = useDeleteHouse(router, () => router.push("/"));
 
+/**
+ * Navigates to the edit page for the current house.
+ */
 const goToEdit = () => {
   router.push(`/houses/${houseStore.house.id}/edit`);
 };
