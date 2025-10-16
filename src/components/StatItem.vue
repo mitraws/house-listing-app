@@ -27,19 +27,6 @@ const altText = computed(() => props.alt || "statistic icon");
 </script>
 
 <style scoped>
-.stat {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-}
-
-.icon {
-  width: 1rem;
-  height: 1rem;
-  object-fit: contain;
-  display: inline-block;
-}
-
 @media (max-width: 768px) {
   .icon {
     width: 0.7rem;

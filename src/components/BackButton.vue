@@ -6,10 +6,10 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
-import { useRouter } from "vue-router";
 import IconBackGrey from "@/components/icons/IconBackGrey.png";
 import IconBackWhite from "@/components/icons/IconBackWhite.png";
+import { computed } from "vue";
+import { useRouter } from "vue-router";
 
 const props = defineProps({
   isMobile: {
@@ -38,11 +38,6 @@ const iconSrc = computed(() => {
   cursor: pointer;
   font-family: "Montserrat", sans-serif;
   font-weight: var(--font-weight-semibold);
-}
-
-.icon {
-  width: var(--spacing-sm);
-  height: var(--spacing-sm);
 }
 
 .text {

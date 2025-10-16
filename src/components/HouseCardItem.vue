@@ -78,16 +78,6 @@ const goToDetails = (event, id) => {
 </script>
 
 <style scoped>
-.house-card {
-  display: flex;
-  gap: var(--spacing-sm);
-  border-radius: var(--border-radius);
-  padding: var(--spacing-sm);
-  background-color: var(--color-background-2);
-  align-items: center;
-  cursor: pointer;
-}
-
 .house-image {
   width: 8.125rem;
   height: 8.125rem;
@@ -109,16 +99,6 @@ const goToDetails = (event, id) => {
 
 .location {
   color: var(--color-element-tertiary-2);
-}
-
-.house-card {
-  position: relative;
-}
-
-.action-icons {
-  position: absolute;
-  top: var(--spacing-sm);
-  right: var(--spacing-sm);
 }
 
 @media (max-width: 768px) {
