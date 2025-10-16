@@ -1,10 +1,7 @@
 <template>
   <div class="house-details-page">
     <div class="main-content-wrapper">
-      <button class="back-button" @click="BackToOverview()">
-        <img :src="IconBackGrey" alt="Back icon" class="icon" />
-        Back to overview
-      </button>
+      <BackButton :isMobile="false" class="desktop-back-button" />
 
       <div v-if="houseStore.error || deleteError" class="error-message">
         {{ houseStore.error || deleteError }}
@@ -91,9 +88,7 @@
     </div>
 
     <div class="mobile-top-toolbar" v-if="houseStore.house">
-      <button class="mobile-actions" @click="BackToOverview">
-        <img :src="IconBackWhite" alt="Back icon" class="icon" />
-      </button>
+      <BackButton :isMobile="true" class="mobile-back-button" />
 
       <div class="mobile-actions">
         <button class="mobile-actions" @click="goToEdit">
@@ -125,10 +120,9 @@
 /**
  * Displays the detailed information of a single house, including edit and delete options.
  */
+import BackButton from "@/components/BackButton.vue";
 import ConfirmationModal from "@/components/ConfirmationModal.vue";
 
-import IconBackGrey from "@/components/icons/IconBackGrey.png";
-import IconBackWhite from "@/components/icons/IconBackWhite.png";
 import IconBath from "@/components/icons/IconBath.png";
 import IconBed from "@/components/icons/IconBed.png";
 import IconConstructionYear from "@/components/icons/IconConstructionYear.png";
@@ -143,11 +137,9 @@ import IconSize from "@/components/icons/IconSize.png";
 
 import StatItem from "@/components/StatItem.vue";
 import { useDeleteHouse } from "@/composables/useDeleteHouse";
-import { useNavigation } from "@/composables/useNavigation";
 import { useHouseStore } from "@/stores/houseStore";
 import { useRouter } from "vue-router";
 
-const { BackToOverview } = useNavigation();
 const router = useRouter();
 const houseStore = useHouseStore();
 
@@ -210,6 +202,15 @@ const goToEdit = () => {
   display: none;
 }
 
+.desktop-back-button {
+  display: inline-flex;
+  margin-bottom: var(--spacing-md);
+}
+
+.mobile-back-button {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .mobile-top-toolbar {
     display: flex;
@@ -227,9 +228,13 @@ const goToEdit = () => {
     gap: var(--spacing-sm);
   }
 
-  .back-button,
+  .desktop-back-button,
   .action-icons {
     display: none;
+  }
+
+  .mobile-back-button {
+    display: inline-flex;
   }
 
   .stat,

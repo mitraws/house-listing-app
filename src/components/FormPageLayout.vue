@@ -2,10 +2,8 @@
   <div class="form-page-wrapper">
     <div class="main-content-wrapper form-page-content">
       <div class="form-header">
-        <button class="back-button" @click="BackToOverview()">
-          <img :src="IconBackGrey" alt="Back icon" class="icon" />
-          Back to overview
-        </button>
+        <BackButton :isMobile="false" class="desktop-back-button" />
+        <BackButton :isMobile="false" class="mobile-back-button" />
         <h1 class="page-title"><slot name="title"></slot></h1>
       </div>
       <slot></slot>
@@ -17,10 +15,7 @@
 /**
  * Layout component for form pages, providing a consistent header with a back button and a title slot.
  */
-import IconBackGrey from "@/components/icons/IconBackGrey.png";
-import { useNavigation } from "@/composables/useNavigation";
-
-const { BackToOverview } = useNavigation();
+import BackButton from "@/components/BackButton.vue";
 </script>
 
 <style scoped>
@@ -41,6 +36,15 @@ const { BackToOverview } = useNavigation();
   padding-bottom: var(--spacing-lg);
 }
 
+.desktop-back-button {
+  display: inline-flex;
+  margin-bottom: var(--spacing-md);
+}
+
+.mobile-back-button {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .form-page-content {
     padding-top: var(--spacing-sm);
@@ -55,15 +59,14 @@ const { BackToOverview } = useNavigation();
     margin-bottom: var(--spacing-sm);
   }
 
-  .form-header .back-button {
-    position: absolute;
-    left: 0;
-    margin-bottom: 0;
-    font-size: 0; /* Hide the text node */
+  .desktop-back-button {
+    display: none;
   }
 
-  .form-header .back-button .icon {
-    font-size: 1rem; /* Reset font-size for icon if it was inherited */
+  .mobile-back-button {
+    display: inline-flex;
+    position: absolute;
+    left: 0;
   }
 
   .page-title {
