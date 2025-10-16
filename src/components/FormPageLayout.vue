@@ -1,6 +1,5 @@
 <template>
   <div class="form-page-wrapper">
-    <div class="background-image-container"></div>
     <div class="main-content-wrapper form-page-content">
       <div class="form-header">
         <button class="back-button" @click="BackToOverview()">
@@ -26,22 +25,20 @@ const { BackToOverview } = useNavigation();
 
 <style scoped>
 .form-page-wrapper {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
-}
-
-.background-image-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+  background-image: url("../assets/imgBackground.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
 .form-page-content {
+  flex-grow: 1;
   position: relative;
   z-index: 1;
+  padding-bottom: var(--spacing-lg);
 }
 
 @media (max-width: 768px) {

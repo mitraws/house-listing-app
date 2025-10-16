@@ -1,7 +1,10 @@
 <template>
   <div class="form-group">
     <label for="image">Upload picture (PNG or JPG)*</label>
-    <div class="upload-picture" :class="{ error: error }">
+    <div
+      class="upload-picture"
+      :class="{ error: error, 'upload-disabled': disabled }"
+    >
       <label v-if="!hasUploaded" for="file-upload" class="upload-label">
         <img :src="IconUpload" alt="Upload icon" class="icon" />
       </label>
@@ -12,6 +15,7 @@
           type="button"
           class="remove-btn"
           @click.stop.prevent="removeImage"
+          :disabled="disabled"
         >
           <img
             :src="IconClearWhite"
@@ -28,6 +32,7 @@
       accept="image/png, image/jpeg"
       @change="handleImageUpload"
       ref="fileInput"
+      :disabled="disabled"
     />
     <div v-if="error" class="error-message">
       {{ error }}
@@ -48,6 +53,10 @@ const props = defineProps({
   error: {
     type: String,
     default: null,
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
   },
 });
 
@@ -117,6 +126,15 @@ label {
 
 .upload-picture.error {
   border-color: var(--color-element-primary);
+}
+
+.upload-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upload-disabled .upload-label {
+  cursor: not-allowed;
 }
 
 .upload-label {

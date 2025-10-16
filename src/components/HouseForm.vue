@@ -75,6 +75,7 @@
       v-model="form.image"
       :error="errors.image"
       @blur="validate('image')"
+      :disabled="isSubmitting"
     />
 
     <div class="form-group">
@@ -259,20 +260,6 @@ const form = ref({ ...props.initialData });
 
 const errors = ref({});
 
-watch(
-  () => props.initialData,
-  (newVal) => {
-    form.value = { ...newVal };
-  },
-  { deep: true, immediate: true },
-);
-
-const isFormValid = computed(() => {
-  // This computed property should reflect the current state of errors
-  // after validation has been triggered by other means (e.g., on blur or submit)
-  return Object.keys(errors.value).every((key) => !errors.value[key]);
-});
-
 const validate = (field = null) => {
   if (!field) {
     errors.value = {};
@@ -307,10 +294,22 @@ const validate = (field = null) => {
       } else {
         errors.value[f] = null;
       }
-    } else if (["price", "size", "bedrooms", "bathrooms"].includes(f)) {
+    } else if (["price", "size"].includes(f)) {
       const numValue = Number(form.value[f]);
       if (!form.value[f] || isNaN(numValue) || numValue <= 0) {
         errors.value[f] = "Must be a positive number.";
+      } else {
+        errors.value[f] = null;
+      }
+    } else if (["bedrooms", "bathrooms"].includes(f)) {
+      const numValue = Number(form.value[f]);
+      if (
+        form.value[f] === null ||
+        form.value[f] === "" ||
+        isNaN(numValue) ||
+        numValue < 0
+      ) {
+        errors.value[f] = "Must be a non-negative number.";
       } else {
         errors.value[f] = null;
       }
@@ -338,6 +337,45 @@ const validate = (field = null) => {
   });
   return Object.keys(errors.value).every((key) => !errors.value[key]);
 };
+
+watch(
+  () => props.initialData,
+  (newVal) => {
+    form.value = { ...newVal };
+  },
+  { deep: true, immediate: true },
+);
+
+const isFormValid = computed(() => {
+  const hasErrors = Object.values(errors.value).some((error) => error !== null);
+  if (hasErrors) {
+    return false;
+  }
+
+  const requiredFields = [
+    "streetName",
+    "houseNumber",
+    "zip",
+    "city",
+    "price",
+    "size",
+    "hasGarage",
+    "bedrooms",
+    "bathrooms",
+    "constructionYear",
+    "description",
+    "image",
+  ];
+
+  for (const field of requiredFields) {
+    const value = form.value[field];
+    if (value === "" || value === null) {
+      return false;
+    }
+  }
+
+  return true;
+});
 
 const handleSubmit = () => {
   if (validate()) {
@@ -428,8 +466,12 @@ textarea {
   margin-top: var(--spacing-sm);
 }
 
+.form-footer {
+  margin-top: 0;
+}
+
 button.post-button {
-  padding: var(--spacing-xs) var(--spacing-xl);
+  padding: var(--spacing-xs) 4rem;
   font-weight: var(--font-weight-bold);
   color: var(--color-background-2);
   background-color: var(--color-element-primary);
