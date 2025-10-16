@@ -16,7 +16,7 @@ This is a Vue.js web application for a house listing platform, built as part of 
 - [User Stories Implemented](#user-stories-implemented)
 
 ## Project Overview
-This project is a web application for a house listing platform, developed as a front-end assessment. It focuses on creating a clean, simple, and minimal implementation while adhering to specific project constraints and directives. The application provides a comprehensive solution for managing house listings, from viewing available properties to creating, editing, and deleting user-owned listings.
+This project is a web application for a house listing platform, developed as a front-end assessment. It focuses on creating a clean, simple, and minimal implementation while adhering to specific project constraints and directives. The codebase is designed with a focus on readability, maintainability, and adherence to best practices, leveraging Vue 3 and Pinia effectively. The application provides a comprehensive solution for managing house listings, from viewing available properties to creating, editing, and deleting user-owned listings.
 
 ## Features
 - **View House Listings:** See an overview of all available houses.
@@ -52,7 +52,9 @@ To run the development server:
 ```sh
 npm run dev
 ```
-The application will be available at `http://localhost:5173` (or another port if 5173 is in use).
+The application will be available at http://localhost:8080.
+
+Note: The House API is only accessible through the browser from http://localhost:8080. Make sure to use this port when running the frontend.
 
 ## Building for Production
 To build the application for production:
@@ -75,12 +77,19 @@ npm run format
 ```
 
 ## Commit Conventions
-This project adheres to a commit message convention using a type prefix followed by a concise description (e.g., `feat: Add new feature`, `docs: Update documentation`).
+This project adheres to a commit message convention using a type prefix followed by a concise description (e.g., `feat: add new feature`, `docs: update documentation`).
 
-## Design Guidelines
+## Code Quality & Design Guidelines
+
+This project prioritizes clean, maintainable, and extensible code. Key aspects include:
+
+*   **Consistency:** Achieved through standardized function declarations (arrow functions), consistent commenting, clear naming conventions (e.g., PascalCase for components, kebab-case for utilities), and a structured CSS architecture. Vue components maintain `<template>`, `<script setup>`, `<style scoped>` order, with logical script block organization.
+*   **Reusability:** Demonstrated by modular components (e.g., `HouseForm`, `ConfirmationModal`), custom composables (`useDeleteHouse`, `useNavigation`), a centralized Pinia store with reusable actions (e.g., `withLoadingAndError`), and utility functions (`createHouseFormData`).
+*   **Extensibility:** Supported by a modular architecture with clear separation of concerns, an easily expandable Vue Router setup, a flexible Pinia store for new state/actions, component-based UI development, and a well-defined API layer.
+
 All styling is done with plain CSS, adhering to a defined style guide for element colors, text colors, font families, and font sizes. No UI libraries are used. For detailed design specifications, refer to the design overflow links:
-*   [Desktop workflow](https://www.figma.com/file/L462PS44r2T4d5f222bRPB/DTT-Front-end-Home-Assignment-Case?node-id=0%3A1)
-*   [Mobile workflow](https://www.figma.com/file/L462PS44r2T4d5f222bRPB/DTT-Front-end-Home-Assignment-Case?node-id=33%3A33)
+*   [Desktop workflow](https://overflow.io/s/SQY91U3K/?node=a1b1f199)
+*   [Mobile workflow](https://overflow.io/s/SQY91U3K/?node=08a536d0)
 
 ## User Stories Implemented
 All user stories (1-9) as defined in the `assessment.md` have been implemented:
@@ -93,3 +102,5 @@ All user stories (1-9) as defined in the `assessment.md` have been implemented:
 - **User Story 7:** Conditional edit and delete actions on house cards and detail pages.
 - **User Story 8:** Form for editing existing house listings with pre-filled data and validation.
 - **User Story 9:** Delete listing functionality with confirmation.
+
+The implementation of these user stories showcases the project's commitment to reusable components, modular architecture, and extensible design patterns.

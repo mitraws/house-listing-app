@@ -19,17 +19,13 @@
       <p class="location">{{ location.zip }} {{ location.city }}</p>
 
       <div class="stats">
-        <span class="stat">
-          <img :src="IconBed" alt="Bed icon" class="icon" />
-          {{ rooms.bedrooms }}
-        </span>
-        <span class="stat">
-          <img :src="IconBath" alt="Bath icon" class="icon" />
-          {{ rooms.bathrooms }}
-        </span>
-        <span class="stat">
-          <img :src="IconSize" alt="Size icon" class="icon" />{{ size }} m²
-        </span>
+        <StatItem :iconSrc="IconBed" :value="rooms.bedrooms" alt="Bed icon" />
+        <StatItem
+          :iconSrc="IconBath"
+          :value="rooms.bathrooms"
+          alt="Bath icon"
+        />
+        <StatItem :iconSrc="IconSize" :value="`${size} m²`" alt="Size icon" />
       </div>
     </div>
   </div>
@@ -53,6 +49,7 @@ import IconDelete from "@/components/icons/IconDelete.png";
 import IconEdit from "@/components/icons/IconEdit.png";
 import IconSize from "@/components/icons/IconSize.png";
 import { useRouter } from "vue-router";
+import StatItem from "./StatItem.vue";
 
 const router = useRouter();
 
@@ -68,10 +65,19 @@ defineProps({
 
 const emit = defineEmits(["delete-house"]);
 
+/**
+ * Emits a 'delete-house' event with the house ID when the delete icon is clicked.
+ * @param {string} id - The ID of the house to be deleted.
+ */
 const handleDeleteClick = (id) => {
   emit("delete-house", id);
 };
 
+/**
+ * Navigates to the house details page unless an action icon was clicked.
+ * @param {Event} event - The click event.
+ * @param {string} id - The ID of the house to navigate to.
+ */
 const goToDetails = (event, id) => {
   if (event.target.closest(".action-icons")) {
     return;
@@ -81,16 +87,6 @@ const goToDetails = (event, id) => {
 </script>
 
 <style scoped>
-.house-card {
-  display: flex;
-  gap: var(--spacing-sm);
-  border-radius: var(--border-radius);
-  padding: var(--spacing-sm);
-  background-color: var(--color-background-2);
-  align-items: center;
-  cursor: pointer;
-}
-
 .house-image {
   width: 8.125rem;
   height: 8.125rem;
@@ -112,16 +108,6 @@ const goToDetails = (event, id) => {
 
 .location {
   color: var(--color-element-tertiary-2);
-}
-
-.house-card {
-  position: relative;
-}
-
-.action-icons {
-  position: absolute;
-  top: var(--spacing-sm);
-  right: var(--spacing-sm);
 }
 
 @media (max-width: 768px) {

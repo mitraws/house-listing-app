@@ -5,7 +5,7 @@
       <HouseForm
         @submit="handleFormSubmit"
         :isSubmitting="houseStore.loading"
-        :formError="houseStore.error"
+        :formError="houseStore.error?.message"
       />
     </div>
   </FormPageLayout>

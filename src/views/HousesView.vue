@@ -142,7 +142,13 @@ const filteredHouses = computed(() => {
     const zip = house.location?.zip?.toLowerCase() || "";
     const price = String(house.price).toLowerCase() || "";
     const size = String(house.size).toLowerCase() || "";
-    return city.includes(query) || street.includes(query) || zip.includes(query) || price.includes(query) || size.includes(query);
+    return (
+      city.includes(query) ||
+      street.includes(query) ||
+      zip.includes(query) ||
+      price.includes(query) ||
+      size.includes(query)
+    );
   });
 });
 
@@ -156,10 +162,17 @@ const sortedHouses = computed(() => {
   return housesCopy;
 });
 
+/**
+ * Sorts the list of houses based on the provided key.
+ * @param {string} key - The key to sort by (e.g., 'price', 'size').
+ */
 const sortBy = (key) => {
   currentSortKey.value = key;
 };
 
+/**
+ * Clears the search input.
+ */
 const clearSearch = () => {
   searchInput.value = "";
 };

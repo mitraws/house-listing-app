@@ -1,10 +1,7 @@
 <template>
   <div class="house-details-page">
     <div class="main-content-wrapper">
-      <button class="back-button" @click="BackToOverview()">
-        <img :src="IconBackGrey" alt="Back icon" class="icon" />
-        Back to overview
-      </button>
+      <BackButton :isMobile="false" class="desktop-back-button" />
 
       <div v-if="houseStore.error || deleteError" class="error-message">
         {{ houseStore.error || deleteError }}
@@ -39,45 +36,48 @@
           </div>
 
           <div class="stats">
-            <span class="stat" v-if="houseStore.house?.location">
-              <img :src="IconLocation" alt="Location icon" class="icon" />
-              {{ houseStore.house.location.zip }}
-              {{ houseStore.house.location.city }}
-            </span>
+            <StatItem
+              v-if="houseStore.house?.location"
+              :iconSrc="IconLocation"
+              :value="`${houseStore.house.location.zip} ${houseStore.house.location.city}`"
+              alt="Location icon"
+            />
           </div>
 
           <div class="stats">
-            <span class="stat">
-              <img :src="IconPrice" alt="Price icon" class="icon" />
-              € {{ houseStore.house.price.toLocaleString() }}
-            </span>
-            <span class="stat">
-              <img :src="IconSize" alt="Size icon" class="icon" />
-              {{ houseStore.house.size }} m²
-            </span>
-            <span class="stat">
-              <img
-                :src="IconConstructionYear"
-                alt="Construction year icon"
-                class="icon"
-              />
-              Built in {{ houseStore.house.constructionYear }}
-            </span>
+            <StatItem
+              :iconSrc="IconPrice"
+              :value="`€ ${houseStore.house.price.toLocaleString()}`"
+              alt="Price icon"
+            />
+            <StatItem
+              :iconSrc="IconSize"
+              :value="`${houseStore.house.size} m²`"
+              alt="Size icon"
+            />
+            <StatItem
+              :iconSrc="IconConstructionYear"
+              :value="`Built in ${houseStore.house.constructionYear}`"
+              alt="Construction year icon"
+            />
           </div>
 
           <div class="stats">
-            <span class="stat">
-              <img :src="IconBed" alt="Bed icon" class="icon" />
-              {{ houseStore.house.rooms.bedrooms }}
-            </span>
-            <span class="stat">
-              <img :src="IconBath" alt="Bath icon" class="icon" />
-              {{ houseStore.house.rooms.bathrooms }}
-            </span>
-            <span class="stat">
-              <img :src="IconGarage" alt="Garage icon" class="icon" />
-              {{ houseStore.house.hasGarage ? "Yes" : "No" }}
-            </span>
+            <StatItem
+              :iconSrc="IconBed"
+              :value="houseStore.house.rooms.bedrooms"
+              alt="Bed icon"
+            />
+            <StatItem
+              :iconSrc="IconBath"
+              :value="houseStore.house.rooms.bathrooms"
+              alt="Bath icon"
+            />
+            <StatItem
+              :iconSrc="IconGarage"
+              :value="houseStore.house.hasGarage ? 'Yes' : 'No'"
+              alt="Garage icon"
+            />
           </div>
 
           <div>
@@ -88,9 +88,7 @@
     </div>
 
     <div class="mobile-top-toolbar" v-if="houseStore.house">
-      <button class="mobile-actions" @click="BackToOverview">
-        <img :src="IconBackWhite" alt="Back icon" class="icon" />
-      </button>
+      <BackButton :isMobile="true" class="mobile-back-button" />
 
       <div class="mobile-actions">
         <button class="mobile-actions" @click="goToEdit">
@@ -122,10 +120,9 @@
 /**
  * Displays the detailed information of a single house, including edit and delete options.
  */
+import BackButton from "@/components/BackButton.vue";
 import ConfirmationModal from "@/components/ConfirmationModal.vue";
 
-import IconBackGrey from "@/components/icons/IconBackGrey.png";
-import IconBackWhite from "@/components/icons/IconBackWhite.png";
 import IconBath from "@/components/icons/IconBath.png";
 import IconBed from "@/components/icons/IconBed.png";
 import IconConstructionYear from "@/components/icons/IconConstructionYear.png";
@@ -138,12 +135,11 @@ import IconLocation from "@/components/icons/IconLocation.png";
 import IconPrice from "@/components/icons/IconPrice.png";
 import IconSize from "@/components/icons/IconSize.png";
 
+import StatItem from "@/components/StatItem.vue";
 import { useDeleteHouse } from "@/composables/useDeleteHouse";
-import { useNavigation } from "@/composables/useNavigation";
 import { useHouseStore } from "@/stores/houseStore";
 import { useRouter } from "vue-router";
 
-const { BackToOverview } = useNavigation();
 const router = useRouter();
 const houseStore = useHouseStore();
 
@@ -155,6 +151,9 @@ const {
   handleCancelDelete,
 } = useDeleteHouse(router, () => router.push("/"));
 
+/**
+ * Navigates to the edit page for the current house.
+ */
 const goToEdit = () => {
   router.push(`/houses/${houseStore.house.id}/edit`);
 };
@@ -206,6 +205,15 @@ const goToEdit = () => {
   display: none;
 }
 
+.desktop-back-button {
+  display: inline-flex;
+  margin-bottom: var(--spacing-md);
+}
+
+.mobile-back-button {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .mobile-top-toolbar {
     display: flex;
@@ -223,9 +231,13 @@ const goToEdit = () => {
     gap: var(--spacing-sm);
   }
 
-  .back-button,
+  .desktop-back-button,
   .action-icons {
     display: none;
+  }
+
+  .mobile-back-button {
+    display: inline-flex;
   }
 
   .stat,

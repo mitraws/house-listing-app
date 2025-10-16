@@ -70,40 +70,13 @@
       </div>
     </div>
 
-    <div class="form-group">
-      <label for="image">Upload picture (PNG or JPG)*</label>
-      <div class="upload-picture" :class="{ error: errors.image }">
-        <label v-if="!hasUploaded" for="file-upload" class="upload-label">
-          <img :src="IconUpload" alt="Upload icon" class="icon" />
-        </label>
-        <div v-else class="uploaded-wrapper">
-          <img :src="previewImage" alt="Uploaded preview" class="uploaded" />
-
-          <button
-            type="button"
-            class="remove-btn"
-            @click.stop.prevent="removeImage"
-          >
-            <img
-              :src="IconClearWhite"
-              alt="Remove uploaded image"
-              class="remove-icon"
-            />
-          </button>
-        </div>
-      </div>
-      <input
-        type="file"
-        id="file-upload"
-        class="hidden"
-        accept="image/png, image/jpeg"
-        @change="handleImageUpload"
-        ref="fileInput"
-      />
-      <div v-if="errors.image" class="error-message">
-        {{ errors.image }}
-      </div>
-    </div>
+    <ImageUploadInput
+      id="image"
+      v-model="form.image"
+      :error="errors.image"
+      @blur="validate('image')"
+      :disabled="isSubmitting"
+    />
 
     <div class="form-group">
       <label for="price">Price*</label>
@@ -244,10 +217,9 @@
  * @props {string} formError - General error message for the form.
  * @emits {submit} - Emitted with form data when the form is successfully submitted.
  */
-import IconClearWhite from "@/components/icons/IconClearWhite.png";
-import IconUpload from "@/components/icons/IconUpload.png";
 import { computed, ref, watch } from "vue";
 import { useRoute } from "vue-router";
+import ImageUploadInput from "./ImageUploadInput.vue";
 
 const props = defineProps({
   initialData: {
@@ -284,74 +256,9 @@ const isEditMode = computed(() => route.name === "edit-house");
 
 const emit = defineEmits(["submit"]);
 
-const fileInput = ref(null);
-
 const form = ref({ ...props.initialData });
 
 const errors = ref({});
-
-const previewImage = ref(props.initialData.image || null);
-const hasUploaded = ref(!!props.initialData.image);
-
-watch(
-  () => props.initialData,
-  (newVal) => {
-    form.value = { ...newVal };
-    previewImage.value = newVal.image || null;
-    hasUploaded.value = !!newVal.image;
-  },
-  { deep: true, immediate: true },
-);
-
-const isFormValid = computed(() => {
-  const requiredFields = [
-    "streetName",
-    "zip",
-    "city",
-    "image",
-    "price",
-    "size",
-    "hasGarage",
-    "bedrooms",
-    "bathrooms",
-    "constructionYear",
-    "description",
-  ];
-  return requiredFields.every((field) => {
-    if (field === "hasGarage") {
-      return form.value[field] !== "";
-    } else if (field === "image") {
-      return form.value[field] !== null;
-    } else {
-      return !!form.value[field];
-    }
-  });
-});
-
-const handleImageUpload = (event) => {
-  const file = event.target.files[0];
-  if (file) {
-    form.value.image = file;
-    validate("image");
-
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      previewImage.value = e.target.result;
-      hasUploaded.value = true;
-    };
-    reader.readAsDataURL(file);
-  }
-};
-
-const removeImage = () => {
-  form.value.image = null;
-  previewImage.value = null;
-  hasUploaded.value = false;
-  if (fileInput.value) {
-    fileInput.value.value = "";
-  }
-  validate("image");
-};
 
 const validate = (field = null) => {
   if (!field) {
@@ -387,6 +294,39 @@ const validate = (field = null) => {
       } else {
         errors.value[f] = null;
       }
+    } else if (["price", "size"].includes(f)) {
+      const numValue = Number(form.value[f]);
+      if (!form.value[f] || isNaN(numValue) || numValue <= 0) {
+        errors.value[f] = "Must be a positive number.";
+      } else {
+        errors.value[f] = null;
+      }
+    } else if (["bedrooms", "bathrooms"].includes(f)) {
+      const numValue = Number(form.value[f]);
+      if (
+        form.value[f] === null ||
+        form.value[f] === "" ||
+        isNaN(numValue) ||
+        numValue < 0
+      ) {
+        errors.value[f] = "Must be a non-negative number.";
+      } else {
+        errors.value[f] = null;
+      }
+    } else if (f === "constructionYear") {
+      const yearValue = Number(form.value[f]);
+      const currentYear = new Date().getFullYear();
+      if (
+        !form.value[f] ||
+        isNaN(yearValue) ||
+        yearValue < 1900 ||
+        yearValue > currentYear
+      ) {
+        errors.value[f] =
+          `Must be a valid year between 1900 and ${currentYear}.`;
+      } else {
+        errors.value[f] = null;
+      }
     } else {
       if (!form.value[f]) {
         errors.value[f] = "Required field missing.";
@@ -397,6 +337,45 @@ const validate = (field = null) => {
   });
   return Object.keys(errors.value).every((key) => !errors.value[key]);
 };
+
+watch(
+  () => props.initialData,
+  (newVal) => {
+    form.value = { ...newVal };
+  },
+  { deep: true, immediate: true },
+);
+
+const isFormValid = computed(() => {
+  const hasErrors = Object.values(errors.value).some((error) => error !== null);
+  if (hasErrors) {
+    return false;
+  }
+
+  const requiredFields = [
+    "streetName",
+    "houseNumber",
+    "zip",
+    "city",
+    "price",
+    "size",
+    "hasGarage",
+    "bedrooms",
+    "bathrooms",
+    "constructionYear",
+    "description",
+    "image",
+  ];
+
+  for (const field of requiredFields) {
+    const value = form.value[field];
+    if (value === "" || value === null) {
+      return false;
+    }
+  }
+
+  return true;
+});
 
 const handleSubmit = () => {
   if (validate()) {
@@ -481,17 +460,18 @@ textarea {
   grid-template-columns: 1fr;
 }
 
-.form-footer {
-  margin-top: var(--spacing-xs);
-}
-
 .button-wrapper {
   display: flex;
   justify-content: flex-end;
+  margin-top: var(--spacing-sm);
+}
+
+.form-footer {
+  margin-top: 0;
 }
 
 button.post-button {
-  padding: var(--spacing-xs) var(--spacing-xl);
+  padding: var(--spacing-xs) 4rem;
   font-weight: var(--font-weight-bold);
   color: var(--color-background-2);
   background-color: var(--color-element-primary);

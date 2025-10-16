@@ -18,10 +18,13 @@ export function createHouseFormData(data) {
       houseData[key] =
         !isNaN(numValue) && data[key] !== null && data[key] !== ""
           ? numValue
-          : null;
+          : 0;
     } else if (key !== "image" && data[key] !== null && data[key] !== "") {
       houseData[key] = data[key];
     }
+  }
+  if (typeof data.image === "string" && data.image) {
+    houseData.image = data.image;
   }
   return houseData;
 }

@@ -7,7 +7,7 @@
         :initialData="formattedHouseData"
         @submit="handleFormSubmit"
         :isSubmitting="houseStore.loading"
-        :formError="houseStore.error"
+        :formError="houseStore.error?.message"
       />
       <div
         v-else-if="!houseStore.loading && !houseStore.house"
