@@ -3,11 +3,11 @@
     <div class="page-title-bar">
       <h1>Houses</h1>
       <div class="create-new-button">
-        <RouterLink to="/create" class="desktop-create-new">
+        <RouterLink :to="{ name: 'create-house' }" class="desktop-create-new">
           <img :src="IconPlusWhite" alt="Create icon" class="icon" />CREATE
           NEW</RouterLink
         >
-        <RouterLink to="/create" class="mobile-create-new">
+        <RouterLink :to="{ name: 'create-house' }" class="mobile-create-new">
           <img :src="IconPlusGrey" alt="Create icon" class="icon" />
         </RouterLink>
       </div>

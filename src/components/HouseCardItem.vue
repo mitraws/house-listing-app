@@ -1,7 +1,7 @@
 <template>
   <div class="house-card" @click="goToDetails($event, id)">
     <div v-if="isOwner" class="action-icons" @click.stop>
-      <RouterLink :to="`/houses/${id}/edit`">
+      <RouterLink :to="{ name: 'edit-house', params: { id } }">
         <img :src="IconEdit" alt="Edit icon" class="icon" />
       </RouterLink>
       <img

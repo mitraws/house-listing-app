@@ -38,7 +38,7 @@ export function useDeleteHouse(router, onSuccessCallback) {
         if (onSuccessCallback) {
           onSuccessCallback();
         } else if (isComponentMounted.value) {
-          router.push("/"); // Default redirect if no callback
+          router.push({ name: 'houses' }); // Default redirect if no callback
         }
         houseToDeleteId.value = null;
       } catch (err) {

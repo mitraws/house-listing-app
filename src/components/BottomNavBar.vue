@@ -1,12 +1,12 @@
 <template>
   <nav class="bottom-nav-bar">
-    <RouterLink to="/">
+    <RouterLink :to="{ name: 'houses' }">
       <img
         :src="isHomeActive ? IconMobileHomeActive : IconMobileHome"
         alt="Home"
       />
     </RouterLink>
-    <RouterLink to="/about">
+    <RouterLink :to="{ name: 'about' }">
       <img
         :src="isAboutActive ? IconMobileInfoActive : IconMobileInfo"
         alt="About"
@@ -27,8 +27,8 @@ import IconMobileInfo from "@/components/icons/IconMobileInfo.png";
 import IconMobileInfoActive from "@/components/icons/IconMobileInfoActive.png";
 
 const route = useRoute();
-const isHomeActive = computed(() => route.path === "/");
-const isAboutActive = computed(() => route.path === "/about");
+const isHomeActive = computed(() => route.name === "houses");
+const isAboutActive = computed(() => route.name === "about");
 </script>
 
 <style scoped>

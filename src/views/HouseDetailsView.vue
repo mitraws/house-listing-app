@@ -21,7 +21,7 @@
             </h1>
             <div v-if="houseStore.house.madeByMe" class="action-icons">
               <RouterLink
-                :to="`/houses/${houseStore.house.id}/edit`"
+                :to="{ name: 'edit-house', params: { id: houseStore.house.id } }"
                 class="edit-button"
               >
                 <img :src="IconEdit" alt="Edit icon" class="icon" />

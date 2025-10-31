@@ -23,7 +23,7 @@ export const houseDataGuard = async (to, from, next) => {
     next();
   } catch (error) {
     console.error("Error loading house data:", error);
-    next("/");
+    next({ name: 'houses' });
   } finally {
     houseStore.isLoadingRoute = false;
   }

@@ -31,7 +31,7 @@ const handleFormSubmit = async (formDataFromForm) => {
       houseData,
       formDataFromForm.image,
     );
-    router.push(`/houses/${newHouse.id}`);
+    router.push({ name: 'house-details', params: { id: newHouse.id } });
   } catch (error) {
     console.error("Error creating house:", error);
   }

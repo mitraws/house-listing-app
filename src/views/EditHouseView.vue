@@ -63,7 +63,7 @@ const handleFormSubmit = async (formDataFromForm) => {
     const houseId = route.params.id;
     const formData = createHouseFormData(formDataFromForm);
     await houseStore.updateHouse(houseId, formData, formDataFromForm.image);
-    router.push(`/houses/${houseId}`);
+    router.push({ name: 'house-details', params: { id: houseId } });
   } catch (error) {
     console.error("Error updating house:", error);
   }
